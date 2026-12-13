@@ -1,0 +1,761 @@
+/* Phone and tablet layout for the gate guard's scanning workspace. */
+@media (max-width: 820px) {
+    body.qr-gate-interface {
+        --guard-gutter: 16px;
+        --guard-ink: #102b55;
+        width: 100%;
+        min-width: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        margin: 0;
+        color: var(--guard-ink);
+        background: linear-gradient(180deg, #f3f7ff 0%, #edf4ff 58%, #eaf2ff 100%);
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+    }
+
+    .qr-gate-interface,
+    .qr-gate-interface *,
+    .qr-gate-interface *::before,
+    .qr-gate-interface *::after {
+        box-sizing: border-box;
+    }
+
+    .qr-gate-interface .qr-gate-header,
+    .qr-gate-interface .qr-gate-main {
+        width: 100%;
+        min-width: 0;
+        max-width: 712px;
+        margin-inline: auto;
+        padding-inline: max(var(--guard-gutter), env(safe-area-inset-left)) max(var(--guard-gutter), env(safe-area-inset-right));
+    }
+
+    .qr-gate-interface .qr-gate-header {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 10px;
+        min-height: 68px;
+        padding-top: calc(8px + env(safe-area-inset-top));
+        padding-bottom: 8px;
+        border: 0;
+        background: transparent;
+    }
+
+    .qr-gate-interface .qr-gate-brand {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .qr-gate-interface .qr-gate-brand img {
+        width: 32px;
+        height: 32px;
+        flex: 0 0 32px;
+    }
+
+    .qr-gate-interface .qr-gate-brand span {
+        min-width: 0;
+    }
+
+    .qr-gate-interface .qr-gate-brand b {
+        font-size: 15px;
+        letter-spacing: -.35px;
+    }
+
+    .qr-gate-interface .qr-gate-brand small {
+        margin-top: 4px;
+        font-size: 7px;
+        letter-spacing: .1em;
+    }
+
+    .qr-gate-interface .qr-gate-account {
+        display: flex;
+        min-width: 0;
+        max-width: 120px;
+        align-items: flex-end;
+        gap: 2px;
+    }
+
+    .qr-gate-interface .qr-gate-account > span {
+        max-width: 100%;
+        overflow: hidden;
+        font-size: 10px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .qr-gate-interface .qr-gate-account a {
+        display: inline-flex;
+        min-height: 40px;
+        align-items: center;
+        justify-content: center;
+        padding: 0 13px;
+        border: 1px solid rgba(255, 255, 255, .9);
+        border-radius: 12px;
+        background: rgba(255, 255, 255, .78);
+        color: var(--guard-ink);
+        font-size: 11px;
+    }
+
+    .qr-gate-interface .qr-gate-main {
+        padding-top: 6px;
+        padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .qr-gate-interface .qr-gate-intro,
+    .qr-gate-interface .qr-scanner-card,
+    .qr-gate-interface .qr-arrival-card,
+    .qr-gate-interface .qr-migration-note {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        padding: 16px;
+        border: 1px solid rgba(194, 214, 240, .5);
+        border-radius: 20px;
+        box-shadow: 0 6px 20px rgba(40, 79, 132, .045);
+    }
+
+    .qr-gate-interface .qr-gate-intro {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        margin: 0 0 12px;
+        background: linear-gradient(120deg, #f7fbff, #deebff);
+    }
+
+    .qr-gate-interface .qr-gate-intro > div:first-child,
+    .qr-gate-interface .qr-panel-heading > div {
+        min-width: 0;
+    }
+
+    .qr-gate-interface .qr-gate-intro .eyebrow,
+    .qr-gate-interface .qr-panel-heading .eyebrow {
+        margin: 0 0 5px;
+        font-size: 8px;
+        line-height: 1.4;
+        letter-spacing: .12em;
+        white-space: normal;
+    }
+
+    .qr-gate-interface .qr-gate-intro h1 {
+        font-size: 24px;
+        line-height: 1.15;
+        letter-spacing: -.65px;
+    }
+
+    .qr-gate-interface .qr-gate-intro p:not(.eyebrow) {
+        max-width: 100%;
+        margin: 7px 0 0;
+        font-size: 12px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-gate-intro .qr-gate-school {
+        margin-top: 5px;
+        color: #496585;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .qr-gate-interface .qr-gate-date {
+        display: flex;
+        align-self: flex-start;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 3px 7px;
+        max-width: 100%;
+        padding: 6px 9px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, .65);
+        text-align: left;
+    }
+
+    .qr-gate-interface .qr-gate-date b,
+    .qr-gate-interface .qr-gate-date span {
+        font-size: 10px;
+    }
+
+    .qr-gate-interface .qr-gate-grid {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .qr-gate-interface .qr-scanner-card,
+    .qr-gate-interface .qr-arrival-card {
+        background: rgba(255, 255, 255, .76);
+    }
+
+    .qr-gate-interface .qr-panel-heading {
+        min-width: 0;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .qr-gate-interface .qr-panel-heading h2 {
+        font-size: 18px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-live-indicator,
+    .qr-gate-interface .qr-arrival-date {
+        flex: 0 0 auto;
+        padding: 6px 8px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    .qr-gate-interface .qr-camera-frame {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+        max-height: 280px;
+        aspect-ratio: 4 / 3;
+        border: 1px solid #dce7f5;
+        border-radius: 14px;
+        background: linear-gradient(145deg, #edf4fd, #f8fbff);
+    }
+
+    /* A live video's intrinsic dimensions must never determine the card width. */
+    .qr-gate-interface .qr-camera-frame video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: 100%;
+        min-height: 0;
+        max-height: none;
+        object-fit: cover;
+    }
+
+    .qr-gate-interface .qr-camera-placeholder {
+        padding: 16px;
+        gap: 7px;
+    }
+
+    .qr-gate-interface .qr-camera-placeholder > span {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        font-size: 26px;
+    }
+
+    .qr-gate-interface .qr-camera-placeholder b {
+        font-size: 13px;
+    }
+
+    .qr-gate-interface .qr-camera-placeholder small {
+        max-width: min(100%, 23ch);
+        font-size: 11px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-scan-guide {
+        display: none;
+        width: min(62%, 180px);
+    }
+
+    .qr-gate-interface .is-camera-on .qr-scan-guide {
+        display: block;
+    }
+
+    .qr-gate-interface .qr-camera-note {
+        margin: 8px 0 0;
+        font-size: 10px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-camera-actions {
+        display: grid;
+        width: 100%;
+        min-width: 0;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .qr-gate-interface .qr-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+        padding: 10px 8px;
+        border-radius: 12px;
+        font-size: 12px;
+        line-height: 1.3;
+        font-weight: 700;
+        white-space: normal;
+    }
+
+    .qr-gate-interface .qr-scan-result {
+        min-width: 0;
+        min-height: 0;
+        align-items: flex-start;
+        gap: 9px;
+        margin-top: 12px;
+        padding: 11px;
+        border-radius: 12px;
+    }
+
+    .qr-gate-interface .qr-result-mark {
+        width: 30px;
+        height: 30px;
+        flex-basis: 30px;
+        font-size: 15px;
+    }
+
+    .qr-gate-interface .qr-scan-result > div {
+        min-width: 0;
+        flex: 1;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-scan-result b {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .qr-gate-interface .qr-scan-result p {
+        margin-top: 3px;
+        font-size: 11px;
+        line-height: 1.45;
+    }
+
+    .qr-gate-interface .qr-manual-entry {
+        min-width: 0;
+        margin-top: 12px;
+        padding-top: 0;
+    }
+
+    .qr-gate-interface .qr-manual-entry summary {
+        min-height: 44px;
+        padding: 12px 0 8px;
+        font-size: 12px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-manual-entry form,
+    .qr-gate-interface .qr-manual-entry label {
+        min-width: 0;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .qr-gate-interface .qr-manual-entry form {
+        margin-top: 8px;
+    }
+
+    .qr-gate-interface .qr-manual-entry input,
+    .qr-gate-interface .qr-manual-entry textarea {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .qr-gate-interface .qr-arrival-list {
+        max-height: 360px;
+        overflow-x: visible;
+    }
+
+    .qr-gate-interface .qr-arrival-row {
+        min-width: 0;
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+        gap: 8px;
+        padding: 12px 0;
+    }
+
+    .qr-gate-interface .qr-arrival-check {
+        width: 28px;
+        height: 28px;
+    }
+
+    .qr-gate-interface .qr-arrival-person b {
+        font-size: 12px;
+        line-height: 1.45;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-arrival-person small {
+        font-size: 10px;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-arrival-time,
+    .qr-gate-interface .qr-arrival-time small {
+        font-size: 10px;
+    }
+
+    .qr-gate-interface .qr-empty-state {
+        min-height: 140px;
+        padding: 12px 8px;
+    }
+
+    .qr-gate-interface .qr-empty-state p {
+        max-width: 100%;
+        font-size: 11px;
+    }
+
+    .qr-gate-interface .qr-privacy-note {
+        margin: 12px 0 0;
+        padding: 0 3px;
+        font-size: 10px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+    .qr-gate-interface .qr-migration-note {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 600px) {
+    .qr-gate-interface .qr-gate-header,
+    .qr-gate-interface .qr-gate-main {
+        max-width: 552px;
+    }
+}
+
+@media (max-width: 430px) {
+    body.qr-gate-interface {
+        --guard-gutter: 14px;
+    }
+
+    .qr-gate-interface .qr-gate-intro,
+    .qr-gate-interface .qr-scanner-card,
+    .qr-gate-interface .qr-arrival-card {
+        padding: 14px;
+        border-radius: 18px;
+    }
+}
+
+@media (max-width: 359px) {
+    body.qr-gate-interface {
+        --guard-gutter: 12px;
+    }
+
+    .qr-gate-interface .qr-gate-intro,
+    .qr-gate-interface .qr-scanner-card,
+    .qr-gate-interface .qr-arrival-card {
+        padding: 12px;
+    }
+
+    .qr-gate-interface .qr-gate-intro h1 {
+        font-size: 22px;
+    }
+
+    .qr-gate-interface .qr-gate-account {
+        max-width: 100px;
+    }
+
+    .qr-gate-interface .qr-camera-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Keep the guard workspace inside one learner-style mobile page shell. */
+@media (max-width: 820px) {
+    html {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    body.qr-gate-interface {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: clip;
+    }
+
+    body.qr-gate-interface .qr-gate-app-shell {
+        display: flex;
+        width: 100%;
+        max-width: 760px;
+        min-width: 0;
+        flex-direction: column;
+        margin-inline: auto;
+        padding-inline:
+            max(clamp(16px, 5vw, 22px), env(safe-area-inset-left, 0px))
+            max(clamp(16px, 5vw, 22px), env(safe-area-inset-right, 0px));
+    }
+
+    body.qr-gate-interface .qr-gate-app-shell,
+    body.qr-gate-interface .qr-gate-app-shell * {
+        box-sizing: border-box;
+        min-width: 0;
+        max-width: 100%;
+    }
+
+    body.qr-gate-interface .qr-gate-header,
+    body.qr-gate-interface .qr-gate-main {
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin-inline: 0;
+        padding-inline: 0;
+    }
+
+    body.qr-gate-interface .qr-gate-main {
+        padding-top: 6px;
+    }
+
+    body.qr-gate-interface .qr-gate-intro,
+    body.qr-gate-interface .qr-gate-grid,
+    body.qr-gate-interface .qr-scanner-card,
+    body.qr-gate-interface .qr-arrival-card,
+    body.qr-gate-interface .qr-camera-frame,
+    body.qr-gate-interface .qr-camera-actions,
+    body.qr-gate-interface .qr-scan-result,
+    body.qr-gate-interface .qr-manual-entry,
+    body.qr-gate-interface .qr-arrival-list,
+    body.qr-gate-interface .qr-empty-state {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    body.qr-gate-interface .qr-gate-grid {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: stretch;
+    }
+
+    body.qr-gate-interface .qr-gate-intro > div:first-child {
+        width: 100%;
+    }
+
+    body.qr-gate-interface .qr-gate-intro p:not(.eyebrow) {
+        width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    body.qr-gate-interface .qr-camera-frame {
+        height: auto;
+        min-height: 0;
+        max-height: 280px;
+        aspect-ratio: 4 / 3;
+        overflow: hidden;
+    }
+
+    body.qr-gate-interface .qr-camera-frame video {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        max-width: 100%;
+        height: 100%;
+        min-height: 0;
+        object-fit: cover;
+    }
+
+    body.qr-gate-interface .qr-arrival-row {
+        grid-template-columns: 28px minmax(0, 1fr) auto;
+    }
+
+    body.qr-gate-interface :is(h1, h2, p, small, b, span, summary, label) {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 420px) {
+    body.qr-gate-interface .qr-gate-header {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+
+    body.qr-gate-interface .qr-gate-account {
+        max-width: 96px;
+    }
+
+    body.qr-gate-interface .qr-gate-intro,
+    body.qr-gate-interface .qr-scanner-card,
+    body.qr-gate-interface .qr-arrival-card {
+        padding: 13px;
+    }
+
+    body.qr-gate-interface .qr-panel-heading {
+        align-items: flex-start;
+    }
+
+    body.qr-gate-interface .qr-camera-actions {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 340px) {
+    body.qr-gate-interface .qr-camera-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    body.qr-gate-interface .qr-panel-heading {
+        flex-wrap: wrap;
+    }
+}
+
+/* Live scanning and the guard's check-in confirmation. */
+.qr-gate-interface [data-qr-result][hidden],
+.qr-gate-interface .qr-scan-hud[hidden],
+.qr-gate-interface .qr-scan-processing[hidden],
+.qr-gate-interface .qr-checkin-dialog [hidden] {
+    display: none !important;
+}
+
+.qr-gate-interface .qr-scanner-card .qr-scan-guide {
+    opacity: 0;
+    border-color: rgba(134, 231, 255, .55);
+    box-shadow: 0 0 0 999px rgba(4, 18, 36, .24), 0 0 24px rgba(87, 214, 255, .16);
+    transition: opacity .2s ease;
+}
+
+.qr-gate-interface .qr-scanner-card.is-camera-on .qr-scan-guide { opacity: 1; }
+
+.qr-gate-interface .qr-scan-guide::before,
+.qr-gate-interface .qr-scan-guide::after,
+.qr-gate-interface .qr-scan-guide i::before,
+.qr-gate-interface .qr-scan-guide i::after {
+    border-color: #8deaff;
+    filter: drop-shadow(0 0 5px rgba(71, 204, 255, .65));
+}
+
+.qr-scan-beam {
+    position: absolute;
+    inset: 8% 7px auto;
+    height: 2px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, transparent, #8deaff 20%, #fff 50%, #8deaff 80%, transparent);
+    box-shadow: 0 0 14px #64dfff, 0 0 30px rgba(86, 207, 255, .6);
+    opacity: 0;
+}
+
+.qr-scan-beam::before {
+    position: absolute;
+    inset: auto 0 2px;
+    height: 34px;
+    background: linear-gradient(transparent, rgba(116, 230, 255, .18));
+    content: "";
+}
+
+.is-camera-on .qr-scan-beam { animation: qr-scan-sweep 2.6s ease-in-out infinite alternate; }
+.is-qr-processing .qr-scan-beam { animation-play-state: paused; visibility: hidden; }
+@keyframes qr-scan-sweep { from { top: 8%; opacity: .45; } 50% { opacity: 1; } to { top: 91%; opacity: .45; } }
+
+.qr-scan-hud { position: absolute; z-index: 2; top: 12px; left: 12px; pointer-events: none; }
+.qr-scan-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid rgba(171, 230, 255, .24);
+    border-radius: 999px;
+    color: #e3f9ff;
+    background: rgba(8, 31, 52, .78);
+    font: 700 10px/1.2 "DM Sans", Arial, sans-serif;
+    letter-spacing: .04em;
+    backdrop-filter: blur(8px);
+}
+.qr-scan-status i { width: 6px; height: 6px; border-radius: 50%; background: #6ef2be; box-shadow: 0 0 0 3px rgba(110, 242, 190, .12); animation: qr-live-pulse 1.8s ease-in-out infinite; }
+@keyframes qr-live-pulse { 50% { box-shadow: 0 0 0 5px rgba(110, 242, 190, .02); } }
+
+.qr-scan-processing {
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 20px;
+    background: rgba(7, 25, 46, .78);
+    color: #ddf7ff;
+    text-align: center;
+    backdrop-filter: blur(4px);
+}
+.qr-gate-interface .qr-scan-processing b { color: #fff; font-size: 19px; }
+.qr-scan-processing > span:last-child { font-size: 12px; color: #b3d2e5; }
+.qr-scan-spinner { width: 45px; height: 45px; margin-bottom: 6px; border: 3px solid rgba(141, 234, 255, .18); border-top-color: #8deaff; border-right-color: #8deaff; border-radius: 50%; animation: qr-scanner-spin .85s linear infinite; }
+@keyframes qr-scanner-spin { to { transform: rotate(360deg); } }
+
+body.qr-gate-interface.is-qr-result-open { overflow: hidden; }
+.qr-gate-interface .qr-checkin-dialog {
+    --checkin-accent: #13815e;
+    --checkin-soft: #eaf8f1;
+    --checkin-line: #cce9dc;
+    width: min(440px, calc(100vw - 28px));
+    max-width: none;
+    max-height: calc(100vh - 32px);
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgba(220, 231, 242, .9);
+    border-radius: 24px;
+    background: #fff;
+    color: #173454;
+    box-shadow: 0 28px 100px rgba(8, 29, 55, .28);
+    font-family: "DM Sans", Arial, sans-serif;
+}
+.qr-checkin-dialog:not([open]) { display: none; }
+.qr-checkin-dialog[open] { animation: qr-result-appear .22s ease-out; }
+.qr-checkin-dialog::backdrop { background: rgba(8, 24, 45, .6); backdrop-filter: blur(6px); }
+.qr-checkin-dialog[data-state="duplicate"] { --checkin-accent: #235f9b; --checkin-soft: #eaf3ff; --checkin-line: #cfdef1; }
+@keyframes qr-result-appear { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: none; } }
+
+.qr-checkin-content { position: relative; padding: 27px 24px 24px; text-align: center; }
+.qr-checkin-close { position: absolute; top: 10px; right: 10px; display: grid; width: 40px; height: 40px; place-items: center; padding: 0; border: 0; border-radius: 50%; background: #f1f5f9; color: #61758e; font: 400 25px/1 Arial, sans-serif; cursor: pointer; }
+.qr-checkin-close:hover { background: #e5edf5; color: #193f66; }
+.qr-checkin-symbol { display: grid; width: 62px; height: 62px; place-items: center; margin: 0 auto 16px; border: 1px solid var(--checkin-line); border-radius: 20px; background: var(--checkin-soft); color: var(--checkin-accent); box-shadow: 0 0 0 6px #f8fafc; }
+.qr-checkin-symbol svg { display: block; width: 34px; height: 34px; }
+.qr-checkin-eyebrow { margin: 0 0 7px; color: var(--checkin-accent); font-size: 10px; font-weight: 800; letter-spacing: .15em; }
+.qr-checkin-content h2 { margin: 0; color: #173454; font-size: 25px; line-height: 1.2; letter-spacing: -.04em; }
+.qr-checkin-description { max-width: 31ch; margin: 10px auto 20px; color: #718198; font-size: 13px; line-height: 1.5; }
+.qr-checkin-learner { padding: 18px 12px 16px; border-top: 1px solid #e9eff5; }
+.qr-checkin-avatar { display: grid; width: 44px; height: 44px; place-items: center; margin: 0 auto 10px; border: 1px solid #d8e6f5; border-radius: 50%; background: #eef5fc; color: #346798; font-size: 14px; font-weight: 800; }
+.qr-checkin-learner h3 { margin: 0; color: #17385d; font-size: 20px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+.qr-checkin-learner p { margin: 6px 0 0; color: #778aa1; font-size: 12px; line-height: 1.4; }
+.qr-checkin-details { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 0; padding: 12px 0; border: 1px solid #e6edf5; border-radius: 13px; background: #f8fafd; text-align: center; }
+.qr-checkin-details > div { min-width: 0; padding: 0 10px; }
+.qr-checkin-details > div:nth-child(2) { border-left: 1px solid #e1e9f2; }
+.qr-checkin-details dt { margin-bottom: 4px; color: #7c8ca1; font-size: 10px; font-weight: 600; }
+.qr-checkin-details dd { margin: 0; color: #294b6e; font-size: 13px; font-weight: 700; line-height: 1.4; overflow-wrap: anywhere; }
+.qr-checkin-details .qr-checkin-section { grid-column: 1 / -1; margin-top: 10px; padding-top: 10px; border-top: 1px solid #e6edf5; }
+.qr-checkin-time { display: grid; gap: 4px; margin-top: 14px; padding: 16px 12px; border: 1px solid var(--checkin-line); border-radius: 13px; background: var(--checkin-soft); color: var(--checkin-accent); }
+.qr-checkin-time > span { font-size: 11px; font-weight: 700; }
+.qr-checkin-time strong { color: var(--checkin-accent); font-size: 30px; font-weight: 800; line-height: 1.2; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.qr-checkin-time small { margin-top: 2px; color: #718198; font-size: 10px; line-height: 1.4; }
+.qr-checkin-actions { display: grid; grid-template-columns: minmax(0, 1fr) 80px; gap: 9px; margin-top: 20px; }
+.qr-gate-interface .qr-checkin-actions .qr-button { width: 100%; min-height: 46px; padding: 10px 12px; gap: 8px; font-size: 12px; line-height: 1.3; }
+.qr-checkin-dialog button:focus-visible { outline: 3px solid #88befa; outline-offset: 3px; }
+.qr-checkin-content h2:focus { outline: none; }
+
+@media (max-width: 360px), (max-height: 700px) {
+    .qr-checkin-content { padding: 21px 18px 18px; }
+    .qr-checkin-symbol { width: 50px; height: 50px; margin-bottom: 12px; border-radius: 16px; }
+    .qr-checkin-content h2 { font-size: 23px; }
+    .qr-checkin-description { margin-bottom: 12px; }
+    .qr-checkin-learner { padding-block: 12px; }
+    .qr-checkin-avatar { display: none; }
+    .qr-checkin-time { padding: 12px; }
+    .qr-checkin-actions { margin-top: 15px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qr-gate-interface .qr-scan-beam,
+    .qr-gate-interface .qr-scan-status i,
+    .qr-gate-interface .qr-scan-spinner,
+    .qr-checkin-dialog[open] { animation: none; }
+    .qr-gate-interface .is-camera-on .qr-scan-beam { top: 50%; opacity: .8; }
+}

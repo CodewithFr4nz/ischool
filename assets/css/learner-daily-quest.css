@@ -1,0 +1,470 @@
+body.learner-interface .learner-daily-quest {
+    --quest-ink: #17345e;
+    --quest-muted: #607593;
+    --quest-line: #dce8f6;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--quest-line);
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 92% 0%, rgba(211, 229, 255, .5), transparent 38%),
+        #fff;
+    box-shadow: 0 10px 28px rgba(29, 57, 95, .055);
+    color: var(--quest-ink);
+}
+
+body.learner-home-interface .learner-home-desktop-engagement {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 16px;
+    margin-bottom: 17px;
+}
+
+body.learner-home-interface .learner-home-desktop-streak {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 21px 18px;
+    border: 1px solid #dce8f6;
+    border-radius: 22px;
+    background:
+        radial-gradient(ellipse at 90% 5%, rgba(255, 255, 255, .78), transparent 40%),
+        linear-gradient(145deg, #e9f2ff, #f8fbff);
+    box-shadow: 0 10px 28px rgba(29, 57, 95, .055);
+    color: #17345e;
+    text-decoration: none;
+}
+
+body.learner-home-interface .learner-home-desktop-streak:hover { border-color: #b7d1f2; }
+body.learner-home-interface .learner-home-desktop-streak:focus-visible { outline: 3px solid rgba(37, 99, 235, .5); outline-offset: 3px; }
+
+body.learner-home-interface .learner-home-desktop-streak-icon {
+    display: grid;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 52px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .9);
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 5px 15px rgba(40, 79, 132, .08);
+}
+
+body.learner-home-interface .learner-home-desktop-streak-icon svg { width: 29px; height: 37px; }
+
+body.learner-home-interface .learner-home-desktop-streak-copy {
+    display: grid;
+    min-width: 0;
+    gap: 7px;
+}
+
+body.learner-home-interface .learner-home-desktop-streak-copy > small {
+    color: #5577a5;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+
+body.learner-home-interface .learner-home-desktop-streak-copy > b { color: #183a68; font-size: 27px; line-height: 1; }
+body.learner-home-interface .learner-home-desktop-streak-copy > b span:last-child { color: #557092; font-size: 13px; font-weight: 700; }
+body.learner-home-interface .learner-home-desktop-streak-copy > span { color: #617694; font-size: 11px; line-height: 1.4; }
+
+body.learner-home-interface .learner-home-desktop-streak-copy > i {
+    margin-top: 3px;
+    color: #3266a5;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 750;
+}
+
+@media (max-width: 980px) {
+    body.learner-home-interface .learner-home-desktop-engagement { grid-template-columns: minmax(0, 1fr); }
+    body.learner-home-interface .learner-home-desktop-streak { padding: 15px 17px; }
+    body.learner-home-interface .learner-home-desktop-streak-copy { grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; }
+    body.learner-home-interface .learner-home-desktop-streak-copy > small,
+    body.learner-home-interface .learner-home-desktop-streak-copy > span { grid-column: 1; }
+    body.learner-home-interface .learner-home-desktop-streak-copy > b { grid-column: 2; grid-row: 1 / span 2; }
+    body.learner-home-interface .learner-home-desktop-streak-copy > i { display: none; }
+}
+
+body.learner-interface .learner-daily-quest-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px 0;
+}
+
+body.learner-interface .learner-daily-quest-heading .eyebrow {
+    margin: 0 0 6px;
+    color: #5076aa;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .1em;
+}
+
+body.learner-interface .learner-daily-quest-heading h2 {
+    margin: 0;
+    color: var(--quest-ink);
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -.35px;
+    line-height: 1.18;
+}
+
+body.learner-interface .learner-daily-quest-stamps {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    border: 1px solid #f0d78d;
+    border-radius: 999px;
+    background: #fff8df;
+    color: #775818;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+body.learner-interface .learner-daily-quest-stamps svg {
+    width: 17px;
+    height: 17px;
+    fill: #f4bd3e;
+}
+
+body.learner-interface .learner-daily-quest-stamps b { color: #62480e; }
+
+body.learner-interface .learner-daily-quest-collection {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 12px 22px 0;
+    padding: 8px 10px;
+    border: 1px solid #e7edf6;
+    border-radius: 12px;
+    background: rgba(247, 250, 255, .86);
+}
+
+body.learner-interface .learner-daily-quest-collection.is-unlocked {
+    border-color: #f0d78d;
+    background: #fff9e6;
+}
+
+body.learner-interface .learner-daily-quest-collection-icon {
+    display: grid;
+    flex: 0 0 27px;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+    border-radius: 9px;
+    background: #e8f0fc;
+    color: #537aaa;
+}
+
+body.learner-interface .learner-daily-quest-collection.is-unlocked .learner-daily-quest-collection-icon { background: #ffecb1; color: #a37310; }
+body.learner-interface .learner-daily-quest-collection-icon svg { width: 16px; height: 16px; fill: currentColor; }
+body.learner-interface .learner-daily-quest-collection-copy { display: grid; min-width: 0; gap: 2px; }
+body.learner-interface .learner-daily-quest-collection-copy b { color: #385777; font-size: 10px; line-height: 1.25; }
+body.learner-interface .learner-daily-quest-collection-copy small { color: #6d8098; font-size: 9px; line-height: 1.3; }
+body.learner-interface .learner-daily-quest-collection.is-unlocked .learner-daily-quest-collection-copy b { color: #775818; }
+
+body.learner-interface .learner-daily-quest-body {
+    display: grid;
+    grid-template-columns: 138px minmax(0, 1fr);
+    align-items: stretch;
+    gap: 20px;
+    padding: 18px 22px 22px;
+}
+
+body.learner-interface .learner-daily-quest-scene {
+    position: relative;
+    display: grid;
+    min-height: 176px;
+    align-content: center;
+    justify-items: center;
+    gap: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, .85);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #e4efff, #f4f8ff 72%);
+}
+
+body.learner-interface .learner-daily-quest-scene::before,
+body.learner-interface .learner-daily-quest-scene::after {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    border: 1px solid rgba(90, 139, 207, .13);
+    border-radius: 50%;
+    content: "";
+}
+
+body.learner-interface .learner-daily-quest-scene::before { top: -39px; left: -24px; }
+body.learner-interface .learner-daily-quest-scene::after { right: -33px; bottom: -45px; width: 100px; height: 100px; }
+
+body.learner-interface .learner-daily-quest-scene-illustration {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 76px;
+    height: 76px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .95);
+    border-radius: 24px;
+    background: rgba(255, 255, 255, .78);
+    box-shadow: 0 10px 21px rgba(45, 90, 151, .1);
+    color: #3776bf;
+}
+
+body.learner-interface .learner-daily-quest-scene-illustration svg {
+    width: 54px;
+    height: 54px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2.2;
+}
+
+body.learner-interface .learner-daily-quest-scene-caption {
+    position: relative;
+    z-index: 1;
+    color: #42638b;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+body.learner-interface .learner-daily-quest-scene-spark {
+    position: absolute;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #f1bd4e;
+}
+
+body.learner-interface .learner-daily-quest-scene-spark-one { top: 25px; right: 28px; }
+body.learner-interface .learner-daily-quest-scene-spark-two { bottom: 31px; left: 22px; width: 5px; height: 5px; background: #72b99b; }
+body.learner-interface .learner-daily-quest.is-complete .learner-daily-quest-scene { background: linear-gradient(145deg, #e1f5e8, #f4fbf5 72%); }
+body.learner-interface .learner-daily-quest.is-complete .learner-daily-quest-scene-illustration { color: #308456; }
+body.learner-interface .learner-daily-quest.is-complete .learner-daily-quest-scene-spark { background: #39aa68; }
+body.learner-interface .learner-daily-quest-content { min-width: 0; }
+
+body.learner-interface .learner-daily-quest-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    color: #6b7f9c;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+body.learner-interface .learner-daily-quest-content h3 {
+    margin: 6px 0 5px;
+    color: #17345e;
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.28;
+}
+
+body.learner-interface .learner-daily-quest-story,
+body.learner-interface .learner-daily-quest-prompt {
+    margin: 0;
+    color: #526984;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+body.learner-interface .learner-daily-quest-recovery {
+    margin: 9px 0 0;
+    padding: 8px 10px;
+    border: 1px solid #f0dfa9;
+    border-radius: 10px;
+    background: #fff9e9;
+    color: #74581d;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+body.learner-interface .learner-daily-quest-play { margin-top: 12px; }
+body.learner-interface .learner-daily-quest-prompt { margin-bottom: 8px; color: #233e60; font-weight: 750; }
+
+body.learner-interface .learner-daily-quest-choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+body.learner-interface .learner-daily-quest-choice {
+    min-height: 37px;
+    padding: 8px 12px;
+    border: 1px solid #d6e3f3;
+    border-radius: 11px;
+    background: #f7faff;
+    color: #29496f;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.35;
+    transition: border-color .15s ease, background .15s ease, transform .15s ease;
+}
+
+body.learner-interface .learner-daily-quest-choice:hover:not(:disabled) {
+    transform: translateY(-1px);
+    border-color: #7ba9e4;
+    background: #edf5ff;
+}
+
+body.learner-interface .learner-daily-quest-choice:focus-visible,
+body.learner-interface .learner-daily-quest-solution:focus-visible {
+    outline: 3px solid rgba(53, 122, 216, .32);
+    outline-offset: 2px;
+}
+
+body.learner-interface .learner-daily-quest-choice:disabled { cursor: wait; opacity: .68; }
+
+body.learner-interface .learner-daily-quest-solution {
+    margin-top: 8px;
+    padding: 4px 2px;
+    border: 0;
+    background: transparent;
+    color: #5578a4;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+body.learner-interface .learner-daily-quest-feedback {
+    min-height: 16px;
+    margin: 7px 0 0;
+    color: #43638b;
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+body.learner-interface .learner-daily-quest-feedback.is-error { color: #a23838; }
+body.learner-interface .learner-daily-quest-feedback.is-success { color: #26734b; }
+
+body.learner-interface .learner-daily-quest-complete {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 11px 12px;
+    border: 1px solid #cae9d6;
+    border-radius: 13px;
+    background: #f0fbf4;
+}
+
+body.learner-interface .learner-daily-quest-complete[hidden],
+body.learner-interface .learner-daily-quest-play[hidden] { display: none; }
+
+body.learner-interface .learner-daily-quest-complete-mark {
+    display: grid;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    place-items: center;
+    border-radius: 50%;
+    background: #d6f1df;
+    color: #227247;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+body.learner-interface .learner-daily-quest-complete b { color: #286442; font-size: 12px; }
+body.learner-interface .learner-daily-quest-complete p { margin: 3px 0 0; color: #4a7159; font-size: 11px; line-height: 1.45; }
+
+body.learner-interface .learner-daily-quest-unavailable {
+    margin: 16px 22px 22px;
+    padding: 14px 16px;
+    border: 1px dashed #d5e1f0;
+    border-radius: 14px;
+    background: #f8faff;
+    color: #637894;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+body.learner-interface .learner-daily-quest-dashboard-mobile { display: none; }
+
+body.learner-interface .learner-streak-task-panel .learner-daily-quest {
+    border: 0;
+    border-radius: 16px;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-heading { padding: 0 0 14px; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-collection { margin: 0 0 12px; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-body { grid-template-columns: 90px minmax(0, 1fr); gap: 14px; padding: 0; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-scene { min-height: 146px; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-scene-illustration { width: 62px; height: 62px; border-radius: 20px; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-scene-illustration svg { width: 45px; height: 45px; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-content h3 { font-size: 15px; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-choice { font-size: 10px; }
+body.learner-interface .learner-streak-task-panel .learner-daily-quest-unavailable { margin: 0; }
+
+@media (max-width: 980px) {
+    body.learner-interface .learner-streak-task-panel .learner-daily-quest-body { grid-template-columns: 100px minmax(0, 1fr); }
+}
+
+@media (max-width: 760px) {
+    body.learner-home-interface .learner-home-desktop-engagement { display: none; }
+    body.learner-interface .learner-daily-quest-dashboard-desktop { display: none; }
+    body.learner-interface .learner-daily-quest-dashboard-mobile { display: block; }
+
+    body.learner-interface .learner-daily-quest {
+        border-color: rgba(255, 255, 255, .88);
+        border-radius: 20px;
+        background:
+            radial-gradient(ellipse at 92% 0%, rgba(211, 229, 255, .45), transparent 40%),
+            linear-gradient(135deg, rgba(255, 255, 255, .88), rgba(243, 248, 255, .78));
+        box-shadow: 0 8px 22px rgba(40, 79, 132, .065), inset 0 1px 0 rgba(255, 255, 255, .88);
+    }
+
+    body.learner-interface .learner-daily-quest-heading { gap: 10px; padding: 15px 15px 0; }
+    body.learner-interface .learner-daily-quest-heading .eyebrow { margin-bottom: 5px; font-size: 9px; }
+    body.learner-interface .learner-daily-quest-heading h2 { font-size: 18px; }
+    body.learner-interface .learner-daily-quest-stamps { gap: 5px; padding: 6px 8px; font-size: 10px; }
+    body.learner-interface .learner-daily-quest-stamps svg { width: 15px; height: 15px; }
+    body.learner-interface .learner-daily-quest-collection { margin: 10px 15px 0; padding: 7px 9px; }
+    body.learner-interface .learner-daily-quest-collection-copy b { font-size: 9px; }
+    body.learner-interface .learner-daily-quest-collection-copy small { font-size: 8px; }
+    body.learner-interface .learner-daily-quest-body { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; padding: 13px 15px 16px; }
+    body.learner-interface .learner-daily-quest-scene { min-height: 128px; gap: 7px; border-radius: 15px; }
+    body.learner-interface .learner-daily-quest-scene-illustration { width: 53px; height: 53px; border-radius: 17px; }
+    body.learner-interface .learner-daily-quest-scene-illustration svg { width: 39px; height: 39px; }
+    body.learner-interface .learner-daily-quest-scene-caption { max-width: 64px; font-size: 8px; text-align: center; }
+    body.learner-interface .learner-daily-quest-content h3 { margin-top: 5px; font-size: 14px; }
+    body.learner-interface .learner-daily-quest-meta { gap: 4px; font-size: 9px; }
+    body.learner-interface .learner-daily-quest-story,
+    body.learner-interface .learner-daily-quest-prompt { font-size: 11px; }
+    body.learner-interface .learner-daily-quest-play { margin-top: 9px; }
+    body.learner-interface .learner-daily-quest-choices { gap: 6px; }
+    body.learner-interface .learner-daily-quest-choice { min-height: 38px; padding: 8px 10px; border-radius: 10px; font-size: 10px; }
+    body.learner-interface .learner-daily-quest-feedback { font-size: 10px; }
+    body.learner-interface .learner-daily-quest-unavailable { margin: 12px 15px 16px; padding: 12px; font-size: 11px; }
+
+    body.learner-interface .learner-streak-task-panel .learner-daily-quest-body { grid-template-columns: 62px minmax(0, 1fr); gap: 10px; }
+    body.learner-interface .learner-streak-task-panel .learner-daily-quest-collection { margin: 0 0 10px; }
+    body.learner-interface .learner-streak-task-panel .learner-daily-quest-scene { min-height: 118px; }
+    body.learner-interface .learner-streak-task-panel .learner-daily-quest-scene-illustration { width: 48px; height: 48px; }
+    body.learner-interface .learner-streak-task-panel .learner-daily-quest-scene-illustration svg { width: 36px; height: 36px; }
+}
+
+@media (max-width: 380px) {
+    body.learner-interface .learner-daily-quest-body { grid-template-columns: 1fr; }
+    body.learner-interface .learner-daily-quest-scene { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.learner-interface .learner-daily-quest-choice { transition: none; }
+}

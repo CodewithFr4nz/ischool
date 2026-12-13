@@ -1,0 +1,36 @@
+.school-head-staff-management-grid {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 16px;
+    margin: 16px 0;
+}
+
+.school-head-staff-management-grid > .dash-panel { margin-bottom: 0; }
+.school-head-staff-credential { margin: 16px 0; border-color: #b7ddc2; background: #f2fbf4; }
+.school-head-staff-credential h3 { margin: 0; }
+.school-head-staff-credential code { display: inline-block; padding: 10px 14px; border: 1px dashed #79ad88; border-radius: 9px; background: #fff; color: #183d25; font-size: 16px; font-weight: 800; letter-spacing: .06em; }
+.school-head-subject-catalog-list { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.school-head-subject-catalog-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 9px 11px; border: 1px solid #e8edf2; border-radius: 9px; background: #fff; }
+.school-head-subject-catalog-list li b { color: #284768; }
+.school-head-subject-catalog-list li span { color: #657995; text-align: right; }
+.school-head-staff-subject-select { min-height: 132px !important; padding: 7px 10px !important; }
+.school-head-password-table-wrap { overflow-x: auto; }
+.school-head-password-table { min-width: 940px; }
+.school-head-password-table td { vertical-align: top; }
+.school-head-coordinator-subject-form { display: grid; gap: 7px; margin-top: 9px; }
+.school-head-coordinator-subject-form select { min-width: 190px; min-height: 86px; padding: 6px 8px; border: 1px solid #dbe4ef; border-radius: 8px; background: #fff; color: #284768; }
+.school-head-coordinator-subject-form .button,
+.school-head-staff-status-form .button { min-height: 32px; padding: 0 10px; font-size: 10px; }
+.school-head-password-form { display: grid; gap: 7px; min-width: 190px; }
+.school-head-password-form input { min-height: 34px; padding: 0 8px; border: 1px solid #dbe4ef; border-radius: 7px; }
+.school-head-password-form .button { min-height: 34px; }
+.school-head-staff-status-form { margin-top: 7px; }
+
+@media (max-width: 900px) {
+    .school-head-staff-management-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+    .school-head-subject-catalog-list li { flex-direction: column; }
+    .school-head-subject-catalog-list li span { text-align: left; }
+}

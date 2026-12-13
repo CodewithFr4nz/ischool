@@ -1,0 +1,43 @@
+/* Restore the original story-led homepage on desktop. Mobile has its own markup and stylesheet. */
+@media (min-width: 761px) {
+    html:has(body.public-home) { scroll-behavior: smooth; scroll-padding-top: 94px; }
+    body.public-home {
+        --home-header-height: 82px;
+        background: #f8faff;
+        color: var(--home-ink, #102f50);
+        font-family: "DM Sans", Arial, sans-serif;
+    }
+
+    body.public-home::before { display: none !important; }
+    body.public-home .desktop-homepage { display: block !important; width: 100%; }
+    body.public-home .mobile-homepage-reference { display: none !important; }
+    body.public-home .site-footer.division-site-footer { display: block !important; }
+
+    body.public-home .site-header { position: sticky; z-index: 50; top: 0; }
+    body.public-home .header-inner.wrap {
+        width: min(1160px, calc(100% - 64px));
+        height: var(--home-header-height);
+        min-height: var(--home-header-height);
+        gap: 28px;
+    }
+    body.public-home .brand { display: inline-flex; min-width: 0; align-items: center; gap: 10px; }
+    body.public-home .brand-mark.division-seal-mark { display: block; width: 66px; height: 66px; flex: 0 0 66px; }
+    body.public-home .brand .brand-text { display: flex !important; flex-direction: column; line-height: 1.08; }
+    body.public-home .mobile-brand-text { display: none !important; }
+    body.public-home .main-nav .desktop-home-nav-link { display: inline-flex; align-items: center; white-space: nowrap; }
+    body.public-home .main-nav .mobile-home-nav-link { display: none !important; }
+    body.public-home .nav-toggle { display: none; }
+
+    body.public-home .hero { scroll-margin-top: var(--home-header-height); }
+    body.public-home .trust-strip { display: block !important; }
+    body.public-home #portals,
+    body.public-home #feature-band,
+    body.public-home #roles-overview { scroll-margin-top: var(--home-header-height); }
+    body.public-home .about-section { position: relative; }
+    body.public-home .legacy-home-anchor { position: absolute; top: 0; left: 0; width: 1px; height: 1px; }
+
+    body.public-home :is(.main-nav a, .header-actions a, .desktop-homepage a, .division-site-footer a):focus-visible {
+        outline: 3px solid #4388ed;
+        outline-offset: 3px;
+    }
+}

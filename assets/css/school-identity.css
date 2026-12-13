@@ -1,0 +1,142 @@
+body.teacher-interface .teacher-school-identity {
+    display: flex;
+    width: max-content;
+    min-width: max-content;
+    max-width: none;
+    min-height: 30px;
+    flex-direction: column;
+    justify-content: center;
+    justify-self: start;
+    padding-left: 16px;
+    border-left: 1px solid #cdd5e0;
+    color: #172f52;
+    line-height: 1.08;
+    transform: translateY(-1px);
+    white-space: nowrap;
+}
+
+body.teacher-interface .teacher-school-identity b {
+    overflow: visible;
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -.2px;
+    text-overflow: clip;
+    white-space: nowrap;
+}
+
+body.teacher-interface .header-inner.teacher-header-inner:has(.teacher-school-identity) {
+    grid-template-columns: auto max-content minmax(140px, 1fr) auto auto;
+}
+
+@media (min-width: 1221px) and (max-width: 1800px) {
+    body.teacher-interface .header-inner.teacher-header-inner:has(.teacher-school-identity) {
+        grid-template-columns: auto max-content minmax(80px, 1fr) auto;
+        gap: 12px;
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    body.teacher-interface .teacher-header-date {
+        display: none;
+    }
+
+    body.teacher-interface .header-actions {
+        gap: 9px;
+        padding-left: 10px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 1220px) {
+    body.teacher-interface .header-inner.teacher-header-inner:has(.teacher-school-identity) {
+        grid-template-areas: "brand school" "search actions";
+        grid-template-columns: minmax(0, 1fr) max-content;
+        height: auto;
+        min-height: 72px;
+        gap: 9px 14px;
+        padding: 10px 14px;
+    }
+
+    body.teacher-interface .teacher-header-inner > .brand {
+        grid-area: brand;
+    }
+
+    body.teacher-interface .teacher-school-identity {
+        grid-area: school;
+        transform: translateY(1px);
+    }
+
+    body.teacher-interface .teacher-header-search {
+        grid-area: search;
+        width: 100%;
+        max-width: none;
+        justify-self: stretch;
+    }
+
+    body.teacher-interface .teacher-header-date {
+        display: none;
+    }
+
+    body.teacher-interface .header-actions {
+        grid-area: actions;
+        gap: 7px;
+        justify-self: end;
+        padding-left: 0;
+    }
+
+    body.teacher-interface .header-actions .teacher-header-message-link.staff-message-header-link {
+        width: 40px;
+        min-width: 40px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    body.teacher-interface .header-actions .staff-message-header-label {
+        display: none;
+    }
+}
+
+@media (max-width: 760px) {
+    body.teacher-interface .header-inner.teacher-header-inner:has(.teacher-school-identity) {
+        grid-template-areas: "brand" "school" "search" "actions";
+        grid-template-columns: minmax(0, 1fr);
+        height: auto;
+        min-height: 68px;
+        gap: 9px;
+        padding: 10px 16px;
+    }
+
+    body.teacher-interface .teacher-header-inner > .brand {
+        grid-area: brand;
+    }
+
+    body.teacher-interface .teacher-school-identity {
+        grid-area: school;
+        min-height: 30px;
+        justify-self: start;
+        padding-left: 11px;
+        transform: none;
+    }
+
+    body.teacher-interface .teacher-header-search {
+        grid-area: search;
+        width: 100%;
+        max-width: none;
+        justify-self: stretch;
+    }
+
+    body.teacher-interface .teacher-header-date {
+        display: none;
+    }
+
+    body.teacher-interface .header-actions {
+        grid-area: actions;
+        justify-self: end;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 450px) {
+    body.teacher-interface .teacher-school-identity b {
+        font-size: 14px;
+    }
+}

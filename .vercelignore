@@ -1,0 +1,9 @@
+/private/
+/database/
+/migrations/
+/.env
+/.env.*
+/.vercel/
+/uploads/
+/ischool_portal*.sql
+*.sql.gz

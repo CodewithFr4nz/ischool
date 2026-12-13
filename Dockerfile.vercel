@@ -1,0 +1,21 @@
+FROM dunglas/frankenphp:1-php8.4-alpine
+
+RUN install-php-extensions \
+    pdo_mysql \
+    mbstring \
+    dom \
+    curl
+
+WORKDIR /app
+
+COPY deploy/vercel/Caddyfile /etc/caddy/Caddyfile
+COPY . /app
+
+# Keep PHP's built-in fallback session directory writable. Set
+# ISCHOOL_SESSION_STORE=mysql in Vercel and apply database/migrate_app_sessions.sql
+# to use the shared MySQL-backed session handler instead.
+RUN printf 'session.save_path=/tmp\n' > /usr/local/etc/php/conf.d/zz-vercel.ini
+
+ENV PORT=80
+
+CMD ["frankenphp", "run", "--config", "/etc/caddy/Caddyfile"]

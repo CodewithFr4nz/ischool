@@ -1,0 +1,924 @@
+﻿.ilaw-planner {
+  --ilaw-ink: #1d3150;
+  --ilaw-muted: #68798e;
+  --ilaw-line: #dfe6ed;
+  --ilaw-blue: #17427f;
+  --ilaw-soft: #f4f7fb;
+  padding: clamp(17px, 2.3vw, 28px);
+  color: var(--ilaw-ink);
+}
+
+.ilaw-approval-record{margin-top:28px;padding:18px 0 8px;border-top:1px solid #cbd5e1;break-inside:avoid}.ilaw-approval-record-title{margin:0 0 15px;color:#173d78;font-size:.75rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.ilaw-approval-record-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.ilaw-approval-record-item{display:flex;min-width:0;min-height:95px;flex-direction:column;align-items:flex-start;gap:5px;padding-top:0}.ilaw-approval-record-line{width:100%;height:1px;margin:1px 0 2px;background:#173d78}.ilaw-approval-record-label{color:#52647f;font-size:.9rem}.ilaw-approval-record-name{color:#102b50;font-weight:700;line-height:1.3;overflow-wrap:anywhere}.ilaw-approval-record-role,.ilaw-approval-record-date{color:#667995;font-size:.85rem}.ilaw-approval-record-date{font-style:normal}
+@media(max-width:760px){.ilaw-approval-record-grid{gap:10px}.ilaw-approval-record-item{min-height:105px}.ilaw-approval-record-label,.ilaw-approval-record-name,.ilaw-approval-record-role,.ilaw-approval-record-date{font-size:.75rem}}
+
+.ilaw-heading,
+.ilaw-preview-toolbar,
+.ilaw-key-card,
+.ilaw-section-title,
+.ilaw-form-actions,
+.ilaw-key-controls {
+  display: flex;
+  align-items: center;
+}
+
+.ilaw-heading {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 19px;
+  border-bottom: 1px solid var(--ilaw-line);
+}
+
+.ilaw-heading > div:first-child { flex: 1 1 400px; }
+.ilaw-heading .ilaw-back-link {
+  min-height: 46px;
+  margin: 0;
+  padding: 0 18px;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ilaw-heading .eyebrow,
+.ilaw-key-card .eyebrow,
+.ilaw-preview-toolbar .eyebrow {
+  margin: 0 0 5px;
+  color: #6083ad;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .11em;
+}
+
+.ilaw-heading h2,
+.ilaw-key-card h3,
+.ilaw-preview-toolbar h3 {
+  margin: 0;
+  color: #233e65;
+  font: 750 20px/1.25 Manrope, sans-serif;
+  letter-spacing: -.35px;
+}
+
+.ilaw-heading > div > p:last-child,
+.ilaw-key-card > div:first-child > p:last-child {
+  max-width: 700px;
+  margin: 6px 0 0;
+  color: var(--ilaw-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ilaw-key-help { color: #3469a6; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+.ilaw-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+.ilaw-heading-mark {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #dce6f3;
+  border-radius: 17px;
+  background: #f3f7fc;
+  color: #3671ae;
+  font: 800 11px Manrope, sans-serif;
+  letter-spacing: .02em;
+}
+
+.ilaw-key-card {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 22px;
+  margin: 16px 0;
+  padding: 15px 17px;
+  border: 1px solid #dfe8f3;
+  border-radius: 13px;
+  background: #f7faff;
+}
+
+.ilaw-key-reminder{position:sticky;top:calc(var(--teacher-navbar-offset,68px) + var(--teacher-masthead-height,84px) + 8px);z-index:30;display:flex;align-items:center;gap:11px;margin:12px 0;padding:10px 13px;border:1px solid #eadcb8;border-radius:11px;background:#fffaf0;box-shadow:0 5px 16px rgba(50,65,88,.1)}.ilaw-key-reminder[hidden]{display:none}.ilaw-key-reminder-icon{display:grid;width:32px;height:32px;flex:0 0 auto;place-items:center;border-radius:9px;background:#f4e8c9;color:#775b1b;font-size:10px;font-weight:850;letter-spacing:.03em}.ilaw-key-reminder-copy{display:grid;gap:2px;min-width:0}.ilaw-key-reminder-copy b{color:#304764;font-size:12px}.ilaw-key-reminder-copy small{color:#697d96;font-size:10px;line-height:1.4}.ilaw-key-reminder>.button{min-height:34px;flex:0 0 auto;margin-left:auto;padding:0 11px;border:1px solid #d9e2ee;border-radius:8px;background:#fff;color:#315b88;font-size:10px;white-space:nowrap}.ilaw-key-reminder>.button:hover{background:#f3f7fc}
+
+.ilaw-key-card h3 {
+  font-size: 13px;
+}
+
+.ilaw-key-card > div:first-child {
+  flex: 1 1 240px;
+}
+
+.ilaw-key-controls {
+  flex: 1 1 360px;
+  justify-content: flex-end;
+  gap: 7px;
+}
+
+.ilaw-key-field {
+  position: relative;
+  display: block;
+  flex: 1 1 180px;
+}
+
+.ilaw-key-field input {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 43px 0 11px;
+  border: 1px solid #d7e0ea;
+  border-radius: 8px;
+  background: #fff;
+  color: #2a3f5e;
+  font: 11px "DM Sans", sans-serif;
+}
+
+.ilaw-key-visibility {
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  transform: translateY(-50%);
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #526f91;
+  cursor: pointer;
+}
+
+.ilaw-key-visibility:hover { background: #eef4fb; color: #245b99; }
+.ilaw-key-visibility:focus-visible { outline: 2px solid #85a8d5; outline-offset: 1px; }
+.ilaw-key-visibility svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ilaw-key-visibility .ilaw-eye-closed,
+.ilaw-key-visibility[aria-pressed="true"] .ilaw-eye-open { display: none; }
+.ilaw-key-visibility[aria-pressed="true"] .ilaw-eye-closed { display: block; }
+
+.ilaw-key-controls .button {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.ilaw-key-status {
+  flex-basis: 100%;
+  color: #8795a5;
+  font-size: 9px;
+}
+
+.ilaw-key-status[data-state="ready"] { color: #387951; }
+.ilaw-key-status[data-state="error"] { color: #a64242; }
+
+.ilaw-migration-note { margin: 0 0 16px; }
+.ilaw-migration-note b { display: block; margin-bottom: 3px; }
+.ilaw-planner > .inline-hint a { color: #315d96; font-weight: 700; text-decoration: underline; }
+
+.ilaw-workspace {
+  display: grid;
+  grid-template-columns: minmax(300px, .88fr) minmax(440px, 1.12fr);
+  gap: 17px;
+  align-items: start;
+}
+
+.ilaw-input-form,
+.ilaw-preview-panel {
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid var(--ilaw-line);
+  border-radius: 13px;
+  background: #fff;
+}
+
+.ilaw-input-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.ilaw-section-title {
+  align-items: flex-start;
+  gap: 10px;
+  padding-bottom: 1px;
+}
+
+.ilaw-section-title > span {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 8px;
+  background: #eaf1fb;
+  color: #2f62a1;
+  font: 800 12px Manrope, sans-serif;
+}
+
+.ilaw-section-title h3 {
+  margin: 1px 0 0;
+  color: #2a466c;
+  font: 750 17px/1.3 Manrope, sans-serif;
+}
+
+.ilaw-section-title p {
+  margin: 4px 0 0;
+  color: #8190a1;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ilaw-quick-fill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  margin-top: -5px;
+}
+
+.ilaw-quick-fill > span {
+  color: #7e8ea2;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .04em;
+}
+
+.ilaw-quick-fill-button {
+  min-height: 31px;
+  padding: 0 11px;
+  border: 1px solid #d8e4f3;
+  border-radius: 18px;
+  background: #f7faff;
+  color: #315f96;
+  font: 700 13px "DM Sans", sans-serif;
+  cursor: pointer;
+  transition: border-color .18s, background .18s, transform .18s;
+}
+
+.ilaw-quick-fill-button:hover {
+  transform: translateY(-1px);
+  border-color: #aac4e4;
+  background: #eef5ff;
+}
+
+.ilaw-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.ilaw-draft-shelf {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: -4px;
+  padding: 9px 11px;
+  border: 1px solid #e1eaf5;
+  border-radius: 10px;
+  background: #f7faff;
+}
+
+.ilaw-draft-shelf-icon {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  flex: 0 0 27px;
+  place-items: center;
+  border-radius: 8px;
+  background: #e8f0fb;
+  color: #4275ad;
+  font-size: 17px;
+}
+
+.ilaw-draft-shelf-copy { display: flex; min-width: 0; flex: 1; flex-direction: column; gap: 2px; }
+.ilaw-draft-shelf-copy small { color: #7890ad; font-size: 10px; font-weight: 800; letter-spacing: .08em; }
+.ilaw-draft-shelf-copy b { overflow: hidden; color: #304b70; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.ilaw-draft-shelf-copy > span { color: #657991; font-size: 12px; line-height: 1.45; }
+.ilaw-draft-shelf-state { flex: 0 0 auto; padding: 6px 9px; border-radius: 20px; background: #eaf5ee; color: #438160; font-size: 11px; font-weight: 750; }
+.ilaw-draft-shelf-state[data-state="saving"] { background: #fff5df; color: #986f19; }
+.ilaw-draft-shelf-state[data-state="error"] { background: #fff0f0; color: #b64c4c; }
+
+.ilaw-input-form label {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  color: #536a86;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ilaw-input-form input:not([type="checkbox"]):not([type="file"]),
+.ilaw-input-form select,
+.ilaw-input-form textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #dce4ed;
+  border-radius: 8px;
+  outline: none;
+  background: #fff;
+  color: #243a59;
+  font: 14px/1.5 "DM Sans", sans-serif;
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+
+.ilaw-input-form textarea { min-height: 88px; resize: vertical; }
+.ilaw-input-form input:focus,
+.ilaw-input-form select:focus,
+.ilaw-input-form textarea:focus,
+.ilaw-key-field input:focus {
+  border-color: #85a8d5;
+  box-shadow: 0 0 0 3px rgb(75 127 189 / 12%);
+}
+
+.ilaw-wide-field { width: 100%; }
+
+.ilaw-match-toggle {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 9px !important;
+  padding: 10px 11px;
+  border: 1px solid #e4ebf3;
+  border-radius: 9px;
+  background: #fbfcfe;
+}
+
+.ilaw-match-toggle input { margin: 2px 0 0; accent-color: #2861a6; }
+.ilaw-match-toggle span b,
+.ilaw-match-toggle span small { display: block; }
+.ilaw-match-toggle span b { color: #3b5574; font-size: 13px; }
+.ilaw-match-toggle span small { margin-top: 3px; color: #687d96; font-size: 12px; font-weight: 500; line-height: 1.5; }
+
+.ilaw-session-heading { margin-top: 4px; }
+
+.ilaw-session-configs { display: flex; flex-direction: column; gap: 9px; }
+
+.ilaw-session-config {
+  min-width: 0;
+  margin: 0;
+  padding: 11px;
+  border: 1px solid #e3eaf2;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.ilaw-session-config[hidden],
+.ilaw-objective-fields label[hidden] { display: none !important; }
+
+.ilaw-session-config legend {
+  padding: 0 5px;
+  color: #38659d;
+  font: 750 13px Manrope, sans-serif;
+}
+
+.ilaw-session-config .ilaw-form-grid { margin-bottom: 8px; }
+.ilaw-objective-fields { display: grid; gap: 7px; }
+
+.ilaw-file-field input[type="file"] {
+  display: block;
+  max-width: 100%;
+  padding: 9px;
+  border: 1px dashed #cbd8e7;
+  border-radius: 8px;
+  color: #687d96;
+  font: 13px "DM Sans", sans-serif;
+}
+
+.ilaw-file-field small {
+  color: #8a98a8;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.ilaw-remove-reference {
+  display: block;
+  align-self: flex-start;
+  margin-top: 3px;
+  padding: 2px 0;
+  border: 0;
+  background: transparent;
+  color: #a14b4b;
+  cursor: pointer;
+  font: 650 12px Manrope, sans-serif;
+}
+
+.ilaw-remove-reference[hidden] { display: none; }
+
+.ilaw-form-actions {
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-top: 3px;
+}
+
+.ilaw-form-actions .button {
+  min-height: 40px;
+  padding: 0 15px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+
+.ilaw-form-actions [role="status"] {
+  flex: 1 1 160px;
+  color: #718196;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.ilaw-form-actions .ilaw-draft-status { flex-basis: 100%; }
+.ilaw-form-buttons { display: flex; flex-wrap: wrap; gap: 7px; }
+.ilaw-template-dialog { width: min(540px, calc(100vw - 28px)); max-width: none; padding: 0; border: 1px solid #dce5f1; border-radius: 16px; color: #22364f; box-shadow: 0 20px 70px rgb(24 48 78 / 24%); }
+body.teacher-interface .assessment-option-confirm.ilaw-template-dialog[open] { width: min(540px, calc(100vw - 28px)); padding: 0; }
+.ilaw-template-dialog::backdrop { background: rgb(18 37 63 / 45%); backdrop-filter: blur(2px); }
+.ilaw-template-dialog-content { display: grid; gap: 12px; padding: 23px; }
+.ilaw-template-dialog-content > .eyebrow { margin: 0; color: #6e87a7; font-size: 9px; font-weight: 800; letter-spacing: .1em; }
+.ilaw-template-dialog-content h3 { margin: -6px 0 0; color: #233e65; font: 750 19px/1.25 Manrope, sans-serif; }
+.ilaw-template-dialog-content > p:not(.eyebrow) { margin: -4px 0 2px; color: #68798e; font-size: 11px; line-height: 1.5; }
+.ilaw-template-save-status { min-height: 16px; margin: 0 !important; color: #657993 !important; font-size: 11px !important; }
+.ilaw-template-save-status[data-state="ready"] { color: #267249 !important; }
+.ilaw-template-save-status[data-state="error"] { color: #a64242 !important; }
+.ilaw-template-field { display: grid; gap: 6px; color: #2d4564; font-size: 10px; font-weight: 750; }
+.ilaw-template-field select,
+.ilaw-template-field input { width: 100%; min-height: 40px; padding: 0 11px; border: 1px solid #d5dfeb; border-radius: 8px; background: #fff; color: #253e5f; font: 11px "DM Sans", sans-serif; }
+.ilaw-template-format-note { margin: -6px 0 0 !important; padding: 9px 10px; border-radius: 8px; background: #f4f7fb; color: #68798e !important; font-size: 9px !important; line-height: 1.5; }
+.ilaw-format-choice-note { display: block; margin-top: 5px; color: #61758f; font-size: 12px; font-weight: 500; line-height: 1.5; }
+.ilaw-format-availability { flex-basis: 100%; color: #61758f; font-size: 12px; line-height: 1.5; }
+.ilaw-template-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 4px; }
+.ilaw-draft-status[data-state="ready"] { color: #438160; }
+.ilaw-draft-status[data-state="error"] { color: #b64c4c; }
+
+[data-ilaw-generation-status][data-state="error"],
+[data-ilaw-preview-status][data-state="error"] { color: #a64242; }
+[data-ilaw-generation-status][data-state="ready"],
+[data-ilaw-preview-status][data-state="ready"] { color: #36734f; }
+[data-ilaw-generation-status][data-state="editing"] { color: #2d63a1; }
+
+.ilaw-preview-panel {
+  position: sticky;
+  top: calc(var(--teacher-navbar-offset, 68px) + var(--teacher-masthead-height, 84px) + 12px);
+}
+
+/* A saved plan opened from View plan gets a focused, document-first screen. */
+.dashboard-page[data-ilaw-view-only="1"] .teacher-tool-page-heading { display: none !important; }
+.dashboard-page[data-ilaw-view-only="1"] .teacher-workspace { display: block !important; }
+.dashboard-page[data-ilaw-view-only="1"] .teacher-main { width: 100%; min-width: 0; max-width: none; margin: 0; }
+.dashboard-page[data-ilaw-view-only="1"] .teacher-main > :not([data-ilaw-planner]) { display: none !important; }
+.dashboard-page[data-ilaw-view-only="1"] [data-ilaw-planner] { width: 100%; max-width: none; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.dashboard-page[data-ilaw-view-only="1"] [data-ilaw-planner] > :not(.ilaw-workspace) { display: none !important; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-workspace { display: block; width: min(100%, 1200px); margin: 0 auto; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-input-form { display: none !important; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-panel { position: static; width: 100%; margin: 0; padding: 18px; border: 1px solid #dce5f1; background: #fff; box-shadow: 0 12px 36px rgba(29, 54, 91, .08); }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-document { max-height: none; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-edit],
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-print],
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-word] { display: none !important; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-save] { display: none !important; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-toolbar { align-items: flex-start; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions { flex: 1 1 100%; justify-content: flex-start; gap: 8px; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions .button { min-height: 40px; padding: 0 13px; border: 1px solid #d4dfed; border-radius: 9px; background: #f4f7fb; color: #29466d; font-size: 11px; box-shadow: none; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-edit]:not(:disabled) { border-color: #bfd4f0; background: #edf4ff; color: #1f5da8; }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-print]:not(:disabled),
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-word]:not(:disabled) { border-color: var(--action-primary); background: var(--action-primary); color: var(--action-primary-text); }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-print]:hover:not(:disabled),
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-word]:hover:not(:disabled) { border-color: var(--action-primary-hover); background: var(--action-primary-hover); }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-print]:active:not(:disabled),
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions [data-ilaw-word]:active:not(:disabled) { border-color: var(--action-primary-pressed); background: var(--action-primary-pressed); }
+.dashboard-page[data-ilaw-view-only="1"] .ilaw-preview-actions button:disabled { cursor: not-allowed; opacity: 1; background: #edf1f6; color: #71819a; }
+
+.ilaw-document-competency [data-ilaw-plan-meta].is-editing,
+.ilaw-document-topic [data-ilaw-plan-meta].is-editing,
+.ilaw-document-meta [data-ilaw-plan-meta].is-editing,
+.ilaw-document-signoff [data-ilaw-plan-meta].is-editing { outline: 1px dashed #7aa0ce; outline-offset: 2px; border-radius: 2px; background: #f4f8fe; }
+
+.ilaw-preview-panel:fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  overflow: auto;
+  padding: 20px;
+  border: 0;
+  border-radius: 0;
+  background: #f5f8fc;
+}
+
+.ilaw-preview-panel.is-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  margin: 0;
+  overflow: auto;
+  padding: 20px;
+  border: 0;
+  border-radius: 0;
+  background: #f5f8fc;
+}
+
+.ilaw-focus-edit-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(10px, 1.4vw, 20px);
+  overflow: auto;
+  border: 0;
+  background: #f5f8fc;
+  color: var(--ilaw-ink);
+  box-sizing: border-box;
+}
+
+.ilaw-focus-edit-dialog .ilaw-planner {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ilaw-focus-edit-dialog .ilaw-planner > :not(.ilaw-workspace):not([data-lesson-delete-dialog]) { display: none !important; }
+.ilaw-focus-edit-dialog .ilaw-workspace { display: block; width: 100%; margin: 0; }
+.ilaw-focus-edit-dialog .ilaw-input-form { display: none !important; }
+.ilaw-focus-edit-dialog::backdrop { background: rgba(15, 31, 54, .58); }
+.ilaw-focus-edit-dialog .ilaw-preview-panel {
+  position: static;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+  padding: 18px;
+  border: 1px solid var(--ilaw-line);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(29, 54, 91, .08);
+}
+.ilaw-focus-edit-dialog .ilaw-preview-toolbar {
+  position: sticky;
+  top: -18px;
+  z-index: 2;
+  padding: 10px 0 13px;
+  background: #fff;
+}
+.ilaw-focus-edit-dialog .ilaw-preview-toolbar > div:first-child { display: none; }
+.ilaw-focus-edit-dialog .ilaw-preview-actions {
+  width: 100%;
+  justify-content: flex-end;
+  gap: 10px;
+}
+.ilaw-focus-edit-dialog .ilaw-preview-actions [data-ilaw-print],
+.ilaw-focus-edit-dialog .ilaw-preview-actions [data-ilaw-word] { display: none !important; }
+.ilaw-focus-edit-dialog .ilaw-preview-actions .button {
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.ilaw-preview-actions .lesson-row-delete { border-color: #ecc6cc; background: #fff1f2; color: #a63543; }
+.ilaw-preview-actions .lesson-row-delete:hover { border-color: #dfa6af; background: #fde5e8; color: #922b38; }
+.ilaw-focus-edit-dialog .ilaw-preview-document { max-height: none; overflow: visible; }
+.ilaw-focus-edit-dialog .ilaw-preview-document {
+  padding: 24px clamp(18px, 2.5vw, 40px) 36px;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.ilaw-focus-edit-dialog .ilaw-document-header { margin-bottom: 22px; }
+.ilaw-focus-edit-dialog .ilaw-document-kicker { margin-bottom: 8px; font-size: 10px; }
+.ilaw-focus-edit-dialog .ilaw-document-title { font-size: 26px; }
+.ilaw-focus-edit-dialog .ilaw-document-meta { margin: 8px 0 11px; font-size: 13px; }
+.ilaw-focus-edit-dialog .ilaw-document-competency,
+.ilaw-focus-edit-dialog .ilaw-document-topic { margin: 8px 0; font-size: 13px; }
+.ilaw-focus-edit-dialog .ilaw-document-signoff { margin-top: 11px; font-size: 11px; }
+.ilaw-focus-edit-dialog .ilaw-template-guidance { margin: 12px 0 16px; padding: 13px 15px; font-size: 12px; }
+.ilaw-focus-edit-dialog .ilaw-template-sections { gap: 16px; }
+.ilaw-focus-edit-dialog .ilaw-template-section { padding: 17px; border-radius: 10px; }
+.ilaw-focus-edit-dialog .ilaw-template-section h2 { margin-bottom: 10px; font-size: 15px; }
+.ilaw-focus-edit-dialog .ilaw-template-section-content { min-height: 132px; font-size: 13px; line-height: 1.65; }
+.ilaw-focus-edit-dialog .ilaw-matrix th,
+.ilaw-focus-edit-dialog .ilaw-matrix td { padding: 12px 14px; }
+.ilaw-focus-edit-dialog .ilaw-matrix thead th,
+.ilaw-focus-edit-dialog .ilaw-matrix .ilaw-matrix-label { font-size: 11px; }
+.ilaw-focus-edit-dialog .ilaw-matrix td { font-size: 12px; line-height: 1.65; }
+.ilaw-focus-edit-dialog .ilaw-objective-list { gap: 8px; padding-left: 20px; }
+
+@media (max-width: 680px) {
+  .ilaw-focus-edit-dialog { padding: 8px; }
+  .ilaw-focus-edit-dialog .ilaw-preview-panel { padding: 12px; }
+  .ilaw-focus-edit-dialog .ilaw-preview-toolbar { top: -12px; }
+  .ilaw-focus-edit-dialog .ilaw-preview-actions { justify-content: flex-start; }
+  .ilaw-focus-edit-dialog .ilaw-preview-actions .button { min-height: 46px; padding: 0 14px; font-size: 11px; }
+}
+
+.ilaw-preview-panel:fullscreen .ilaw-preview-toolbar {
+  position: sticky;
+  top: -20px;
+  z-index: 2;
+  padding: 10px 0 13px;
+  background: #f5f8fc;
+}
+
+.ilaw-preview-panel.is-fullscreen .ilaw-preview-toolbar {
+  position: sticky;
+  top: -20px;
+  z-index: 2;
+  padding: 10px 0 13px;
+  background: #f5f8fc;
+}
+
+.ilaw-preview-panel:fullscreen .ilaw-preview-document {
+  max-height: none;
+  overflow: visible;
+}
+
+.ilaw-preview-panel.is-fullscreen .ilaw-preview-document {
+  max-height: none;
+  overflow: visible;
+}
+
+body.ilaw-preview-fallback-open { overflow: hidden; }
+
+.ilaw-preview-toolbar {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 11px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--ilaw-line);
+}
+
+.ilaw-preview-toolbar h3 { font-size: 18px; }
+
+.ilaw-preview-actions {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: nowrap;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.ilaw-preview-actions[hidden] { display: none; }
+
+.ilaw-preview-actions .button {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.ilaw-preview-status {
+  min-height: 14px;
+  margin: 8px 0;
+  color: #75869a;
+  font-size: 8px;
+  line-height: 1.45;
+}
+
+.ilaw-empty-preview {
+  display: grid;
+  min-height: 360px;
+  align-content: center;
+  justify-items: center;
+  padding: 24px;
+  text-align: center;
+}
+
+.ilaw-empty-preview[hidden] { display: none; }
+.ilaw-preview-empty-copy { display: grid; justify-items: center; }
+.ilaw-preview-empty-copy > span { color: #78a0ce; font-size: 27px; }
+.ilaw-preview-empty-copy b { margin-top: 10px; color: #385777; font: 750 16px/1.4 Manrope, sans-serif; }
+.ilaw-generation-progress > b { margin-top: 10px; color: #385777; font: 750 13px Manrope, sans-serif; }
+.ilaw-preview-empty-copy p { max-width: 420px; margin: 8px 0; color: #687d96; font-size: 14px; line-height: 1.55; }
+.ilaw-preview-empty-copy small { max-width: 460px; color: #71839a; font-size: 12px; line-height: 1.55; }
+.ilaw-preview-empty-copy[hidden],
+.ilaw-generation-progress[hidden] { display: none; }
+
+.ilaw-generation-progress {
+  display: grid;
+  width: min(520px, 100%);
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+
+.ilaw-generation-spinner {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 3px;
+  place-items: center;
+  border: 3px solid #e4edf8;
+  border-top-color: #2875c7;
+  border-right-color: #76b4e7;
+  border-radius: 50%;
+  animation: ilaw-generation-spin .95s linear infinite;
+}
+
+.ilaw-generation-spinner span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #2875c7;
+  box-shadow: 0 0 0 5px rgb(40 117 199 / 10%);
+  animation: ilaw-generation-pulse 1.2s ease-in-out infinite;
+}
+
+.ilaw-generation-progress > .eyebrow { margin: 0; color: #6f89aa; font-size: 8px; }
+.ilaw-generation-progress > b { margin-top: 0; }
+.ilaw-generation-detail { max-width: 430px; margin: 0; color: #71849b; font-size: 9px; line-height: 1.5; }
+
+.ilaw-generation-context {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+  margin-top: 3px;
+  padding: 10px 12px;
+  border: 1px solid #e0e9f5;
+  border-radius: 9px;
+  background: #f8fbff;
+  text-align: left;
+}
+
+.ilaw-generation-context .eyebrow { color: #8191a5; font-size: 7px; }
+.ilaw-generation-context strong { color: #345579; font-size: 9px; }
+.ilaw-generation-context p,
+.ilaw-generation-context small { margin: 0; color: #71849a; font-size: 8px; line-height: 1.45; overflow-wrap: anywhere; }
+
+.ilaw-generation-steps {
+  display: grid;
+  width: 100%;
+  gap: 5px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.ilaw-generation-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #9aa6b5;
+  font-size: 8px;
+  line-height: 1.35;
+  transition: color .2s ease;
+}
+
+.ilaw-generation-steps li::before {
+  display: grid;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  place-items: center;
+  border: 1px solid #dce6f1;
+  border-radius: 50%;
+  color: #93a2b4;
+  content: attr(data-step-number);
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.ilaw-generation-steps li[data-state="active"] { color: #315e91; font-weight: 750; }
+.ilaw-generation-steps li[data-state="active"]::before { border-color: #8bb1de; background: #edf5ff; color: #286bb1; }
+.ilaw-generation-steps li[data-state="done"] { color: #4f8063; }
+.ilaw-generation-steps li[data-state="done"]::before { border-color: #b7ddc4; background: #eff8f2; color: #438160; content: "âœ“"; }
+.ilaw-generation-note { max-width: 350px; color: #96a2b1; font-size: 7px; line-height: 1.45; }
+
+@keyframes ilaw-generation-spin { to { transform: rotate(360deg); } }
+@keyframes ilaw-generation-pulse { 50% { transform: scale(.68); opacity: .72; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ilaw-generation-spinner,
+  .ilaw-generation-spinner span { animation: none; }
+}
+
+.ilaw-preview-document {
+  max-height: 72vh;
+  overflow: auto;
+  padding: 16px 11px 20px;
+  color: #22364f;
+  font: 9px/1.5 Arial, sans-serif;
+}
+
+.ilaw-preview-document[hidden] { display: none; }
+.ilaw-document-header { margin-bottom: 14px; }
+.ilaw-document-kicker { margin: 0 0 5px; color: #6281a6; font-size: 7px; font-weight: 800; letter-spacing: .1em; }
+.ilaw-document-title { margin: 0; color: #193c6a; font: 800 17px/1.25 Manrope, sans-serif; }
+.ilaw-document-meta { margin: 5px 0 7px; color: #526d8d; font-weight: 700; }
+.ilaw-document-competency,
+.ilaw-document-topic { margin: 4px 0; color: #435a75; }
+.ilaw-document-signoff { margin: 7px 0 0; color: #75869a; font-size: 8px; }
+
+.ilaw-template-guidance { max-width: 860px; margin: 7px 0; padding: 8px 10px; border-left: 3px solid #8bb1de; background: #f3f7fc; color: #60758f; font-size: 9px; line-height: 1.5; }
+.ilaw-template-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+.ilaw-template-section { min-width: 0; padding: 11px; border: 1px solid #d7e0e9; border-radius: 7px; background: #fff; }
+.ilaw-template-section h2 { margin: 0 0 6px; color: #294b73; font: 750 10px/1.35 Manrope, sans-serif; }
+.ilaw-template-section-content { min-height: 76px; white-space: pre-wrap; color: #394e66; font-size: 9px; line-height: 1.55; outline: none; }
+.ilaw-template-section-content:empty::before { color: #9aa6b5; content: attr(data-placeholder); }
+.ilaw-template-section-content.is-editing,
+.ilaw-document-title.is-editing { outline: 1px dashed #7aa0ce; outline-offset: 3px; border-radius: 2px; background: #f4f8fe; }
+.ilaw-planner[data-ilaw-blank-template="1"] > .ilaw-heading,
+.ilaw-planner[data-ilaw-blank-template="1"] > .ilaw-key-card,
+.ilaw-planner[data-ilaw-blank-template="1"] > .ilaw-migration-note,
+.ilaw-planner[data-ilaw-blank-template="1"] .ilaw-input-form { display: none !important; }
+.ilaw-planner[data-ilaw-blank-template="1"] .ilaw-workspace { display: block; }
+.ilaw-planner[data-ilaw-blank-template="1"] .ilaw-preview-panel { position: static; }
+
+.ilaw-matrix-wrap { overflow: auto; border: 1px solid #cad5e1; border-radius: 6px; }
+.ilaw-matrix { width: 100%; min-width: 690px; border-collapse: collapse; table-layout: fixed; }
+.ilaw-matrix th,
+.ilaw-matrix td { padding: 7px; border: 1px solid #d7e0e9; vertical-align: top; overflow-wrap: anywhere; }
+.ilaw-matrix thead th { background: #183f73; color: #fff; text-align: left; font-size: 8px; }
+.ilaw-matrix thead .ilaw-matrix-label { width: 125px; }
+.ilaw-matrix .ilaw-matrix-label { background: #eff4fa; color: #344e6d; font-size: 8px; font-weight: 750; text-align: left; }
+.ilaw-matrix td { color: #394e66; font-size: 8px; line-height: 1.5; }
+.ilaw-objective-list { display: grid; gap: 5px; margin: 0; padding-left: 15px; }
+.ilaw-editable-text { min-height: 24px; white-space: pre-wrap; }
+.ilaw-editable-text.is-editing,
+.ilaw-objective-list li.is-editing { outline: 1px dashed #7aa0ce; outline-offset: 2px; border-radius: 2px; background: #f4f8fe; }
+
+
+@media (max-width: 1100px) {
+  .ilaw-workspace { grid-template-columns: minmax(0, 1fr); }
+  .ilaw-preview-panel { position: static; }
+  .ilaw-preview-document { max-height: none; }
+}
+
+@media (max-width: 680px) {
+  .ilaw-planner { padding: 15px; }
+  .ilaw-heading { align-items: flex-start; }
+  .ilaw-heading h2 { font-size: 17px; }
+  .ilaw-heading-mark { width: 48px; height: 48px; border-radius: 13px; font-size: 9px; }
+  .ilaw-key-controls { justify-content: flex-start; }
+  .ilaw-key-field { flex-basis: 100%; }
+  .ilaw-workspace { gap: 11px; }
+  .ilaw-input-form,
+  .ilaw-preview-panel { padding: 12px; }
+  .ilaw-form-grid { grid-template-columns: minmax(0, 1fr); }
+  .ilaw-matrix { min-width: 660px; }
+  .ilaw-template-sections { grid-template-columns: minmax(0, 1fr); }
+  .ilaw-preview-actions { justify-content: flex-start; }
+  .ilaw-draft-shelf { align-items: flex-start; }
+  .ilaw-draft-shelf-state { margin-left: auto; }
+}
+
+@media print {
+  @page { size: A4 landscape; margin: 8mm; }
+  body * { visibility: hidden !important; }
+  [data-ilaw-preview],
+  [data-ilaw-preview] * { visibility: visible !important; }
+  [data-ilaw-preview] {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    color: #111 !important;
+    font-size: 8pt !important;
+  }
+  .ilaw-document-title { font-size: 15pt !important; }
+  .ilaw-matrix-wrap { overflow: visible !important; border: 0 !important; }
+  .ilaw-matrix { min-width: 0 !important; width: 100% !important; }
+  .ilaw-matrix th,
+  .ilaw-matrix td { padding: 4pt !important; border-color: #9ca8b5 !important; }
+  .ilaw-matrix th,
+  .ilaw-matrix td,
+  .ilaw-document-header { break-inside: avoid; }
+  [data-ilaw-planner]:not([data-ilaw-workflow-status="approved"]) [data-ilaw-preview] { display: none !important; }
+  [data-ilaw-planner]:not([data-ilaw-workflow-status="approved"])::after {
+    content: "This lesson plan is not yet approved for printing.";
+    display: block !important;
+    position: fixed;
+    inset: 24mm auto auto 24mm;
+    visibility: visible !important;
+    color: #17315e !important;
+    font: 14pt Arial, sans-serif !important;
+  }
+}
+
+.ilaw-approved-tool-cards{margin-top:28px;padding-top:18px;border-top:1px solid #cbd5e1;break-inside:avoid}.ilaw-approved-tool-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.ilaw-approved-tool-card{padding:16px;border:1px solid #dce5f1;border-radius:13px;background:#fff;box-shadow:0 6px 18px rgba(23,49,94,.06)}.ilaw-approved-tool-card h3{margin:0;color:#17315e;font-size:1rem}.ilaw-approved-tool-card p{min-height:42px;margin:7px 0 13px;color:#60728d;line-height:1.5}.ilaw-approved-tool-card .button{width:100%;justify-content:center}
+@media(max-width:600px){.ilaw-approved-tool-grid{grid-template-columns:1fr}}
+@media print{.ilaw-approved-tool-cards{display:none!important}}
+
+.ilaw-readiness-panel{margin:24px 0;padding:20px;border:1px solid #d9e4f1;border-left:1px solid #d9e4f1;border-radius:14px;background:#fff;box-shadow:0 4px 14px rgba(23,49,94,.04)}.ilaw-readiness-panel h4{margin:0;color:#17315e;font-size:1rem}.ilaw-readiness-panel>div:first-child p{margin:5px 0 15px;color:#667995;font-size:.88rem;line-height:1.5}.ilaw-readiness-counts{margin:14px 0 0;padding:14px;border:1px solid #e0e8f3;border-radius:11px;background:#fbfdff}.ilaw-readiness-counts legend{margin-left:-16px;padding:0;color:#29425f;font-size:.84rem;font-weight:700}.ilaw-readiness-count-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.ilaw-readiness-count-grid label{display:grid;gap:6px;color:#526782;font-size:.78rem;font-weight:650}.ilaw-readiness-count-grid input{min-width:0;padding:9px 10px;border:1px solid #d7e1ef;border-radius:9px}.ilaw-readiness-counts>small{display:block;margin-top:10px;color:#73839a;line-height:1.5}.ilaw-document-readiness{margin:12px 0;padding:8px 10px;border-left:3px solid #c8102e;background:#fff7f2;color:#40536d;font-size:9pt;line-height:1.5}
+.ilaw-readiness-panel textarea[name="readinessEvidence"]{resize:none;overflow-y:auto}.ilaw-input-form textarea{scrollbar-width:thin;scrollbar-color:#9aacc2 #f3f6fa}.ilaw-input-form textarea::-webkit-scrollbar{width:8px}.ilaw-input-form textarea::-webkit-scrollbar-track{border-radius:999px;background:#f3f6fa}.ilaw-input-form textarea::-webkit-scrollbar-thumb{border:2px solid #f3f6fa;border-radius:999px;background:#9aacc2}.ilaw-input-form textarea::-webkit-scrollbar-thumb:hover{background:#7187a2}.ilaw-input-form textarea::-webkit-scrollbar-button{display:none;width:0;height:0}
+.ilaw-readiness-targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:8px;margin:14px 0 0;padding:13px;border:1px solid #e0e8f3;border-radius:10px}.ilaw-readiness-targets legend{padding:0 5px;color:#29425f;font-size:.82rem;font-weight:700}.ilaw-readiness-targets label{display:flex;flex-direction:row;align-items:flex-start;min-width:0;min-height:52px;gap:9px;margin:0;padding:10px;border:1px solid #e2eaf4;border-radius:9px;background:#fff;color:#526782;font-size:.82rem;font-weight:600;line-height:1.4;cursor:pointer}.ilaw-readiness-targets label:has(input:checked){border-color:#b9cde5;background:#f3f7fc}.ilaw-readiness-targets label:focus-within{outline:3px solid rgb(75 127 189 / 12%);outline-offset:1px}.ilaw-readiness-targets input[type=checkbox]{flex:0 0 16px;width:16px;height:16px;margin:2px 0 0;padding:0;accent-color:#2861a6}.ilaw-context-grid{margin:16px 0 22px}.ilaw-context-grid textarea{min-height:92px;resize:vertical}
+.ilaw-document-context{margin:10px 0;padding:10px 12px;border:1px solid #dce5f1;border-radius:8px;background:#f8fbff;color:#40536d;font-size:9pt;line-height:1.5}.ilaw-document-context p{margin:5px 0}.ilaw-document-context b{color:#17315e}
+@media(max-width:600px){.ilaw-readiness-panel{padding:15px}.ilaw-readiness-count-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.ilaw-readiness-targets{grid-template-columns:1fr}.ilaw-readiness-targets label{min-height:0}}
+@media(max-width:520px){.ilaw-key-reminder{flex-wrap:wrap;gap:8px;padding:9px}.ilaw-key-reminder-copy{flex:1 1 calc(100% - 48px)}.ilaw-key-reminder>.button{margin-left:40px}}
+

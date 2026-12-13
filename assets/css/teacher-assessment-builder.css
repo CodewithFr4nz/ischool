@@ -1,0 +1,1082 @@
+body.teacher-interface .teacher-workspace-tabs {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 22px;
+    padding: 6px;
+    width: fit-content;
+    max-width: 100%;
+    border: 1px solid #dce5ed;
+    border-radius: 14px;
+    background: #f3f7fa;
+}
+
+body.teacher-interface .teacher-workspace-tabs a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    padding: 0 17px;
+    border-radius: 10px;
+    color: #456072;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.teacher-interface .teacher-workspace-tabs a.is-active {
+    color: #163e57;
+    background: #fff;
+    box-shadow: 0 2px 8px rgb(29 60 79 / 9%);
+}
+
+body.teacher-interface .assessment-view-tabs {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 18px;
+    padding: 5px;
+    border: 1px solid #e0e8ee;
+    border-radius: 12px;
+    background: #f7f9fb;
+}
+
+body.teacher-interface .assessment-view-tabs a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 37px;
+    padding: 0 13px;
+    border-radius: 8px;
+    color: #617787;
+    font-size: .84rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+body.teacher-interface .assessment-view-tabs a.is-active {
+    color: #174960;
+    background: #fff;
+    box-shadow: 0 2px 6px rgb(29 60 79 / 8%);
+}
+
+body.teacher-interface .assessment-view-tabs a span {
+    min-width: 22px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    color: #567181;
+    background: #edf3f6;
+    font-size: .72rem;
+    text-align: center;
+}
+
+body.teacher-interface .assessment-workspace {
+    display: grid;
+    gap: 18px;
+}
+
+body.teacher-interface .assessment-pager {
+    display: grid;
+    gap: 15px;
+}
+
+body.teacher-interface .assessment-stepper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+body.teacher-interface .assessment-stepper li {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 12px 14px;
+    border: 1px solid #e0e8ee;
+    border-radius: 13px;
+    color: #718493;
+    background: #fff;
+    transition: border-color .18s, background .18s, color .18s;
+}
+
+body.teacher-interface .assessment-stepper li > span {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 11px;
+    color: #5d7787;
+    background: #edf3f6;
+    font-size: .78rem;
+    font-weight: 850;
+}
+
+body.teacher-interface .assessment-stepper li > div {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+body.teacher-interface .assessment-stepper li b {
+    color: #536d7d;
+    font-size: .87rem;
+}
+
+body.teacher-interface .assessment-stepper li small {
+    color: #8494a0;
+    font-size: .74rem;
+    line-height: 1.35;
+}
+
+body.teacher-interface .assessment-stepper li[aria-current="step"] {
+    border-color: #9ecbd7;
+    color: #164f66;
+    background: #f2fafc;
+}
+
+body.teacher-interface .assessment-stepper li[aria-current="step"] > span {
+    color: #fff;
+    background: #26748a;
+}
+
+body.teacher-interface .assessment-stepper li[aria-current="step"] b {
+    color: #174960;
+}
+
+body.teacher-interface .assessment-pager-page[hidden] {
+    display: none !important;
+}
+
+body.teacher-interface .assessment-pager-page {
+    scroll-margin-top: 118px;
+}
+
+body.teacher-interface .assessment-pager-controls {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    border: 1px solid #e0e8ee;
+    border-radius: 14px;
+    background: #fff;
+}
+
+body.teacher-interface .assessment-pager-controls > button:first-child { justify-self: start; }
+body.teacher-interface .assessment-pager-controls > button:last-child { justify-self: end; }
+
+body.teacher-interface .assessment-pager-controls p {
+    margin: 0;
+    color: #718493;
+    font-size: .82rem;
+}
+
+body.teacher-interface .assessment-pager-controls p b {
+    color: #285b73;
+}
+
+body.teacher-interface .assessment-pager-controls [hidden] {
+    display: none !important;
+}
+
+body.teacher-interface .assessment-workspace-heading,
+body.teacher-interface .assessment-authoring-section-heading,
+body.teacher-interface .assessment-save-actions,
+body.teacher-interface .assessment-saved-card > div:first-child,
+body.teacher-interface .assessment-saved-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+body.teacher-interface .assessment-workspace-heading {
+    align-items: flex-start;
+}
+
+body.teacher-interface .assessment-workspace-heading h2 {
+    margin: 4px 0 6px;
+    color: #172f42;
+    font: 800 clamp(1.45rem, 2.8vw, 2rem)/1.2 Manrope, sans-serif;
+}
+
+body.teacher-interface .assessment-workspace-heading p:last-child {
+    max-width: 760px;
+    margin: 0;
+    color: #657987;
+}
+
+body.teacher-interface .assessment-authoring-form {
+    display: grid;
+    gap: 18px;
+}
+
+body.teacher-interface .assessment-library {
+    display: grid;
+    gap: 16px;
+}
+
+body.teacher-interface .assessment-library-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 20px 22px;
+    border: 1px solid #dfe8ee;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #fff 0%, #f6fafc 100%);
+}
+
+body.teacher-interface .assessment-library-heading h2 {
+    margin: 3px 0 5px;
+    color: #18374b;
+    font: 800 1.25rem/1.25 Manrope, sans-serif;
+}
+
+body.teacher-interface .assessment-library-heading p:last-child {
+    margin: 0;
+    color: #718390;
+    font-size: .88rem;
+}
+
+body.teacher-interface .assessment-library-heading > .button {
+    flex: 0 0 auto;
+}
+
+body.teacher-interface .assessment-library-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+body.teacher-interface .assessment-library-stats article {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px 16px;
+    border: 1px solid #e0e8ee;
+    border-radius: 13px;
+    background: #fff;
+}
+
+body.teacher-interface .assessment-library-stats span {
+    color: #708493;
+    font-size: .82rem;
+    font-weight: 650;
+}
+
+body.teacher-interface .assessment-library-stats b {
+    color: #1d536b;
+    font: 800 1.15rem/1 Manrope, sans-serif;
+}
+
+body.teacher-interface .assessment-library-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: -3px 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #e8eef2;
+}
+
+body.teacher-interface .assessment-library-filters a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    color: #667d8c;
+    font-size: .8rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.teacher-interface .assessment-library-filters a.is-active {
+    border-color: #d9e7ed;
+    color: #1d5269;
+    background: #f1f8fa;
+}
+
+body.teacher-interface .assessment-library-filters b {
+    min-width: 20px;
+    padding: 2px 5px;
+    border-radius: 999px;
+    color: #657b89;
+    background: #edf2f5;
+    font-size: .7rem;
+    text-align: center;
+}
+
+body.teacher-interface .assessment-library-empty {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+    padding: 44px 20px;
+    border: 1px dashed #d9e5eb;
+    border-radius: 13px;
+    background: #fbfdfe;
+    text-align: center;
+}
+
+body.teacher-interface .assessment-library-empty > span {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 13px;
+    color: #377866;
+    background: #eaf6f0;
+    font-weight: 850;
+}
+
+body.teacher-interface .assessment-library-empty b {
+    color: #24495e;
+    font-size: 1rem;
+}
+
+body.teacher-interface .assessment-library-empty p {
+    max-width: 440px;
+    margin: 0 0 5px;
+    color: #778a97;
+    font-size: .86rem;
+    line-height: 1.5;
+}
+
+body.teacher-interface .assessment-library-empty.compact {
+    padding: 28px 18px;
+}
+
+body.teacher-interface .assessment-authoring-panel,
+body.teacher-interface .assessment-saved-list {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid #dfe8ee;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgb(18 57 77 / 4%);
+}
+
+body.teacher-interface .assessment-authoring-section-heading {
+    justify-content: flex-start;
+    margin-bottom: 22px;
+}
+
+body.teacher-interface .assessment-authoring-section-heading > span {
+    display: grid;
+    width: 39px;
+    height: 39px;
+    flex: 0 0 39px;
+    place-items: center;
+    border-radius: 12px;
+    color: #075985;
+    background: #e7f4fa;
+    font-weight: 800;
+}
+
+body.teacher-interface .assessment-authoring-section-heading h3 {
+    margin: 0 0 4px;
+    color: #18374b;
+    font: 800 1.1rem/1.3 Manrope, sans-serif;
+}
+
+body.teacher-interface .assessment-authoring-section-heading p {
+    margin: 0;
+    color: #738390;
+    font-size: .9rem;
+}
+
+body.teacher-interface .assessment-authoring-grid,
+body.teacher-interface .assessment-question-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+body.teacher-interface .assessment-authoring-grid label,
+body.teacher-interface .assessment-question-card label {
+    display: grid;
+    align-content: start;
+    gap: 7px;
+    color: #304b5d;
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+body.teacher-interface .assessment-authoring-grid input,
+body.teacher-interface .assessment-authoring-grid select,
+body.teacher-interface .assessment-authoring-grid textarea,
+body.teacher-interface .assessment-question-card input,
+body.teacher-interface .assessment-question-card select,
+body.teacher-interface .assessment-question-card textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid #d2dfe7;
+    border-radius: 10px;
+    color: #203c4e;
+    background: #fff;
+    font: 500 .94rem/1.4 "DM Sans", sans-serif;
+}
+
+body.teacher-interface .assessment-authoring-grid textarea,
+body.teacher-interface .assessment-question-card textarea {
+    min-height: 84px;
+    resize: vertical;
+}
+
+body.teacher-interface .assessment-authoring-grid input:focus,
+body.teacher-interface .assessment-authoring-grid select:focus,
+body.teacher-interface .assessment-authoring-grid textarea:focus,
+body.teacher-interface .assessment-question-card input:focus,
+body.teacher-interface .assessment-question-card select:focus,
+body.teacher-interface .assessment-question-card textarea:focus {
+    outline: 3px solid rgb(14 116 144 / 16%);
+    border-color: #1682a0;
+}
+
+body.teacher-interface .assessment-authoring-grid small {
+    color: #718390;
+    font-size: .78rem;
+    font-weight: 500;
+}
+
+body.teacher-interface .assessment-tos-alignment {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 9px;
+    color: #587182;
+    background: #eff7fa;
+    font-size: .78rem;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+body.teacher-interface .assessment-field-wide {
+    grid-column: 1 / -1;
+}
+
+body.teacher-interface .assessment-authoring-grid .optional,
+body.teacher-interface .assessment-question-card .optional {
+    color: #84929c;
+    font-size: .78rem;
+    font-weight: 500;
+}
+
+body.teacher-interface .assessment-record-hint {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+body.teacher-interface .assessment-question-count {
+    color: #6e808c;
+    font-size: .8rem;
+}
+
+body.teacher-interface .assessment-form-status {
+    margin: 0;
+    color: #6b7f8a;
+    font-size: .82rem;
+}
+
+body.teacher-interface .tos-saved-menu-item {
+    display: grid;
+    gap: 4px;
+    padding: 9px 10px;
+    border-bottom: 1px solid #edf1f4;
+}
+
+body.teacher-interface .tos-saved-menu-item > a:first-child {
+    color: #25465a;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.teacher-interface .tos-saved-menu-item .tos-saved-assessment-link {
+    color: #087b8d;
+    font-size: .78rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+body.teacher-interface .assessment-form-status[data-state="error"] {
+    color: #a33f35;
+}
+
+body.teacher-interface .assessment-form-status[data-state="ready"] {
+    color: #167044;
+}
+
+body.teacher-interface .assessment-question-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 16px;
+}
+
+body.teacher-interface .assessment-question-card {
+    padding: 18px;
+    border: 1px solid #dfe8ee;
+    border-radius: 14px;
+    background: #fff;
+}
+
+body.teacher-interface .assessment-question-card > header {
+    display: flex;
+    grid-column: 1 / -1;
+    align-items: center;
+    justify-content: space-between;
+    color: #1c4359;
+}
+
+body.teacher-interface .assessment-question-tools,
+body.teacher-interface .assessment-question-order {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+body.teacher-interface .assessment-question-order button {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid #dbe5eb;
+    border-radius: 8px;
+    color: #31576b;
+    background: #f5f9fb;
+    font: 800 1rem/1 "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+body.teacher-interface .assessment-question-order button:disabled {
+    opacity: .38;
+    cursor: not-allowed;
+}
+
+body.teacher-interface .assessment-question-remove {
+    padding: 5px 9px;
+    border: 0;
+    border-radius: 8px;
+    color: #9b4d46;
+    background: #fff1ef;
+    font: 700 .8rem "DM Sans", sans-serif;
+    cursor: pointer;
+}
+
+body.teacher-interface .assessment-question-remove:disabled {
+    opacity: .42;
+    cursor: not-allowed;
+}
+
+body.teacher-interface .assessment-question-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+body.teacher-interface .assessment-question-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+body.teacher-interface .assessment-question-action-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.teacher-interface .assessment-question-card label[hidden] {
+    display: none !important;
+}
+
+body.teacher-interface [data-assessment-import-tos][hidden] {
+    display: none !important;
+}
+
+body.teacher-interface .assessment-import-status {
+    margin: 12px 0 0;
+}
+
+body.teacher-interface .assessment-save-actions {
+    align-items: center;
+    position: sticky;
+    bottom: 12px;
+    z-index: 5;
+    padding: 17px 20px;
+    border: 1px solid #dfe8ee;
+    border-radius: 15px;
+    background: rgb(246 250 252 / 96%);
+    box-shadow: 0 8px 24px rgb(18 57 77 / 10%);
+    backdrop-filter: blur(10px);
+}
+
+body.teacher-interface .assessment-save-actions p {
+    margin: 0;
+    color: #627784;
+    font-size: .88rem;
+}
+
+body.teacher-interface .assessment-save-actions > div,
+body.teacher-interface .assessment-saved-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+body.teacher-interface .assessment-preview-dialog {
+    width: min(820px, calc(100vw - 32px));
+    max-width: 820px;
+    max-height: min(88vh, 900px);
+    padding: 0;
+    border: 1px solid #dce5eb;
+    border-radius: 18px;
+    color: #1c3545;
+    box-shadow: 0 24px 70px rgb(15 35 48 / 28%);
+}
+
+body.teacher-interface .assessment-preview-dialog::backdrop {
+    background: rgb(15 35 48 / 55%);
+    backdrop-filter: blur(2px);
+}
+
+body.teacher-interface .assessment-preview-dialog-content {
+    display: grid;
+    gap: 18px;
+    padding: clamp(18px, 4vw, 30px);
+}
+
+body.teacher-interface .assessment-preview-dialog-content > header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+}
+
+body.teacher-interface .assessment-preview-dialog-content h2 {
+    margin: 2px 0 5px;
+    color: #17364a;
+    font: 800 1.35rem/1.25 Manrope, sans-serif;
+}
+
+body.teacher-interface .assessment-preview-dialog-content header p:last-child {
+    margin: 0;
+    color: #738390;
+    font-size: .86rem;
+}
+
+body.teacher-interface .assessment-preview-close {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border: 1px solid #dce5eb;
+    border-radius: 50%;
+    color: #4d6574;
+    background: #fff;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+body.teacher-interface .assessment-preview-instructions {
+    margin: 0;
+    padding: 13px 15px;
+    border-radius: 11px;
+    color: #3c5969;
+    background: #f1f7fa;
+    white-space: pre-wrap;
+}
+
+body.teacher-interface .assessment-preview-questions {
+    display: grid;
+    gap: 12px;
+    max-height: 58vh;
+    overflow: auto;
+    padding-right: 3px;
+}
+
+body.teacher-interface .assessment-preview-question {
+    display: grid;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #e0e8ed;
+    border-radius: 13px;
+    background: #fff;
+}
+
+body.teacher-interface .assessment-preview-question-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    color: #69808d;
+    font-size: .79rem;
+}
+
+body.teacher-interface .assessment-preview-question-heading b {
+    color: #31576b;
+}
+
+body.teacher-interface .assessment-preview-prompt {
+    margin: 0;
+    color: #1b394c;
+    font-weight: 700;
+    line-height: 1.55;
+    white-space: pre-wrap;
+}
+
+body.teacher-interface .assessment-preview-choices {
+    display: grid;
+    gap: 8px;
+}
+
+body.teacher-interface .assessment-preview-choices label {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #405b6a;
+    font-weight: 500;
+}
+
+body.teacher-interface .assessment-preview-choices input {
+    margin-top: 3px;
+    accent-color: #1682a0;
+}
+
+body.teacher-interface .assessment-preview-matching {
+    display: grid;
+    gap: 6px;
+}
+
+body.teacher-interface .assessment-preview-matching-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(150px, .85fr);
+    align-items: center;
+    gap: 10px;
+    color: #405b6a;
+}
+
+body.teacher-interface .assessment-preview-matching-row select {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 38px;
+    padding: 8px 10px;
+    border: 1px solid #d5e0e7;
+    border-radius: 8px;
+    color: #607582;
+    background: #fbfdfe;
+    font: 500 .85rem/1.4 "DM Sans", sans-serif;
+}
+
+body.teacher-interface .assessment-preview-response {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #d5e0e7;
+    border-radius: 9px;
+    color: #607582;
+    background: #fbfdfe;
+    font: 500 .9rem/1.4 "DM Sans", sans-serif;
+    resize: vertical;
+}
+
+body.teacher-interface .assessment-preview-empty {
+    margin: 0;
+    padding: 20px;
+    border: 1px dashed #cddbe3;
+    border-radius: 12px;
+    color: #738390;
+    text-align: center;
+}
+
+body.teacher-interface .assessment-preview-dialog-content > footer {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: 3px;
+}
+
+body.teacher-interface .assessment-saved-list {
+    margin-top: 22px;
+}
+
+body.teacher-interface .assessment-saved-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+}
+
+body.teacher-interface .assessment-saved-card {
+    display: grid;
+    align-content: start;
+    gap: 9px;
+    padding: 16px;
+    border: 1px solid #e0e8ed;
+    border-radius: 13px;
+    background: #fff;
+}
+
+body.teacher-interface .assessment-saved-card > div:first-child {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+body.teacher-interface .assessment-saved-card small,
+body.teacher-interface .assessment-saved-card p {
+    margin: 0;
+    color: #72838e;
+    font-size: .8rem;
+}
+
+body.teacher-interface .assessment-saved-card h3 {
+    margin: 0;
+    color: #1d3b4e;
+    font-size: 1rem;
+}
+
+body.teacher-interface .assessment-saved-card .assessment-saved-tos-link {
+    color: #617694;
+    font-size: .7rem;
+    line-height: 1.45;
+}
+
+body.teacher-interface .assessment-saved-card .assessment-saved-tos-link a {
+    color: #2563c9;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+body.teacher-interface .assessment-saved-card .assessment-saved-tos-link a:hover {
+    text-decoration: underline;
+}
+
+body.teacher-interface .assessment-status-pill {
+    padding: 4px 8px;
+    border-radius: 999px;
+    color: #805a12;
+    background: #fff4d8;
+    font-size: .72rem;
+    font-weight: 800;
+}
+
+body.teacher-interface .assessment-status-pill.status-published {
+    color: #176446;
+    background: #e4f5ec;
+}
+
+body.teacher-interface .assessment-saved-actions {
+    justify-content: flex-start;
+    margin-top: 3px;
+}
+
+/* Match the full-width classroom task workspace when assessments are opened from Assignments & Projects. */
+body.teacher-interface .classroom-assessment-fallback {
+    display: grid;
+    gap: 16px;
+}
+
+body.teacher-interface .classroom-assessment-composer .assessment-workspace {
+    gap: 14px;
+}
+
+body.teacher-interface .classroom-assessment-composer .assessment-authoring-panel {
+    margin: 0;
+    padding: 16px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+body.teacher-interface .classroom-assessment-composer .assessment-authoring-section-heading {
+    margin-bottom: 16px;
+}
+
+/* Match the compact class picker used by the assignment composer. */
+body.teacher-interface .classroom-assessment-composer .assessment-authoring-grid .assessment-delivery-class-list {
+    max-height: 220px;
+    gap: 8px;
+}
+
+body.teacher-interface .classroom-assessment-composer .assessment-authoring-grid .assessment-delivery-class-list > label {
+    display: flex;
+    min-height: 68px;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+body.teacher-interface .classroom-assessment-composer .assessment-authoring-grid .assessment-delivery-class-list input[type="checkbox"] {
+    flex: 0 0 16px;
+    width: 16px;
+    height: 16px;
+    min-height: 16px;
+    margin: 3px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    accent-color: #1b4c7a;
+}
+
+body.teacher-interface .classroom-tasks-page .assessment-saved-list {
+    margin: 0;
+    padding: 20px 22px;
+    border-radius: 14px;
+}
+
+body.teacher-interface .assessment-library-item .assessment-saved-tos-link {
+    display: block;
+    margin-top: 9px;
+    color: #617694;
+    font-size: .76rem;
+    line-height: 1.45;
+}
+
+body.teacher-interface .assessment-library-item .assessment-saved-tos-link a {
+    color: #2563c9;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+body.teacher-interface .assessment-library-item .assessment-saved-tos-link a:hover {
+    text-decoration: underline;
+}
+
+body.teacher-interface .assessment-library-actions form {
+    margin: 0;
+}
+
+body.teacher-interface .assessment-kind-badge {
+    background: #eef4fb;
+    color: #315d87;
+}
+
+@media (max-width: 720px) {
+    body.teacher-interface .assessment-workspace-heading,
+    body.teacher-interface .assessment-save-actions,
+    body.teacher-interface .assessment-library-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    body.teacher-interface .assessment-save-actions {
+        position: static;
+        backdrop-filter: none;
+    }
+    body.teacher-interface .assessment-stepper,
+    body.teacher-interface .assessment-library-stats {
+        grid-template-columns: 1fr;
+    }
+    body.teacher-interface .assessment-pager-controls {
+        grid-template-columns: 1fr 1fr;
+    }
+    body.teacher-interface .assessment-pager-controls p {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        text-align: center;
+    }
+    body.teacher-interface .assessment-pager-controls > button:last-child {
+        grid-column: 2;
+        grid-row: 2;
+    }
+    body.teacher-interface .assessment-pager-controls > button:first-child {
+        grid-column: 1;
+        grid-row: 2;
+    }
+    body.teacher-interface .assessment-authoring-grid,
+    body.teacher-interface .assessment-question-card,
+    body.teacher-interface .assessment-question-row {
+        grid-template-columns: 1fr;
+    }
+    body.teacher-interface .assessment-question-card > header,
+    body.teacher-interface .assessment-question-row,
+    body.teacher-interface .assessment-field-wide {
+        grid-column: 1;
+    }
+    body.teacher-interface .assessment-preview-question-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    body.teacher-interface .assessment-preview-matching-row {
+        grid-template-columns: 1fr;
+    }
+    body.teacher-interface .teacher-workspace-tabs {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    body.teacher-interface .teacher-workspace-tabs a {
+        flex: 1;
+        padding-inline: 10px;
+        font-size: .83rem;
+        text-align: center;
+    }
+    body.teacher-interface .assessment-view-tabs {
+        width: 100%;
+        box-sizing: border-box;
+    }
+    body.teacher-interface .assessment-view-tabs a {
+        flex: 1;
+        padding-inline: 8px;
+        text-align: center;
+    }
+}
+
+@media (max-width: 640px) {
+    body.teacher-interface .classroom-tasks-page .assessment-saved-list {
+        padding: 15px;
+    }
+}
+body.teacher-interface .tos-validation-dialog {
+    width: min(440px, calc(100vw - 32px));
+    padding: 0;
+    border: 1px solid #dce3ec;
+    border-radius: 18px;
+    color: #172033;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .28);
+}
+
+body.teacher-interface .tos-validation-dialog::backdrop {
+    background: rgba(15, 23, 42, .52);
+    backdrop-filter: blur(2px);
+}
+
+body.teacher-interface .tos-validation-dialog-content {
+    display: grid;
+    gap: 12px;
+    padding: 24px;
+}
+
+body.teacher-interface .tos-validation-dialog h3,
+body.teacher-interface .tos-validation-dialog p {
+    margin: 0;
+}
+
+body.teacher-interface .tos-validation-dialog h3 {
+    font-size: 1.15rem;
+}
+
+body.teacher-interface .tos-validation-dialog p {
+    color: #4b5563;
+    line-height: 1.55;
+}
+
+body.teacher-interface .tos-validation-dialog [data-tos-dialog-close] {
+    justify-self: end;
+    margin-top: 4px;
+}

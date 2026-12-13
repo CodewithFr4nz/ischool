@@ -1,0 +1,215 @@
+/* Keep the learner desktop shell aligned with the shared dashboard header and banner. */
+@media (min-width: 981px) {
+    body.learner-interface .site-header {
+        height: 68px;
+        border-bottom-color: #e7ebf4;
+        background: #fff;
+        box-shadow: 0 2px 12px rgba(18, 37, 73, .025);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.learner-interface .header-inner.teacher-header-inner {
+        grid-template-columns: auto minmax(320px, 1fr) auto auto;
+        gap: clamp(16px, 1.7vw, 30px);
+        height: 68px;
+        padding: 0 32px;
+    }
+
+    body.learner-interface .learner-sidebar-menu-button {
+        display: none;
+    }
+
+    body.learner-interface .teacher-header-inner > .brand .brand-mark.teacher-book-mark {
+        width: 32px;
+        height: 28px;
+        flex: 0 0 32px;
+        border-radius: 0;
+        background: transparent;
+        color: #102b52;
+    }
+
+    body.learner-interface .teacher-header-inner > .brand .brand-mark.teacher-book-mark svg {
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    body.learner-interface .teacher-header-inner > .brand .teacher-book-mark-accent {
+        stroke: #e6273f;
+        stroke-width: 2.7;
+    }
+
+    body.learner-interface .teacher-header-inner > .brand .brand-text b {
+        color: #0d2047;
+        font-size: 17px;
+        letter-spacing: -.45px;
+    }
+
+    body.learner-interface .teacher-header-inner > .brand .brand-text b span {
+        color: #ff334e;
+    }
+
+    body.learner-interface .teacher-header-inner > .brand .brand-text small {
+        color: #637591;
+        font-size: 8px;
+        letter-spacing: 1.15px;
+    }
+
+    body.learner-interface .teacher-header-search {
+        width: min(100%, 490px);
+        height: 40px;
+        padding: 0 14px 0 17px;
+        border: 0;
+        border-radius: 22px;
+        background: #f4f6fc;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.learner-interface .teacher-header-search input {
+        color: #21385f;
+        font-size: 13px;
+    }
+
+    body.learner-interface .teacher-header-search input::placeholder {
+        color: #637591;
+    }
+
+    body.learner-interface .teacher-header-search:focus-within {
+        border: 0;
+        background: #f0f4fc;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .11);
+    }
+
+    body.learner-interface .teacher-header-date {
+        gap: 11px;
+        color: #172b52;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    body.learner-interface .header-actions {
+        gap: 24px;
+        padding-left: 32px;
+        border: 0;
+        border-left: 1px solid #d9e0ed;
+    }
+
+    body.learner-interface .header-actions .teacher-header-message-link.staff-message-header-link,
+    body.learner-interface .header-actions .account-settings-header-link {
+        width: 40px;
+        min-width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: #eef1f6;
+        color: #334563;
+        box-shadow: none;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.learner-interface .header-actions .teacher-header-message-link.staff-message-header-link:hover,
+    body.learner-interface .header-actions .account-settings-header-link:hover {
+        border: 0;
+        background: #e3eaf5;
+        color: #145fc8;
+        transform: translateY(-1px);
+    }
+
+    body.learner-interface .header-actions .teacher-header-message-link.staff-message-header-link.is-active,
+    body.learner-interface .header-actions .account-settings-header-link.is-active {
+        border: 0;
+        background: #e2efff;
+        color: #1768f4;
+        transform: none;
+    }
+
+    body.teacher-interface.learner-interface .header-actions .button.teacher-logout-button {
+        width: 127px;
+        min-height: 39px;
+        padding: 0 16px;
+        border: 1px solid var(--action-primary-border);
+        border-radius: 20px;
+        background: #102b52;
+        color: #fff;
+        box-shadow: 0 5px 14px rgba(16, 43, 82, .16);
+        font-size: 12px;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.teacher-interface.learner-interface .header-actions .button.teacher-logout-button:hover {
+        border-color: var(--action-primary-hover);
+        background: #1768f4;
+        color: #fff;
+        box-shadow: 0 8px 18px rgba(23, 104, 244, .2);
+    }
+
+    body.learner-interface .division-masthead {
+        top: var(--teacher-navbar-offset, 68px);
+        width: calc(100% - var(--teacher-sidebar-width, 248px));
+        margin: 0 0 0 var(--teacher-sidebar-width, 248px);
+        border-radius: 0;
+    }
+
+    body.learner-interface.teacher-sidebar-collapsed .division-masthead {
+        width: calc(100% - var(--teacher-sidebar-width, 72px));
+        margin: 0 0 0 var(--teacher-sidebar-width, 72px);
+    }
+
+    body.learner-interface .division-masthead-inner {
+        width: min(1272px, calc(100% - var(--teacher-masthead-inner-offset, 67px) - 48px));
+        margin: 0 0 0 var(--teacher-masthead-inner-offset, 67px);
+    }
+
+    body.learner-interface .teacher-dashboard-wrap {
+        padding-top: 18px;
+    }
+
+    body.learner-interface .learner-desktop-quick-links {
+        display: none;
+    }
+
+    body.learner-home-interface .learner-summary,
+    body.learner-home-interface .learner-announcements-preview {
+        display: none;
+    }
+}
+
+/* Avoid full-page blur and fixed-background repaints while scrolling the learner home. */
+@media (min-width: 761px) {
+    body.learner-home-interface {
+        background-attachment: scroll;
+    }
+
+    body.learner-home-interface .site-header {
+        background: rgba(243, 247, 255, .96);
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+
+    body.learner-home-interface .dashboard-heading,
+    body.learner-home-interface .learner-home-desktop-streak,
+    body.learner-home-interface .learner-home-section,
+    body.learner-home-interface .learner-home-quote,
+    body.learner-home-interface .learner-main :is(.dash-panel, .learner-list-section, .learner-subjects-section, .learner-report-card, .learner-subject-card, .learner-subject-list-card, .summary-card, .teacher-quick-action, .account-settings-card, .learner-announcements-preview, .learner-mobile-quick-links, .research-resource-card, .classroom-task-detail-hero, .learner-daily-quest) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+/* The learner dashboard should not use backdrop blur on any surface. */
+body.learner-home-interface *,
+body.learner-home-interface *::before,
+body.learner-home-interface *::after {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+}

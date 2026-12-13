@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="190" viewBox="0 0 300 190" fill="none">
+  <defs>
+    <linearGradient id="bookCover" x1="146" y1="25" x2="272" y2="93" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3B86D7"/>
+      <stop offset="1" stop-color="#174A86"/>
+    </linearGradient>
+    <linearGradient id="bookPages" x1="154" y1="79" x2="268" y2="120" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCEBFA"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="45" y1="57" x2="151" y2="161" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#E9F4FF"/>
+    </linearGradient>
+    <filter id="softShadow" x="20" y="12" width="274" height="177" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="background"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0"/>
+      <feOffset dy="6"/>
+      <feGaussianBlur stdDeviation="6"/>
+      <feComposite in2="SourceAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0.08 0 0 0 0 0.23 0 0 0 0 0.4 0 0 0 0.18 0"/>
+      <feBlend in2="background" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+  </defs>
+  <path d="M5 116c31-22 51-16 78-5 26 11 43 4 66-10 25-15 48-14 71-1 23 13 43 18 75 1v84H5v-69Z" fill="#D8EFF8"/>
+  <path d="M0 139c32-16 54-10 79 2 27 13 51 8 75-5 26-14 49-14 74 0 24 14 46 17 72 3v51H0v-51Z" fill="#C7E6F3" fill-opacity=".74"/>
+  <g filter="url(#softShadow)">
+    <g transform="rotate(11 215 70)">
+      <rect x="137" y="30" width="133" height="45" rx="8" fill="url(#bookCover)"/>
+      <path d="M149 35h7v35h-7z" fill="#72B9E8" fill-opacity=".72"/>
+      <path d="M168 40h85" stroke="#A9D3F1" stroke-opacity=".8" stroke-width="2" stroke-linecap="round"/>
+      <path d="M168 47h69" stroke="#A9D3F1" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+      <rect x="125" y="72" width="143" height="19" rx="7" fill="url(#bookPages)"/>
+      <path d="M134 77h127" stroke="#B8CCDF" stroke-width="1.4"/>
+      <path d="M134 83h112" stroke="#D0DFED" stroke-width="1.4"/>
+      <path d="M246 91h11v15l-5.5-4-5.5 4V91Z" fill="#E75D72"/>
+      <rect x="145" y="91" width="128" height="26" rx="7" fill="#F5C84E"/>
+      <path d="M155 97h7v14h-7z" fill="#FFF1B9" fill-opacity=".88"/>
+      <path d="M173 100h82" stroke="#9B6C20" stroke-opacity=".42" stroke-width="2" stroke-linecap="round"/>
+      <path d="M173 106h66" stroke="#9B6C20" stroke-opacity=".28" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g transform="rotate(12 95 111)">
+      <path d="M46 65a5 5 0 0 1 5-5h87a5 5 0 0 1 5 5v78H46V65Z" fill="url(#paper)" stroke="#B8D3E8" stroke-width="2"/>
+      <path d="M56 79h76M56 91h70M56 103h60M56 115h70M56 127h48" stroke="#91BCE0" stroke-opacity=".74" stroke-width="2" stroke-linecap="round"/>
+      <path d="M67 61v82" stroke="#E88A8E" stroke-opacity=".8" stroke-width="2"/>
+      <path d="m125 60 18 18h-14a4 4 0 0 1-4-4V60Z" fill="#D1E6F7"/>
+    </g>
+    <path d="M91 47c-3-8-1-15 4-20" stroke="#6F5832" stroke-width="4" stroke-linecap="round"/>
+    <path d="M92 35c8-13 21-15 31-8-5 12-18 17-31 8Z" fill="#4E9D70"/>
+    <path d="M75 45c-10 1-17 10-17 22 0 16 11 27 25 27 6 0 10-3 15-3s9 3 15 3c14 0 25-11 25-27 0-12-7-21-17-22-8-1-15 4-23 4s-15-5-23-4Z" fill="#F2C84C"/>
+    <path d="M72 56c-4 4-6 9-5 15" stroke="#FFF0AF" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <circle cx="42" cy="39" r="3" fill="#5AA7D4" fill-opacity=".8"/>
+  <path d="m33 50 7-2m-3 6 4-1" stroke="#5AA7D4" stroke-linecap="round" stroke-width="2"/>
+  <path d="m280 47 5 5-5 5-5-5 5-5Z" fill="#E97889" fill-opacity=".82"/>
+</svg>

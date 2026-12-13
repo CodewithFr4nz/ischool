@@ -1,0 +1,49 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # PHP sources live below pages/, api/, and views/. Their public entry-point
+  # names are preserved here so existing links and callbacks keep working.
+  RewriteRule ^(?:pages|api|views|deploy)/ - [F,END]
+  RewriteRule ^private/ - [F,END]
+  RewriteRule ^school_head_announcements_view\.php$ - [F,END]
+  RewriteRule ^$ pages/public/index.php [END]
+  RewriteRule ^index\.php$ pages/public/index.php [END]
+  RewriteRule ^(login|signup|logout|login_transition)\.php$ pages/auth/$1.php [END]
+  RewriteRule ^admin_(dashboard|logout)\.php$ pages/admin/admin_$1.php [END]
+  RewriteRule ^account_settings\.php$ pages/shared/account_settings.php [END]
+  RewriteRule ^(edit_assessment|edit_lesson)\.php$ pages/teacher/$1.php [END]
+  RewriteRule ^learner_account_settings\.php$ pages/learner/learner_account_settings.php [END]
+  RewriteRule ^learner_daily_quest\.php$ - [END]
+  RewriteRule ^task_submission_file\.php$ pages/shared/task_submission_file.php [END]
+  RewriteRule ^teacher_work_video\.php$ pages/shared/teacher_work_video.php [END]
+  RewriteRule ^(learner_[^/]+)\.php$ pages/learner/$1.php [END]
+  RewriteRule ^school_head_approvals\.php$ school_head_password_reset.php [R=302,END]
+  RewriteRule ^school_head_presence\.php$ api/school-head/school_head_presence.php [END]
+  RewriteRule ^(school_head_[^/]+)\.php$ pages/school-head/$1.php [END]
+  RewriteRule ^(staff_live_events|staff_live_updates|staff_presence_heartbeat)\.php$ api/staff/$1.php [END]
+  RewriteRule ^(staff_announcements|staff_messages|teacher_announcements)\.php$ pages/staff/$1.php [END]
+  RewriteRule ^subject_coordinator_dashboard\.php$ pages/coordinator/subject_coordinator_dashboard.php [END]
+  RewriteRule ^guard_dashboard\.php$ pages/guard/gate_checkin.php [END]
+  RewriteRule ^guard_attendance\.php$ pages/guard/attendance.php [END]
+  RewriteRule ^verify_guardian_email\.php$ pages/shared/verify_guardian_email.php [END]
+  RewriteRule ^qr_attendance_scan\.php$ api/qr/scan.php [END]
+  RewriteRule ^teacher_attendance_scan\.php$ api/qr/scan.php [END]
+  RewriteRule ^sms_delivery_webhook\.php$ api/webhooks/sms_delivery_webhook.php [END]
+  RewriteRule ^(teacher_ilaw_draft|teacher_ilaw_status|teacher_research_proposal_save|teacher_research_proposal_ai|teacher_lesson_presentation_save|teacher_work_video_upload)\.php$ api/teacher/$1.php [END]
+  RewriteRule ^teacher_topic_progress_save\.php$ api/teacher/teacher_topic_progress_save.php [END]
+  RewriteRule ^teacher_ai\.php$ api/teacher/teacher_ai.php [END]
+  RewriteRule ^(teacher_[^/]+)\.php$ pages/teacher/$1.php [END]
+</IfModule>
+
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(sql|log|ini|env)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>

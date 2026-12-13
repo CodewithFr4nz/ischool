@@ -1,0 +1,268 @@
+.account-settings-page {
+    min-height: calc(100vh - 82px);
+    padding-bottom: 36px;
+    background: #f5f8fd;
+}
+
+.account-settings-wrap {
+    padding-top: 26px;
+    padding-bottom: 42px;
+}
+
+.account-settings-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.account-settings-heading h1 {
+    margin: 3px 0 5px;
+    color: #142f56;
+    font-family: Manrope, "DM Sans", Arial, sans-serif;
+    font-size: clamp(25px, 3vw, 34px);
+    letter-spacing: -.7px;
+    line-height: 1.15;
+}
+
+.account-settings-heading p:last-child {
+    margin: 0;
+    color: #687b96;
+    font-size: 13px;
+}
+
+.account-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 18px;
+}
+
+.account-settings-grid-single {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.account-settings-card {
+    min-width: 0;
+    padding: 22px;
+}
+
+.account-settings-school-card {
+    grid-column: 1 / -1;
+}
+
+.account-settings-school-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+}
+
+.account-settings-card .tool-form.account-settings-school-form .button {
+    grid-column: 1 / -1;
+    justify-self: end;
+}
+
+.account-settings-profile-card .tool-form .button {
+    justify-self: end;
+}
+
+.account-settings-card .panel-heading {
+    margin-bottom: 12px;
+}
+
+.account-settings-card .panel-heading h2 {
+    margin: 3px 0 0;
+    color: #142f56;
+    font-size: 18px;
+}
+
+.account-settings-help {
+    margin: 0 0 17px;
+    color: #687b96;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.account-settings-card .tool-form {
+    display: grid;
+    gap: 13px;
+}
+
+.account-settings-card .tool-form label {
+    display: grid;
+    gap: 6px;
+    color: #29425f;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.account-settings-card .tool-form input {
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    border: 1px solid #d7e1ef;
+    border-radius: 10px;
+    padding: 9px 11px;
+    background: #fff;
+    color: #142f56;
+    font: inherit;
+    font-weight: 450;
+}
+
+.account-settings-card .tool-form input:focus {
+    outline: 3px solid #dceaff;
+    border-color: #4780ce;
+}
+
+.account-settings-card .tool-form .button {
+    justify-self: end;
+    margin-top: 2px;
+}
+
+.account-settings-header-link {
+    white-space: nowrap;
+}
+
+.account-settings-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 0 4px;
+    padding: 11px 14px;
+    border: 1px solid #e1e9f3;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 6px 18px rgba(31, 57, 91, .035);
+}
+
+.account-settings-pagination ol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.account-settings-page-link {
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px;
+    border: 1px solid transparent;
+    border-radius: 11px;
+    color: #5d718c;
+    text-decoration: none;
+    transition: background .16s ease, border-color .16s ease, color .16s ease;
+}
+
+.account-settings-page-link:hover {
+    border-color: #dce7f5;
+    background: #f6f9fe;
+    color: #18385f;
+}
+
+.account-settings-page-link>span {
+    display: grid;
+    width: 27px;
+    height: 27px;
+    flex: 0 0 27px;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf2f9;
+    color: #536a87;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.account-settings-page-link>b {
+    font-size: 10px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.account-settings-page-link.is-current {
+    border-color: #cfe0fa;
+    background: #edf5ff;
+    color: #174f9b;
+}
+
+.account-settings-page-link.is-current>span {
+    background: #2169cf;
+    color: #fff;
+}
+
+.account-settings-page-arrow {
+    flex: 0 0 auto;
+    color: #2a5f9f;
+    font-size: 10px;
+    font-weight: 800;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.account-settings-page-arrow:hover {
+    color: #1768f4;
+}
+
+.account-settings-page-arrow.is-disabled {
+    color: #aab6c5;
+}
+
+.account-settings-page-caption {
+    margin: 0 0 12px 3px;
+    color: #7789a1;
+    font-size: 10px;
+    text-align: center;
+}
+
+@media (max-width: 760px) {
+    .account-settings-pagination {
+        gap: 5px;
+        padding: 9px 8px;
+    }
+
+    .account-settings-pagination ol {
+        gap: 2px;
+    }
+
+    .account-settings-page-link {
+        gap: 5px;
+        padding: 4px 6px;
+    }
+
+    .account-settings-page-link>b {
+        font-size: 9px;
+    }
+
+    .account-settings-page-arrow {
+        font-size: 9px;
+    }
+
+    .account-settings-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .account-settings-school-form {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 540px) {
+    .account-settings-wrap {
+        padding-top: 19px;
+    }
+
+    .account-settings-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .account-settings-card {
+        padding: 17px;
+    }
+}

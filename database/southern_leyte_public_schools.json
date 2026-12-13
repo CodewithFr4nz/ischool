@@ -1,0 +1,1717 @@
+[
+  {
+    "school_id": "122063",
+    "school_name": "Amagusan Elementary School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "122065",
+    "school_name": "Anahawan Central School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "303444",
+    "school_name": "Anahawan National Vocational High School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "192001",
+    "school_name": "Calintaan Elementary School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "122070",
+    "school_name": "Capacuhan Elementary School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "192011",
+    "school_name": "Lewing Multi Grade Elementary School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "122074",
+    "school_name": "Mahalo Elementary School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "122075",
+    "school_name": "Manigawong Multi-Grade Elementary School",
+    "district": "Anahawan"
+  },
+  {
+    "school_id": "121993",
+    "school_name": "Banahao Multi-Grade Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "121994",
+    "school_name": "Baugo Multi Grade Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "501531",
+    "school_name": "Beniton Integrated School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "121996",
+    "school_name": "Bontoc Central School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "313403",
+    "school_name": "Bontoc National High School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "192004",
+    "school_name": "Casao MG Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122003",
+    "school_name": "Esperanza Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "192005",
+    "school_name": "Guinsangaan MG Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122004",
+    "school_name": "Hibagwan Primary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122005",
+    "school_name": "Hilaan Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "303458",
+    "school_name": "Hilaan National High School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122006",
+    "school_name": "Himakilo Primary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "501530",
+    "school_name": "Hitawos Integrated School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122009",
+    "school_name": "Lawgawan Primary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122011",
+    "school_name": "Malbago Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "192012",
+    "school_name": "Olisihan Primary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "303475",
+    "school_name": "Paku National High School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122016",
+    "school_name": "Pamigsian MG Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122017",
+    "school_name": "Pangi Primary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122020",
+    "school_name": "Sta. Cruz Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "122021",
+    "school_name": "Taa Elementary School",
+    "district": "Bontoc I"
+  },
+  {
+    "school_id": "121992",
+    "school_name": "Anahao Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "501920",
+    "school_name": "Buenavista Integrated School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "121998",
+    "school_name": "Bunga Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "121999",
+    "school_name": "Catmon Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122000",
+    "school_name": "Catuogan Multigrade Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122001",
+    "school_name": "Cawayanan Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122002",
+    "school_name": "Divisoria Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "303451",
+    "school_name": "Divisoria National High School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122008",
+    "school_name": "Lanao Primary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122010",
+    "school_name": "Mahayahay Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122013",
+    "school_name": "Mauylab MG Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122014",
+    "school_name": "Paku Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122015",
+    "school_name": "Pamahawan MG Elementary",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122018",
+    "school_name": "Sampongon MG Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122019",
+    "school_name": "San Vicente Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122022",
+    "school_name": "Union Elementary School",
+    "district": "Bontoc II"
+  },
+  {
+    "school_id": "122023",
+    "school_name": "Ambacon Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122024",
+    "school_name": "Biasong Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122025",
+    "school_name": "Bugho Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122026",
+    "school_name": "Calag-Itan Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122027",
+    "school_name": "Calinao Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122028",
+    "school_name": "Canipaan Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "303446",
+    "school_name": "Canipaan National High School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122029",
+    "school_name": "Catublian Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122030",
+    "school_name": "Hinunangan East Central School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "303447",
+    "school_name": "Hinunangan National High School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122031",
+    "school_name": "Hinunangan West Central School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122032",
+    "school_name": "Ilaya Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122033",
+    "school_name": "Ingan Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122034",
+    "school_name": "Kabaskan Primary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122035",
+    "school_name": "Libas Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122036",
+    "school_name": "Lumbog Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122037",
+    "school_name": "Manalog Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122038",
+    "school_name": "Manlico Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122039",
+    "school_name": "Matin-Ao Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122040",
+    "school_name": "Nava Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "303473",
+    "school_name": "Nava National High School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122041",
+    "school_name": "Nueva Esperanza Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122042",
+    "school_name": "Otama Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122043",
+    "school_name": "Palongpong Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122044",
+    "school_name": "Patong Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122045",
+    "school_name": "Pondol Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "502441",
+    "school_name": "San Pablo Integrated School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122047",
+    "school_name": "San Pedro Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "192013",
+    "school_name": "Senda Primary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122048",
+    "school_name": "Sto. Niño II Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "305496",
+    "school_name": "Sto. Niño National High School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122049",
+    "school_name": "Tahusan Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122050",
+    "school_name": "Tawog Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122051",
+    "school_name": "Tuburan Elementary School",
+    "district": "Hinunangan"
+  },
+  {
+    "school_id": "122062",
+    "school_name": "Amaga Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122064",
+    "school_name": "Ambao Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122066",
+    "school_name": "An-An Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "192006",
+    "school_name": "Baculod Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122067",
+    "school_name": "Biasong MG Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122068",
+    "school_name": "Bugho Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122069",
+    "school_name": "Cabulisan Multi-Grade Elem.School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "192031",
+    "school_name": "Cat-Iwing MG Elem School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122071",
+    "school_name": "Hinundayan Central School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122072",
+    "school_name": "Hubasan Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122073",
+    "school_name": "Lungsodaan Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "303466",
+    "school_name": "Lungsodaan National High School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "192008",
+    "school_name": "Navalita MG Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122076",
+    "school_name": "Plaridel Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122077",
+    "school_name": "Sagbok Elementary School",
+    "district": "Hinundayan"
+  },
+  {
+    "school_id": "122078",
+    "school_name": "Gakat Elementary School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122079",
+    "school_name": "Kawayan Elementary School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122080",
+    "school_name": "Libagon Central School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "313411",
+    "school_name": "Libagon National High School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122081",
+    "school_name": "Magkasag Elementary School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122082",
+    "school_name": "Mayuga Elementary School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122083",
+    "school_name": "Nahulid Elementary School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122084",
+    "school_name": "Otikon Elementary School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "303472",
+    "school_name": "Rito Monte De Ramos Sr. Memorial National High School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122085",
+    "school_name": "Tigbao Elementary School",
+    "district": "Libagon"
+  },
+  {
+    "school_id": "122086",
+    "school_name": "Amaga Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122087",
+    "school_name": "Anilao Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122088",
+    "school_name": "Bahay Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122091",
+    "school_name": "Cagbungalon Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122092",
+    "school_name": "Calian Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122093",
+    "school_name": "Caligangan Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "192009",
+    "school_name": "Candayuman Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122094",
+    "school_name": "Catig Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122095",
+    "school_name": "Estela Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "303456",
+    "school_name": "Estela National High School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122096",
+    "school_name": "Fatima Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122097",
+    "school_name": "Guintoylan Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "303459",
+    "school_name": "Himay-Angan National High School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122099",
+    "school_name": "Himayangan Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122100",
+    "school_name": "Ilag Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122101",
+    "school_name": "Liloan Central School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "313409",
+    "school_name": "Liloan National Technical Vocational High School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122102",
+    "school_name": "Magaupas Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122105",
+    "school_name": "Mariano Silot Memorial Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122103",
+    "school_name": "New Malangza Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122107",
+    "school_name": "Pandan Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122109",
+    "school_name": "Pres. Quezon Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122110",
+    "school_name": "Pres. Roxas Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122112",
+    "school_name": "San Isidro Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122113",
+    "school_name": "San Roque Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "122116",
+    "school_name": "Tabugon Elementary School",
+    "district": "Liloan"
+  },
+  {
+    "school_id": "303465",
+    "school_name": "Limasawa National High School",
+    "district": "Limasawa"
+  },
+  {
+    "school_id": "122221",
+    "school_name": "Lugsongan Elementary School",
+    "district": "Limasawa"
+  },
+  {
+    "school_id": "122223",
+    "school_name": "Magallanes Elementary School",
+    "district": "Limasawa"
+  },
+  {
+    "school_id": "122225",
+    "school_name": "San Agustin Elementary School",
+    "district": "Limasawa"
+  },
+  {
+    "school_id": "122226",
+    "school_name": "San Bernardo Elementary School",
+    "district": "Limasawa"
+  },
+  {
+    "school_id": "122230",
+    "school_name": "Triana Elementary School",
+    "district": "Limasawa"
+  },
+  {
+    "school_id": "122178",
+    "school_name": "Aguinaldo Elementary Multi-Grade School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122179",
+    "school_name": "Amparo Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122180",
+    "school_name": "Asuncion Multigrade Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122181",
+    "school_name": "Bagong Silang Multi Grade School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122182",
+    "school_name": "Bus-Canlusay Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122183",
+    "school_name": "Cambaro Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122184",
+    "school_name": "Flordeliz Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122185",
+    "school_name": "Ichon Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "303462",
+    "school_name": "Ichon National High School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122186",
+    "school_name": "Ilihan Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122187",
+    "school_name": "Laray Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122188",
+    "school_name": "Mabini Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122189",
+    "school_name": "Macrohon Central School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122190",
+    "school_name": "Molopolo Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122191",
+    "school_name": "Rizal Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122192",
+    "school_name": "Salvador Multi-Grade Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122193",
+    "school_name": "San Isidro Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122194",
+    "school_name": "San Joaquin Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122195",
+    "school_name": "San Roque Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "303485",
+    "school_name": "San Roque National High School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122196",
+    "school_name": "Sindangan Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122197",
+    "school_name": "Sto. Niño Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122198",
+    "school_name": "Villa Jacinta Elementary School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "303492",
+    "school_name": "Villa Jacinta National Vocational High School",
+    "district": "Macrohon"
+  },
+  {
+    "school_id": "122199",
+    "school_name": "Abgao Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122200",
+    "school_name": "Aurora Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122201",
+    "school_name": "Benit Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122202",
+    "school_name": "Cadaruhan Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122203",
+    "school_name": "Cambalhin Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122204",
+    "school_name": "Cantamuac Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122205",
+    "school_name": "Caraatan Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122206",
+    "school_name": "Concepcion Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "303448",
+    "school_name": "Concepcion National High School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122207",
+    "school_name": "Guinabonan Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "133986",
+    "school_name": "Juangon Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122208",
+    "school_name": "Kauswagan Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122209",
+    "school_name": "Lambonao Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122210",
+    "school_name": "Malitbog Central School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "305533",
+    "school_name": "Malitbog National High School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122211",
+    "school_name": "Maningning Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122212",
+    "school_name": "San Jose Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122213",
+    "school_name": "San Vicente Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122214",
+    "school_name": "Sangahon Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122215",
+    "school_name": "Sta. Cruz Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "303488",
+    "school_name": "Sta. Cruz National High School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122216",
+    "school_name": "Tigbawan Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122217",
+    "school_name": "Timba Elementary School",
+    "district": "Malitbog"
+  },
+  {
+    "school_id": "122218",
+    "school_name": "Bunga Elementary Multi-Grade School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "192002",
+    "school_name": "Cantutang Elementary School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122219",
+    "school_name": "Dinahugan Elementary School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122220",
+    "school_name": "Laca Elementary School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122222",
+    "school_name": "Lungsodaan Elementary School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122224",
+    "school_name": "Padre Burgos Central School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "302079",
+    "school_name": "Padre Burgos National Technical Vocational High School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122227",
+    "school_name": "San Juan Elementary School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122228",
+    "school_name": "Santo Rosario Elementary School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122229",
+    "school_name": "Tangkaan Elementary School",
+    "district": "Padre Burgos"
+  },
+  {
+    "school_id": "122232",
+    "school_name": "Buenavista Elementary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "122233",
+    "school_name": "Bulawan Primary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "192019",
+    "school_name": "Catbawan Elementary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "122234",
+    "school_name": "Cogon Elementary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "192020",
+    "school_name": "Dan-An Elementary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "122237",
+    "school_name": "Manglit Elementary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "122238",
+    "school_name": "Nueva Estrella Elementary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "122239",
+    "school_name": "Pintuyan Central School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "303476",
+    "school_name": "Pintuyan National High School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "303477",
+    "school_name": "Pintuyan National Vocational High School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "122241",
+    "school_name": "Punod Primary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "122245",
+    "school_name": "Son-Ok Elementary School",
+    "district": "Pintuyan"
+  },
+  {
+    "school_id": "192021",
+    "school_name": "Anislagon Primary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122089",
+    "school_name": "Bongawisan Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122090",
+    "school_name": "Bongbong Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122098",
+    "school_name": "Habay Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122104",
+    "school_name": "Marayag Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "303470",
+    "school_name": "Marayag National High School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122106",
+    "school_name": "Napantao Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122108",
+    "school_name": "Pinamudlan Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122111",
+    "school_name": "San Francisco Central School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "306186",
+    "school_name": "San Francisco National High School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122114",
+    "school_name": "Sta. Paz Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "303489",
+    "school_name": "Sta. Paz National High School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122115",
+    "school_name": "Sudmon Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122117",
+    "school_name": "Tuno Elementary School",
+    "district": "San Francisco"
+  },
+  {
+    "school_id": "122246",
+    "school_name": "Agay-Ay Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122247",
+    "school_name": "Basak Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122248",
+    "school_name": "Bobon Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122249",
+    "school_name": "Dayanog Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122250",
+    "school_name": "Garsavic Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122251",
+    "school_name": "Pong-Oy Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122252",
+    "school_name": "San Juan Central Elementary School With SPED Center",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "303481",
+    "school_name": "San Juan National High School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122253",
+    "school_name": "Somoje Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122254",
+    "school_name": "Sta. Filomena Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122255",
+    "school_name": "Sua Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122256",
+    "school_name": "Timba Elementary School",
+    "district": "San Juan (Cabalian)"
+  },
+  {
+    "school_id": "122231",
+    "school_name": "Benit Elementary School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "192018",
+    "school_name": "Camang Elementary School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "122235",
+    "school_name": "Esperanza Elementary School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "303455",
+    "school_name": "Esperanza National High School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "122236",
+    "school_name": "Kinachawa Elementary School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "122240",
+    "school_name": "Pinut-An Elementary School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "303478",
+    "school_name": "Pinut-an National High School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "122242",
+    "school_name": "San Ramon Elementary School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "122243",
+    "school_name": "San Ricardo Central School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "303483",
+    "school_name": "San Ricardo National High School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "501048",
+    "school_name": "Saub Integrated School",
+    "district": "San Ricardo"
+  },
+  {
+    "school_id": "122052",
+    "school_name": "Awayon Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122053",
+    "school_name": "Balagawan Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "192028",
+    "school_name": "Catmon Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122054",
+    "school_name": "Hingatungan Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "303461",
+    "school_name": "Hingatungan National High School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "192015",
+    "school_name": "Imelda Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122055",
+    "school_name": "Katipunan Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "313408",
+    "school_name": "Katipunan National High School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122056",
+    "school_name": "Lagoma Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "303471",
+    "school_name": "Mercedes National High School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "192016",
+    "school_name": "Puntana Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122057",
+    "school_name": "Salvacion Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122058",
+    "school_name": "Sap-Ang Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122059",
+    "school_name": "Silago Central School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "303486",
+    "school_name": "Silago National Vocational School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122060",
+    "school_name": "Sudmon Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "192024",
+    "school_name": "Tuba-On Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122061",
+    "school_name": "Tubod Elementary School",
+    "district": "Silago"
+  },
+  {
+    "school_id": "122259",
+    "school_name": "Cabadbaran Primary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122263",
+    "school_name": "Hindangan Primary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122267",
+    "school_name": "Kauswagan Elementary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122268",
+    "school_name": "Libas Elementary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "303463",
+    "school_name": "Libas National High School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "192027",
+    "school_name": "Lum-An Multigrade School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "192033",
+    "school_name": "Mabicay Elementary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122272",
+    "school_name": "Milagroso Elementary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122276",
+    "school_name": "Rizal Primary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122279",
+    "school_name": "San Pedro Elementary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122280",
+    "school_name": "Sogod Central School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "303487",
+    "school_name": "Sogod National High school",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122281",
+    "school_name": "Sta. Maria Primary School",
+    "district": "Sogod I"
+  },
+  {
+    "school_id": "122257",
+    "school_name": "Benit Primary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122258",
+    "school_name": "Buac Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122260",
+    "school_name": "Concepcion Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122261",
+    "school_name": "Consolacion Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "303449",
+    "school_name": "Consolacion National High School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122262",
+    "school_name": "Dagsa Multigrade Elem. School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122264",
+    "school_name": "Hipantag Multigrade School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "501047",
+    "school_name": "Kahupian Integrated School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122266",
+    "school_name": "Kanangkaan Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122270",
+    "school_name": "Mac Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122271",
+    "school_name": "Magatas Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122273",
+    "school_name": "Olisihan Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122274",
+    "school_name": "Pancho Villa Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122275",
+    "school_name": "Pandan-San Miguel Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "192029",
+    "school_name": "San Francisco Mabuhay Primary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122277",
+    "school_name": "San Isidro Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "305494",
+    "school_name": "San Isidro National High School,Sogod",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122278",
+    "school_name": "San Juan Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "122282",
+    "school_name": "Suba Elementary School",
+    "district": "Sogod II"
+  },
+  {
+    "school_id": "192032",
+    "school_name": "Atuyan MG Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122283",
+    "school_name": "Ayahag Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "192014",
+    "school_name": "Bantawon MG Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122284",
+    "school_name": "Bolodbolod Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122285",
+    "school_name": "Carnaga MG Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "501383",
+    "school_name": "Catmon Integrated School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122288",
+    "school_name": "Himbangan Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "303460",
+    "school_name": "Himbangan National High School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122289",
+    "school_name": "Himos-Onan Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122291",
+    "school_name": "Hindag-An Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122292",
+    "school_name": "Libas MG Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122293",
+    "school_name": "Lipanto Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "192010",
+    "school_name": "Magbagacay Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122295",
+    "school_name": "Mahayag Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122296",
+    "school_name": "Mahayahay Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "192030",
+    "school_name": "Mahika Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122297",
+    "school_name": "Malinao MG Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122298",
+    "school_name": "Maria Asuncion Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "192023",
+    "school_name": "New Guinsaugon Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "313407",
+    "school_name": "New Guinsaugon National High School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122299",
+    "school_name": "Nueva Esperanza Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122300",
+    "school_name": "Panian Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122302",
+    "school_name": "Saint Bernard Central School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122301",
+    "school_name": "San Isidro Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122303",
+    "school_name": "Sta. Cruz Multi Grade Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122304",
+    "school_name": "Sug-Angon Primary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122305",
+    "school_name": "Tabontabon Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122306",
+    "school_name": "Tambis I Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122307",
+    "school_name": "Tambis II Multi-Grade Elementary School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "303490",
+    "school_name": "Tambis National High School",
+    "district": "St. Bernard"
+  },
+  {
+    "school_id": "122308",
+    "school_name": "Anahawan Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122309",
+    "school_name": "Cabascan Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122310",
+    "school_name": "Camansi Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122311",
+    "school_name": "Cambite Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122312",
+    "school_name": "Canlupao Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122313",
+    "school_name": "Carnaga Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122314",
+    "school_name": "Cawayan Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "303453",
+    "school_name": "Don Agustin F. Escaño National High School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122315",
+    "school_name": "Hinagtican Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122316",
+    "school_name": "Hinapo Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122317",
+    "school_name": "Hugpa Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122318",
+    "school_name": "Maanyag Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "192017",
+    "school_name": "Mapgap Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122319",
+    "school_name": "Maslog Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122320",
+    "school_name": "Rizal Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "303479",
+    "school_name": "Rizal National High School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "192007",
+    "school_name": "San Antonio Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122321",
+    "school_name": "San Isidro Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "303480",
+    "school_name": "San Isidro National High School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122322",
+    "school_name": "Tinago Elementary School",
+    "district": "Tomas Oppus"
+  },
+  {
+    "school_id": "122323",
+    "school_name": "Tomas Oppus Central School",
+    "district": "Tomas Oppus"
+  }
+]

@@ -1,0 +1,306 @@
+.site-footer.division-site-footer {
+    overflow: hidden;
+    border: 0;
+    background: linear-gradient(112deg, #0b2342 0%, #102d52 55%, #0b2342 100%);
+    color: #edf4ff;
+}
+
+.site-footer.division-site-footer .footer-main,
+.site-footer.division-site-footer .footer-bottom {
+    width: min(1370px, calc(100% - 64px));
+    margin-right: auto;
+    margin-left: auto;
+}
+
+.site-footer.division-site-footer .footer-main {
+    display: grid;
+    grid-template-columns: minmax(340px, 1.6fr) minmax(190px, .7fr) minmax(270px, 1fr) minmax(270px, 1.1fr);
+    align-items: stretch;
+    gap: 0;
+    min-height: 219px;
+    padding: 20px 0 14px;
+}
+
+.division-site-footer .footer-brand {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 0 36px 0 0;
+}
+
+.division-site-footer .footer-division-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.division-site-footer .footer-seal {
+    display: block;
+    width: 76px;
+    height: 76px;
+    flex: 0 0 76px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #fff;
+}
+
+.division-site-footer .footer-seal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.division-site-footer .footer-division-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    color: #f7faff;
+    line-height: 1.25;
+    white-space: nowrap;
+}
+
+.division-site-footer .footer-division-copy b {
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.division-site-footer .footer-division-copy em {
+    margin-top: 1px;
+    color: #fff;
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.division-site-footer .footer-column.footer-quick-links {
+    gap: 8px;
+    min-width: 0;
+    padding: 0 27px;
+    border-right: 1px solid rgba(191, 213, 240, .23);
+    border-left: 1px solid rgba(191, 213, 240, .23);
+}
+
+.division-site-footer .footer-quick-links > b,
+.division-site-footer .footer-contact > b {
+    margin: 0 0 3px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.division-site-footer .footer-quick-links a {
+    width: fit-content;
+    color: #d5e2f4;
+    font-size: 10px;
+    line-height: 1.25;
+    text-decoration: none;
+    transition: color 150ms ease-out;
+}
+
+.division-site-footer .footer-quick-links a:hover,
+.division-site-footer .footer-contact-item:hover {
+    color: #fff;
+}
+
+.division-site-footer .footer-contact {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding: 0 24px 0 28px;
+}
+
+.division-site-footer .footer-contact-item {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    gap: 9px;
+    color: #d5e2f4;
+    font-size: 10px;
+    line-height: 1.35;
+    text-decoration: none;
+    transition: color 150ms ease-out;
+}
+
+.division-site-footer .footer-contact-item svg {
+    display: block;
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    margin-top: 1px;
+    fill: none;
+    stroke: #c1d3ec;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.6;
+}
+
+.division-site-footer .footer-contact-item span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.division-site-footer .footer-note {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+}
+
+.division-site-footer .footer-leyte-mark {
+    position: absolute;
+    left: 22px;
+    width: 62px;
+    height: 84px;
+    fill: #24466f;
+    opacity: .72;
+}
+
+.division-site-footer .footer-note p {
+    position: relative;
+    margin: 0;
+    color: #e8f1ff;
+    font-family: "Brush Script MT", "Segoe Script", cursive;
+    font-size: 19px;
+    font-style: italic;
+    line-height: 1.1;
+    text-align: center;
+}
+
+.site-footer.division-site-footer .footer-bottom {
+    display: flex;
+    min-height: 35px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 9px 24px 11px;
+    border-top: 1px solid rgba(191, 213, 240, .2);
+    color: #a9c2e5;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+@media (max-width: 1120px) {
+    .site-footer.division-site-footer .footer-main {
+        grid-template-columns: minmax(0, 1.2fr) minmax(170px, .8fr);
+        gap: 0;
+        padding-top: 25px;
+    }
+
+    .division-site-footer .footer-brand {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+        padding: 0 0 20px;
+    }
+
+    .division-site-footer .footer-column.footer-quick-links {
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    .division-site-footer .footer-note {
+        grid-column: 1 / -1;
+        min-height: 105px;
+        margin-top: 18px;
+        border-top: 1px solid rgba(191, 213, 240, .2);
+    }
+}
+
+@media (max-width: 760px) {
+    .site-footer.division-site-footer .footer-main,
+    .site-footer.division-site-footer .footer-bottom {
+        width: calc(100% - 36px);
+    }
+
+    .site-footer.division-site-footer .footer-main {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        min-height: 0;
+        padding: 24px 0 14px;
+    }
+
+    .division-site-footer .footer-column.footer-quick-links {
+        padding: 0 16px 0 0;
+    }
+
+    .division-site-footer .footer-contact {
+        padding: 0 0 0 16px;
+    }
+
+    .division-site-footer .footer-note {
+        min-height: 100px;
+    }
+
+    .site-footer.division-site-footer .footer-bottom {
+        padding-right: 0;
+        padding-left: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer.division-site-footer .footer-main {
+        grid-template-columns: 1fr;
+    }
+
+    .division-site-footer .footer-brand {
+        padding-bottom: 19px;
+    }
+
+    .division-site-footer .footer-seal {
+        width: 64px;
+        height: 64px;
+        flex-basis: 64px;
+    }
+
+    .division-site-footer .footer-division-copy b {
+        font-size: 11px;
+        white-space: normal;
+    }
+
+    .division-site-footer .footer-division-copy em {
+        font-size: 17px;
+    }
+
+    .division-site-footer .footer-column.footer-quick-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px 14px;
+        padding: 17px 0;
+        border-top: 1px solid rgba(191, 213, 240, .2);
+        border-right: 0;
+        border-bottom: 1px solid rgba(191, 213, 240, .2);
+    }
+
+    .division-site-footer .footer-quick-links > b {
+        grid-column: 1 / -1;
+    }
+
+    .division-site-footer .footer-contact {
+        gap: 10px;
+        padding: 17px 0 0;
+    }
+
+    .division-site-footer .footer-note {
+        min-height: 95px;
+        margin-top: 13px;
+    }
+
+    .site-footer.division-site-footer .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 5px;
+        padding-top: 11px;
+        padding-bottom: 13px;
+    }
+}
+
+/* Keep the division footer colors when it appears inside the teacher portal. */
+body.teacher-interface .site-footer.division-site-footer.teacher-site-footer {
+    border-color: transparent;
+    background: linear-gradient(112deg, #0b2342 0%, #102d52 55%, #0b2342 100%);
+    color: #edf4ff;
+}

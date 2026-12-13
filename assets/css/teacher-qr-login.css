@@ -1,0 +1,29 @@
+body.teacher-qr-login-interface{min-height:100svh;background:radial-gradient(ellipse at 50% 30%,#fff 0,#f4f8ff 54%,#eaf2fc 100%)}
+.teacher-qr-login-interface .site-header{background:rgba(255,255,255,.88);backdrop-filter:blur(14px)}
+.teacher-qr-login-interface .main-nav,.teacher-qr-login-interface .nav-toggle,.teacher-qr-login-interface .header-actions{display:none!important}
+.teacher-qr-login-page{display:grid;min-height:calc(100svh - 78px);place-items:center;padding:28px 18px max(34px,env(safe-area-inset-bottom))}
+.teacher-qr-login-card{width:min(100%,470px);padding:clamp(24px,6vw,42px);border:1px solid #e0e9f5;border-radius:26px;background:rgba(255,255,255,.96);box-shadow:0 24px 70px rgba(28,61,105,.12);color:#173454}
+.teacher-qr-login-home{display:inline-flex;align-items:center;gap:7px;color:#4f7197;font-size:12px;font-weight:700;text-decoration:none}
+.teacher-qr-login-icon{display:grid;width:56px;height:56px;margin:28px 0 17px;place-items:center;border:1px solid #dce9f8;border-radius:18px;background:linear-gradient(145deg,#eff6ff,#fff);color:#2468a8;box-shadow:0 8px 22px rgba(45,102,164,.1)}
+.teacher-qr-login-icon svg{width:27px;height:27px;fill:currentColor}
+.teacher-qr-login-card>.eyebrow{margin:0 0 6px;color:#6785a4;font-size:10px;font-weight:800;letter-spacing:.16em}
+.teacher-qr-login-card h1{margin:0;color:#183b60;font:800 clamp(28px,7vw,36px)/1.1 Manrope,"DM Sans",sans-serif;letter-spacing:-.045em}
+.teacher-qr-login-copy{margin:10px 0 22px;color:#687f98;font-size:13px;line-height:1.6}
+.teacher-qr-login-form{display:grid;gap:9px}
+.teacher-qr-login-form label{margin-top:5px;color:#345574;font-size:12px;font-weight:800}
+.teacher-qr-login-form input{width:100%;min-height:49px;padding:0 14px;border:1px solid #dbe5f0;border-radius:12px;background:#fbfdff;color:#193958;font:500 14px "DM Sans",Arial,sans-serif;outline:none}
+.teacher-qr-login-form input:focus{border-color:#70a6dc;box-shadow:0 0 0 4px rgba(59,130,198,.13)}
+.teacher-qr-login-form .button{min-height:51px;margin-top:9px;border:0;border-radius:12px;font-weight:800}
+.teacher-qr-login-dashboard-link{display:block;margin-top:17px;color:#2868a5;font-size:12px;font-weight:800;line-height:1.5;text-align:center;text-decoration:underline;text-underline-offset:3px}
+.teacher-qr-login-dashboard-link:hover{color:#174b7d}
+.teacher-qr-login-dashboard-link:focus-visible{outline:3px solid rgba(58,126,194,.28);outline-offset:3px}
+.auth-qr-scanner-link a:hover{text-decoration:underline}
+.auth-qr-scanner-link{max-width:480px;margin:-20px auto 34px;padding:0 20px;text-align:center}
+.auth-qr-scanner-link a{color:#2868a5;font-size:12px;font-weight:700;text-decoration:none}
+@media(max-width:520px){
+    .teacher-qr-login-interface .header-inner{min-height:64px}
+    .teacher-qr-login-interface .brand-text small{font-size:8px}
+    .teacher-qr-login-page{min-height:calc(100svh - 64px);padding:12px 14px max(16px,env(safe-area-inset-bottom,0px))}
+    .teacher-qr-login-card{display:flex;min-height:calc(100svh - 64px - 12px - max(16px,env(safe-area-inset-bottom,0px)));flex-direction:column;padding:24px 20px;border-radius:21px}
+    .teacher-qr-login-icon{margin-top:22px}
+}

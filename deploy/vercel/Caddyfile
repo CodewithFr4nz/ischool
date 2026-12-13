@@ -1,0 +1,70 @@
+:{$PORT:80} {
+	root * /app
+	encode zstd gzip
+
+	header {
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		X-Frame-Options "SAMEORIGIN"
+	}
+
+	route {
+		# Internal implementation files are reached only through the public URL
+		# rewrites below, or by PHP includes. Do not expose them as direct routes.
+		@blocked path /private/* /database/* /migrations/* /uploads/* /.git/* /ischool_portal*.sql /pages/* /api/* /views/* /deploy/* /school_head_announcements_view.php
+		respond @blocked 404
+
+		@home path /
+		rewrite @home /pages/public/index.php
+
+		@index path /index.php
+		rewrite @index /pages/public/index.php
+
+		@auth path_regexp auth ^/(login|signup|logout|login_transition)\.php$
+		rewrite @auth /pages/auth/{re.auth.1}.php
+
+		@account path /account_settings.php
+		rewrite @account /pages/shared/account_settings.php
+
+		@editTools path_regexp editTools ^/(edit_assessment|edit_lesson)\.php$
+		rewrite @editTools /pages/teacher/{re.editTools.1}.php
+
+		@learnerAccount path /learner_account_settings.php
+		rewrite @learnerAccount /pages/learner/learner_account_settings.php
+
+		@learnerPages path_regexp learnerPages ^/(learner_[^/]+\.php)$
+		rewrite @learnerPages /pages/learner/{re.learnerPages.1}
+
+		@teacherWorkVideo path /teacher_work_video.php
+		rewrite @teacherWorkVideo /pages/shared/teacher_work_video.php
+
+		@schoolHeadPresence path /school_head_presence.php
+		rewrite @schoolHeadPresence /api/school-head/school_head_presence.php
+
+		@schoolHeadPages path_regexp schoolHeadPages ^/(school_head_[^/]+\.php)$
+		rewrite @schoolHeadPages /pages/school-head/{re.schoolHeadPages.1}
+
+		@staffApis path_regexp staffApis ^/(staff_live_events|staff_live_updates|staff_presence_heartbeat)\.php$
+		rewrite @staffApis /api/staff/{re.staffApis.1}.php
+
+		@staffPages path_regexp staffPages ^/(staff_announcements|staff_messages|teacher_announcements)\.php$
+		rewrite @staffPages /pages/staff/{re.staffPages.1}.php
+
+		@coordinator path /subject_coordinator_dashboard.php
+		rewrite @coordinator /pages/coordinator/subject_coordinator_dashboard.php
+
+		@smsWebhook path /sms_delivery_webhook.php
+		rewrite @smsWebhook /api/webhooks/sms_delivery_webhook.php
+
+		@teacherApis path_regexp teacherApis ^/(teacher_ilaw_draft|teacher_ilaw_status|teacher_research_proposal_save|teacher_research_proposal_ai|teacher_lesson_presentation_save|teacher_work_video_upload)\.php$
+		rewrite @teacherApis /api/teacher/{re.teacherApis.1}.php
+
+		@teacherTopicProgressSave path /teacher_topic_progress_save.php
+		rewrite @teacherTopicProgressSave /api/teacher/teacher_topic_progress_save.php
+
+		@teacherPages path_regexp teacherPages ^/(teacher_[^/]+\.php)$
+		rewrite @teacherPages /pages/teacher/{re.teacherPages.1}
+
+		php_server
+	}
+}

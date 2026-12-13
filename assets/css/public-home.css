@@ -1,0 +1,348 @@
+/* Desktop keeps the original homepage. This wrapper and the refreshed portal treatment are mobile-only. */
+body.public-home .portal-panel {
+    display: block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+body.public-home .portal-panel-heading,
+body.public-home .portal-role-chips,
+body.public-home .portal-description-mobile { display: none; }
+
+@media (max-width: 760px) {
+    body.public-home {
+        --home-navy: #123b68;
+        --home-blue: #1682ef;
+        --home-red: #c8102e;
+        --home-gold: #f4c64f;
+        --home-ink: #102f50;
+        --home-muted: #607894;
+        color: var(--home-ink);
+        background: #f7faff;
+    }
+
+    body.public-home::before {
+        inset: 70px 0 0;
+        background-position: center top;
+        opacity: .12;
+    }
+
+    body.public-home .site-header {
+        background: rgba(255, 255, 255, .97);
+        border-bottom-color: #e5ebf3;
+        box-shadow: 0 4px 18px rgba(18, 59, 104, .035);
+        backdrop-filter: none;
+    }
+
+    body.public-home .brand-text b { color: var(--home-navy); }
+    body.public-home .brand-text b span { color: var(--home-red); }
+    body.public-home .brand-text small { color: #647c98; }
+    body.public-home .nav-toggle span { background: var(--home-navy); }
+
+    body.public-home .hero,
+    body.public-home .trust-strip { display: none; }
+
+    body.public-home #portals.section {
+        padding: 28px 0 42px;
+    }
+
+    body.public-home #portals .section-heading {
+        display: block;
+        margin: 0 0 18px;
+    }
+
+    body.public-home #portals .section-heading h2 {
+        max-width: 520px;
+        color: var(--home-ink);
+        font-family: Manrope, sans-serif;
+        font-size: clamp(34px, 9vw, 46px);
+        letter-spacing: -2.5px;
+        line-height: 1.04;
+    }
+
+    body.public-home #portals .section-heading .eyebrow {
+        margin-bottom: 10px;
+        color: #5e7898;
+        font-size: 9px;
+        letter-spacing: 1.45px;
+    }
+
+    body.public-home #portals .section-intro {
+        max-width: 520px;
+        margin: 12px 0 0;
+        color: var(--home-muted);
+        font-size: 14px;
+        line-height: 1.55;
+    }
+
+    body.public-home #portals .portal-panel {
+        position: relative;
+        isolation: isolate;
+        display: block;
+        width: 100%;
+        overflow: hidden;
+        padding: 19px 14px 15px;
+        border: 1px solid rgba(255, 255, 255, .92);
+        border-radius: 24px;
+        background: rgba(244, 248, 255, .93);
+        box-shadow: 0 18px 48px rgba(18, 59, 104, .09);
+    }
+
+    body.public-home #portals .portal-panel-heading {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        min-height: 74px;
+        align-items: flex-start;
+        margin-bottom: 9px;
+    }
+
+    body.public-home #portals .portal-heading-copy {
+        position: relative;
+        max-width: 72%;
+        padding-left: 16px;
+    }
+
+    body.public-home #portals .portal-heading-copy::before {
+        position: absolute;
+        top: 2px;
+        bottom: 3px;
+        left: 0;
+        width: 5px;
+        border-radius: 999px;
+        background: var(--home-red);
+        content: "";
+    }
+
+    body.public-home #portals .portal-heading-copy h2 {
+        margin: 0;
+        color: var(--home-ink);
+        font-family: Manrope, sans-serif;
+        font-size: clamp(23px, 6vw, 30px);
+        letter-spacing: -1.2px;
+        line-height: 1.08;
+    }
+
+    body.public-home #portals .portal-heading-copy p {
+        margin: 4px 0 0;
+        color: #526f90;
+        font-size: 11px;
+        line-height: 1.35;
+    }
+
+    body.public-home #portals .portal-mascot {
+        position: absolute;
+        z-index: 0;
+        top: -18px;
+        right: -8px;
+        width: clamp(112px, 38vw, 150px);
+        height: 112px;
+        object-fit: contain;
+        object-position: center bottom;
+        pointer-events: none;
+    }
+
+    body.public-home #portals .portal-grid {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    body.public-home #portals .portal-card {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        min-width: 0;
+        min-height: 137px;
+        flex-direction: column;
+        align-items: stretch;
+        overflow: hidden;
+        padding: 10px 9px;
+        border: 1px solid rgba(216, 227, 242, .9);
+        border-radius: 17px;
+        box-shadow: 0 6px 14px rgba(20, 55, 97, .08);
+    }
+
+    body.public-home #portals .portal-card::before {
+        right: -42px;
+        bottom: -70px;
+        width: 130px;
+        height: 130px;
+        opacity: .78;
+    }
+
+    body.public-home #portals .portal-card-head {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 7px;
+    }
+
+    body.public-home #portals .portal-card .card-index { display: none; }
+
+    body.public-home #portals .portal-icon {
+        display: grid;
+        width: 35px;
+        height: 35px;
+        flex: 0 0 35px;
+        place-items: center;
+        border-radius: 12px;
+    }
+
+    body.public-home #portals .portal-icon svg { width: 19px; height: 19px; }
+
+    body.public-home #portals .portal-card h3 {
+        position: relative;
+        z-index: 1;
+        overflow: visible;
+        margin: 0 0 3px;
+        color: var(--home-ink);
+        font-family: Manrope, sans-serif;
+        font-size: clamp(11px, 3.25vw, 14px);
+        font-weight: 700;
+        letter-spacing: -.35px;
+        line-height: 1.15;
+        text-align: left;
+        white-space: normal;
+    }
+
+    body.public-home #portals .portal-card .portal-description-desktop { display: none; }
+
+    body.public-home #portals .portal-card .portal-description-mobile {
+        position: relative;
+        z-index: 1;
+        display: block;
+        max-width: 30ch;
+        margin: 0;
+        color: #506987;
+        font-size: 10px;
+        line-height: 1.3;
+    }
+
+    body.public-home #portals .portal-card .card-foot {
+        position: static;
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+
+    body.public-home #portals .portal-card .card-foot > span { display: none; }
+
+    body.public-home #portals .portal-card .card-foot a {
+        position: absolute;
+        top: 7px;
+        right: 7px;
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border-radius: 50%;
+        background: #eaf3ff;
+        color: #086ed2;
+        font-size: 20px;
+    }
+
+    body.public-home #portals .portal-card.is-selected {
+        border: 2px solid #1682ef;
+        box-shadow: 0 8px 18px rgba(22, 130, 239, .16), 0 0 0 3px rgba(22, 130, 239, .07);
+    }
+
+    body.public-home #portals .portal-card.head-card {
+        display: flex;
+        grid-column: auto;
+        grid-template-columns: none;
+        min-height: 137px;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 10px 9px;
+        text-align: left;
+    }
+
+    body.public-home #portals .portal-card.head-card .portal-card-head { justify-content: space-between; }
+    body.public-home #portals .portal-card.head-card h3,
+    body.public-home #portals .portal-card.head-card > p { margin-left: 0; text-align: left; }
+
+    body.public-home #portals .portal-role-chips {
+        display: flex;
+        justify-content: flex-start;
+        gap: 4px;
+        overflow: visible;
+        margin-top: 12px;
+        padding: 2px 0 5px;
+    }
+
+    body.public-home #portals .portal-role-chip {
+        min-height: 40px;
+        flex: 1 1 auto;
+        padding: 0 7px;
+        border: 1px solid rgba(220, 230, 243, .95);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, .96);
+        box-shadow: 0 4px 10px rgba(20, 55, 97, .08);
+        color: #244363;
+        font-size: 10px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    body.public-home #portals .portal-role-chip.is-selected {
+        border-color: #f2c34c;
+        background: #ffdf82;
+        color: #183653;
+    }
+
+    body.public-home .feature-band {
+        overflow: hidden;
+        background: linear-gradient(135deg, #123b68 0%, #0e3155 100%);
+        color: #fff;
+    }
+
+    body.public-home .feature-layout {
+        display: block;
+        min-height: 0;
+        padding: 41px 0 47px;
+    }
+
+    body.public-home .feature-copy { max-width: 900px; }
+    body.public-home .feature-copy .light-eyebrow { color: #d0def0; }
+    body.public-home .feature-copy h2 {
+        color: #fff;
+        font-size: clamp(37px, 9vw, 48px);
+        letter-spacing: -2px;
+        line-height: 1.08;
+    }
+    body.public-home .feature-copy h2 em { color: #ffc83d; }
+    body.public-home .feature-copy > p:not(.eyebrow) {
+        max-width: 760px;
+        margin: 14px 0 18px;
+        color: #f0f5fc;
+        font-size: 14px;
+        line-height: 1.65;
+    }
+    body.public-home .feature-copy .light-link { color: #ffd454; font-size: 14px; }
+    body.public-home .feature-visual { display: none; }
+}
+
+@media (max-width: 380px) {
+    body.public-home #portals .portal-role-chips {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4px;
+        margin-right: -8px;
+        margin-left: -8px;
+    }
+
+    body.public-home #portals .portal-role-chip {
+        width: 100%;
+        padding: 0 6px;
+        font-size: 11px;
+    }
+}

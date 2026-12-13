@@ -1,0 +1,229 @@
+.lesson-workflow-layout{display:grid;gap:22px}.lesson-workflow-panel{min-width:0}.lesson-return-form label{display:grid;gap:7px;color:#17315e;font-weight:650}.lesson-review-detail{overflow:hidden}.lesson-review-session-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px}.lesson-review-session{min-width:0;padding:17px;border:1px solid #e0e8f3;border-radius:14px;background:#fbfdff}.lesson-review-session h3{margin:0 0 15px;color:#17315e}.lesson-review-session>div{padding:12px 0;border-top:1px solid #e7edf5}.lesson-review-session>div>b{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:#4b6284}.lesson-review-session p,.lesson-review-session ul{margin:7px 0 0;color:#43536d;line-height:1.55;white-space:normal}.lesson-review-session ul{padding-left:20px}.lesson-review-decision{display:grid;grid-template-columns:1fr minmax(280px,1fr);gap:18px;margin-top:22px;padding-top:20px;border-top:1px solid #e6edf7}.lesson-return-form{align-content:start}.lesson-return-form textarea{min-height:100px}.ilaw-review-list{margin-top:22px}.ilaw-workflow-badge{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#edf2f8;color:#52637b;font-size:.78rem;font-weight:700;white-space:nowrap}.ilaw-workflow-coordinator_review{background:#fff5dd;color:#8a5a00}.ilaw-workflow-teacher_revision{background:#fff0ec;color:#a5422e}.ilaw-workflow-school_head_review{background:#eaf2ff;color:#275ca4}.ilaw-workflow-approved{background:#e7f7ef;color:#087947}.subject-coordinator-main>.teacher-tool-page-heading{margin-bottom:20px}.subject-coordinator-interface .teacher-header-search{max-width:520px}
+@media(max-width:900px){.lesson-review-decision{grid-template-columns:1fr}}
+@media(max-width:600px){.lesson-workflow-panel .table-wrap{overflow-x:auto}}
+
+/* Subject coordinator review workspace */
+body.subject-coordinator-interface .dashboard-page{background:#f5f8fc}
+body.subject-coordinator-interface .subject-coordinator-main{min-width:0}
+body.subject-coordinator-interface .dashboard-page:not([data-teacher-tool]) .subject-coordinator-main{display:block!important}
+
+body.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading{margin:4px 0 18px;padding:0 0 19px;border-bottom:1px solid #e1e8f2}
+body.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading .eyebrow{margin:0 0 7px;color:#58749b;font-size:10px;letter-spacing:1.35px}
+body.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading h1{margin:0;color:#102b52;font:800 29px/1.2 Manrope,sans-serif;letter-spacing:-.7px}
+body.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading>p:last-child{max-width:760px;margin:8px 0 0;color:#637895;font-size:14px;line-height:1.6}
+body.subject-coordinator-interface .coordinator-review-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 20px;padding:18px 20px;border:1px solid #e0e8f4;border-radius:16px;background:#fff;box-shadow:0 7px 20px rgba(31,57,91,.045);list-style:none}
+body.subject-coordinator-interface .coordinator-review-flow li{position:relative;display:flex;min-width:0;align-items:center;gap:11px;padding-right:12px}
+body.subject-coordinator-interface .coordinator-review-flow li:not(:last-child)::after{position:absolute;top:17px;right:10px;left:41px;height:1px;background:#e1e8f2;content:""}
+body.subject-coordinator-interface .coordinator-review-flow li.is-complete::after{background:#b9d0f3}
+body.subject-coordinator-interface .coordinator-review-step-number{position:relative;z-index:1;display:grid;width:35px;height:35px;flex:0 0 35px;place-items:center;border:1px solid #dce5f1;border-radius:50%;background:#f7f9fc;color:#7c8ba1;font-size:12px;font-weight:800}
+body.subject-coordinator-interface .coordinator-review-flow .is-complete .coordinator-review-step-number{border-color:#cdebd9;background:#eaf7ef;color:#16804b}
+body.subject-coordinator-interface .coordinator-review-flow .is-current .coordinator-review-step-number{border-color:#2868c8;background:#2868c8;color:#fff;box-shadow:0 0 0 4px #e9f1ff}
+body.subject-coordinator-interface .coordinator-review-flow li>span:last-child{position:relative;z-index:1;display:grid;gap:3px;min-width:0;padding-right:5px;background:#fff}
+body.subject-coordinator-interface .coordinator-review-flow small{color:#8795a9;font-size:9px;font-weight:800;letter-spacing:1px}
+body.subject-coordinator-interface .coordinator-review-flow b{color:#425a79;font-size:12px;line-height:1.3}
+body.subject-coordinator-interface .coordinator-review-flow .is-current b{color:#123c69}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel{margin:0 0 16px;padding:22px 24px;border:1px solid #e1e8f2;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(31,57,91,.05)}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading{align-items:flex-start;gap:18px;margin-bottom:18px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading .eyebrow{margin:0 0 5px;color:#7486a1;font-size:9px;letter-spacing:1.25px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading h2{margin:0;color:#102b52;font:750 20px/1.3 Manrope,sans-serif;letter-spacing:-.35px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading p:not(.eyebrow){margin:6px 0 0;color:#687d99;font-size:13px;line-height:1.5}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading .panel-count{flex:0 0 auto;padding:7px 11px;border:1px solid #dce7f5;border-radius:999px;background:#f2f7ff;color:#315b91;font-size:11px;font-weight:750}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel .table-wrap{overflow-x:auto;border:1px solid #e4ebf4;border-radius:12px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel table{min-width:760px;margin:0;border-collapse:separate;border-spacing:0}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel th{padding:12px 14px;border-bottom:1px solid #e3eaf4;background:#f5f8fc;color:#71839e;font-size:10px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel td{padding:14px;border-bottom:1px solid #edf1f6;color:#465c79;font-size:12px;line-height:1.45;vertical-align:middle}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel tbody tr:last-child td{border-bottom:0}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel td b{color:#203b61;font-size:13px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel td .table-subtitle{margin-top:4px;color:#8190a5;font-size:11px;line-height:1.4}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel td .button{min-height:36px;padding:0 13px;border:1px solid #d4e2f5;border-radius:9px;background:#f3f7fd;color:#315b91;font-size:11px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel td .button:hover{background:#e8f1ff}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-detail>.panel-heading h2{font-size:23px;overflow-wrap:anywhere}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-detail>.panel-heading p:not(.eyebrow){font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-session{padding:19px;border-color:#e0e8f3;border-radius:15px;background:#fbfdff}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-session h3{color:#17315e;font:750 16px/1.35 Manrope,sans-serif}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-session>div>b{font-size:11px;letter-spacing:.06em}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-session p,body.subject-coordinator-interface .subject-coordinator-main .lesson-review-session ul{color:#435673;font-size:13px;line-height:1.65}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-decision{gap:16px;margin-top:24px;padding-top:22px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-decision>form:first-child{align-self:start;padding:17px;border:1px solid #dce7f5;border-radius:14px;background:#f5f9ff}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-review-decision>form:first-child .button{min-height:42px;border-radius:10px;background:#123c69;font-size:12px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-return-form{gap:11px;padding:17px;border:1px solid #e3eaf4;border-radius:14px;background:#fbfcfe}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-return-form label{gap:8px;color:#284365;font-size:12px}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-return-form textarea{min-height:112px;border-color:#d5dfec;border-radius:10px;background:#fff;color:#243b5c;font:400 13px/1.5 "DM Sans",sans-serif}
+body.subject-coordinator-interface .subject-coordinator-main .lesson-return-form .button{min-height:40px;padding:0 15px;border:1px solid #d5dfec;border-radius:9px;background:#fff;color:#445d7e;font-size:11px}
+body.subject-coordinator-interface .coordinator-nav-count{display:inline-grid;min-width:20px;height:20px;place-items:center;margin-left:auto;padding:0 5px;border:1px solid #dbe6f4;border-radius:999px;background:#f2f7ff;color:#315b91;font-size:10px;font-weight:800}
+body.subject-coordinator-interface .subject-coordinator-sidebar .tool-nav-item[href*="section=research"]{padding-right:38px;white-space:nowrap}
+body.subject-coordinator-interface .subject-coordinator-sidebar .coordinator-nav-count{position:absolute;top:50%;right:9px;margin:0;transform:translateY(-50%)}
+body.subject-coordinator-interface.teacher-sidebar-collapsed #subject-coordinator-sidebar .tool-nav-item[href*="section=research"]{padding-right:0;padding-left:0}
+body.subject-coordinator-interface.teacher-sidebar-collapsed .subject-coordinator-sidebar .coordinator-nav-count{display:none}
+body.subject-coordinator-interface .coordinator-research-detail>.panel-heading{align-items:center}
+body.subject-coordinator-interface .coordinator-research-content{max-width:100%;margin-top:8px}
+body.subject-coordinator-interface .coordinator-research-content>section{padding:0 0 17px;margin-bottom:17px;border-bottom:1px solid #edf0f4}
+body.subject-coordinator-interface .coordinator-research-content h3{color:#28496f;font:750 15px/1.35 Manrope,sans-serif}
+body.subject-coordinator-interface .coordinator-research-content section>p{color:#5e6f83;font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+body.subject-coordinator-interface .coordinator-research-content section>p>b{color:#415b78}
+body.subject-coordinator-interface .coordinator-research-content .research-detail-files li{font-size:12px}
+body.subject-coordinator-interface .coordinator-research-decision{grid-template-columns:minmax(220px,.7fr) minmax(280px,1fr)}
+body.subject-coordinator-interface .coordinator-research-decision>form:first-child .button{width:100%}
+@media(max-width:900px){body.subject-coordinator-interface .coordinator-review-flow{padding:16px}.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading h1{font-size:27px}}
+@media(max-width:600px){body.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading{padding-bottom:15px}.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading h1{font-size:25px}.subject-coordinator-interface .subject-coordinator-main>.teacher-tool-page-heading>p:last-child{font-size:13px}.subject-coordinator-interface .coordinator-review-flow{grid-template-columns:1fr;gap:0;padding:13px 16px}.subject-coordinator-interface .coordinator-review-flow li{min-height:56px;padding-right:0}.subject-coordinator-interface .coordinator-review-flow li:not(:last-child)::after{top:36px;bottom:-1px;left:17px;width:1px;height:auto}.subject-coordinator-interface .coordinator-review-flow li>span:last-child{background:transparent}.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel{padding:17px 15px;border-radius:15px}.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading h2{font-size:18px}.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading{gap:10px}.subject-coordinator-interface .subject-coordinator-main .lesson-workflow-panel>.panel-heading .panel-count{padding:6px 8px;font-size:10px}.subject-coordinator-interface .subject-coordinator-main .lesson-review-decision{grid-template-columns:1fr}.subject-coordinator-interface .subject-coordinator-main .lesson-review-decision>form:first-child{padding:14px}.subject-coordinator-interface .subject-coordinator-main .lesson-return-form{padding:14px}}
+body.subject-coordinator-interface .coordinator-review-confirm-dialog{position:fixed;width:min(440px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:1px solid #dce5f1;border-radius:18px;background:#fff;color:#203c61;box-shadow:0 24px 80px rgba(17,39,69,.24)}
+body.subject-coordinator-interface .coordinator-review-confirm-dialog::backdrop{background:rgba(15,31,54,.58);backdrop-filter:blur(2px)}
+.coordinator-review-confirm-content{display:grid;gap:13px;padding:26px}
+.coordinator-review-confirm-content>.eyebrow{margin:0;color:#72829a;font-size:10px;font-weight:800;letter-spacing:.12em}
+.coordinator-review-confirm-content h2{margin:0;color:#17345a;font:750 21px/1.25 Manrope,sans-serif}
+.coordinator-review-confirm-content>p:not(.eyebrow){margin:0;color:#647994;font-size:13px;line-height:1.55}
+.coordinator-review-confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:5px}
+body.school-head-interface .school-head-lesson-approved-dialog{position:fixed;width:min(460px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:1px solid #dce5f1;border-radius:20px;background:#fff;color:#203c61;box-shadow:0 24px 80px rgba(17,39,69,.26)}
+body.school-head-interface .school-head-lesson-approved-dialog::backdrop{background:rgba(15,31,54,.58);backdrop-filter:blur(2px)}
+.school-head-lesson-approved-content{display:grid;justify-items:center;gap:13px;padding:30px;text-align:center}
+.school-head-lesson-approved-icon{display:grid;width:52px;height:52px;place-items:center;border:1px solid #c7ead8;border-radius:50%;background:#eaf8f0;color:#16804b;font-size:25px;font-weight:800}
+.school-head-lesson-approved-content>.eyebrow{margin:0;color:#6281a6;font-size:10px;font-weight:800;letter-spacing:.12em}
+.school-head-lesson-approved-content h2{margin:0;color:#17345a;font:750 22px/1.25 Manrope,sans-serif}
+.school-head-lesson-approved-content>p:not(.eyebrow){margin:0;color:#647994;font-size:13px;line-height:1.6}
+.school-head-lesson-approved-content .button{min-width:130px;margin-top:5px}
+.lesson-review-history{display:grid;gap:10px;margin:0 0 20px;padding:16px;border:1px solid #e2eaf4;border-radius:14px;background:#f8fbff}.lesson-review-history h3{margin:0 0 2px;color:#17315e;font-size:.98rem}.lesson-review-history article{display:grid;gap:4px;padding-top:10px;border-top:1px solid #e2eaf4}.lesson-review-history article>b{color:#354c70;text-transform:capitalize}.lesson-review-history small{color:#7a899e}.lesson-review-history p{margin:5px 0 0;color:#43536d;white-space:normal}
+.lesson-row-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px;min-width:220px}.lesson-row-actions .ilaw-workflow-badge{max-width:210px;overflow:hidden;text-overflow:ellipsis}.lesson-row-actions .button{min-height:34px;padding:0 11px;font-size:10px}.lesson-submit-review-form{margin:0}.lesson-row[data-lesson-plan-id]{align-items:center}.lesson-row[data-lesson-plan-id]>div{min-width:0}.lesson-row[data-lesson-plan-id]>div p{overflow-wrap:anywhere}
+.ilaw-template-type-badge{max-width:220px;padding:7px 9px;border:1px solid #d8e4f3;border-radius:999px;background:#f3f7fc;color:#536b89;font-size:9px;font-weight:700;line-height:1.35}
+.lesson-row-actions{flex:1 1 680px;max-width:780px;gap:6px}.lesson-row-actions .lesson-row-edit{border:1px solid #c9dbf2;background:#edf4ff;color:#215899}.lesson-row-actions .lesson-row-print:not(:disabled),.lesson-row-actions .lesson-row-word:not(:disabled){border:1px solid var(--action-primary);background:var(--action-primary);color:var(--action-primary-text)}.lesson-row-actions .lesson-row-print:hover:not(:disabled),.lesson-row-actions .lesson-row-word:hover:not(:disabled){border-color:var(--action-primary-hover);background:var(--action-primary-hover)}.lesson-row-actions .lesson-row-print:active:not(:disabled),.lesson-row-actions .lesson-row-word:active:not(:disabled){border-color:var(--action-primary-pressed);background:var(--action-primary-pressed)}.lesson-row-actions .lesson-row-print:disabled,.lesson-row-actions .lesson-row-word:disabled,.lesson-row-actions .lesson-row-edit:disabled{border:1px solid #d7e0ec;background:#edf1f6;color:#6f8099;opacity:1;cursor:not-allowed;box-shadow:none}.lesson-delete-form{margin:0}.lesson-row-actions .lesson-row-delete{border:1px solid #ecc6cc;background:#fff1f2;color:#a63543}.lesson-row-actions .lesson-row-delete:hover{border-color:#dfa6af;background:#fde5e8;color:#922b38}
+@media(max-width:820px){.lesson-row-actions{flex-basis:100%;justify-content:flex-start;margin-left:57px}.lesson-row[data-lesson-plan-id]{flex-wrap:wrap}.lesson-row[data-lesson-plan-id]>div{flex:1 1 calc(100% - 60px)}}
+
+.dashboard-page[data-teacher-tool="lesson-plans"] .teacher-tool-page-heading{display:none}
+.ilaw-heading > div > .ilaw-generator-description{max-width:700px;margin:6px 0 0;color:var(--ilaw-muted);font-size:13px;line-height:1.55}
+.ilaw-plan-list-panel{padding:0;overflow:hidden;border-color:#dce5f1;border-radius:16px;background:#fff;box-shadow:0 12px 32px rgba(29,54,91,.06)}
+.ilaw-plan-list-heading{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:24px 25px 18px}
+.ilaw-plan-list-heading h2{margin:0;color:#102d52;font:750 24px/1.2 Manrope,sans-serif;letter-spacing:-.65px}
+.ilaw-plan-list-heading p{margin:6px 0 0;color:#647994;font-size:13px}
+.ilaw-plan-list-heading .button{min-height:42px;flex:0 0 auto;padding:0 16px;border-radius:10px;font-size:12px}
+.ilaw-plan-list-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.ilaw-plan-list-heading .ilaw-plan-list-header-actions .button-quiet{border:1px solid #d6e1ef;background:#f7f9fc;color:#355478}
+.ilaw-plan-list-heading .ilaw-plan-list-header-actions .button-quiet:disabled{cursor:not-allowed;opacity:.62}
+body.teacher-interface .assessment-option-confirm.ilaw-word-import-dialog[open]{width:min(540px,calc(100vw - 32px));max-width:none;max-height:calc(100dvh - 32px);padding:0;overflow:auto;border:1px solid #dce5f1;border-radius:16px;background:#fff;color:#203c61;box-shadow:0 24px 80px rgba(17,39,69,.24)}
+body.teacher-interface .assessment-option-confirm.ilaw-word-import-dialog::backdrop{background:rgba(15,31,54,.58)}
+body.teacher-interface .ilaw-word-import-content{display:grid;gap:13px;padding:26px}
+body.teacher-interface .ilaw-word-import-content>.eyebrow{margin:0;color:#72829a;font-size:10px;font-weight:800;letter-spacing:.12em}
+body.teacher-interface .assessment-option-confirm.ilaw-word-import-dialog .ilaw-word-import-content h3{margin:0;color:#17345a;font:750 21px/1.25 Manrope,sans-serif}
+body.teacher-interface .assessment-option-confirm.ilaw-word-import-dialog .ilaw-word-import-content>p:not(.eyebrow):not(.ilaw-word-import-status){margin:0;color:#647994;font-size:13px;line-height:1.55}
+.ilaw-word-import-field{display:grid;gap:7px;color:#284568;font-size:12px;font-weight:700}
+.ilaw-word-import-field select,.ilaw-word-import-field input{width:100%;min-height:44px;padding:9px 11px;border:1px solid #d5e0ee;border-radius:9px;background:#fff;color:#233e62;font:500 13px "DM Sans",sans-serif}
+.ilaw-word-import-field input[type=file]{height:auto;min-height:0;padding:9px;background:#f8fafe}
+.ilaw-word-import-field small{color:#8291a5;font-size:11px;font-weight:400;line-height:1.45}
+.ilaw-word-import-status{min-height:18px;margin:0;color:#637993;font-size:12px;line-height:1.5}
+.ilaw-word-import-status[data-state="ready"]{color:#267249}
+.ilaw-word-import-status[data-state="error"]{color:#a64242}
+.ilaw-word-import-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:4px}
+.ilaw-word-import-actions .button{min-height:40px;padding:0 14px;border-radius:9px;font-size:12px}
+.ilaw-plan-filters{display:grid;grid-template-columns:minmax(220px,315px) minmax(170px,200px);gap:10px;padding:0 25px 15px}
+.ilaw-plan-filters label{min-width:0}
+.ilaw-plan-filters input,.ilaw-plan-filters select{width:100%;height:44px;padding:0 13px;border:1px solid #d8e2ef;border-radius:10px;background:#fff;color:#203c61;font-size:13px;outline:none}
+.ilaw-plan-filters input::placeholder{color:#8494a9}
+.ilaw-plan-filters input:focus,.ilaw-plan-filters select:focus{border-color:#8eb2dc;box-shadow:0 0 0 3px rgba(81,139,205,.12)}
+.ilaw-plan-workflow-note{margin:0 25px 13px;padding:10px 12px;border:1px solid #f0dfb6;border-radius:9px;background:#fffaf0;color:#826328;font-size:11px}
+.ilaw-plan-list.lesson-list{display:flex;flex-direction:column;margin:0 25px;border:1px solid #e2e9f2;border-radius:12px;overflow:hidden}
+.ilaw-plan-row{display:grid;grid-template-columns:minmax(210px,1fr) auto;align-items:center;gap:12px 18px;padding:17px 16px;border-bottom:1px solid #e8edf4;background:#fff}
+.ilaw-plan-row:last-child{border-bottom:0}
+.ilaw-plan-row[hidden],.ilaw-plan-empty[hidden]{display:none!important}
+.ilaw-plan-summary{min-width:0}
+.ilaw-plan-summary h3{margin:0;color:#1d3c64;font:700 14px/1.35 Manrope,sans-serif;overflow-wrap:anywhere}
+.ilaw-plan-summary p{margin:4px 0 0;color:#6b7f99;font-size:11px}
+.ilaw-plan-updated{display:block;margin-top:6px;color:#94a1b2;font-size:10px}
+.ilaw-plan-feedback{display:block;margin-top:6px;color:#a34835;font-size:10px;line-height:1.5}
+.ilaw-plan-row>.ilaw-workflow-badge{justify-self:end}
+.ilaw-plan-actions{grid-column:1/-1;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+.ilaw-plan-actions .button{min-height:33px;padding:0 10px;border:1px solid #dbe4ef;border-radius:8px;background:#f7f9fc;color:#355478;font-size:10px;box-shadow:none}
+.ilaw-plan-actions .button:hover:not(:disabled){border-color:#b7cae0;background:#edf4fb;transform:none}
+.ilaw-plan-actions .button:disabled{cursor:not-allowed;opacity:.75}
+.ilaw-plan-actions .ilaw-locked-export{cursor:pointer;opacity:.7}
+.ilaw-plan-actions .ilaw-locked-export:hover{border-color:#dbe4ef;background:#f7f9fc;transform:none}
+.ilaw-plan-actions .button-primary{border-color:var(--action-primary);background:var(--action-primary);color:var(--action-primary-text)}.ilaw-plan-actions .button-primary:hover:not(:disabled){border-color:var(--action-primary-hover);background:var(--action-primary-hover)}.ilaw-plan-actions .button-primary:active:not(:disabled){border-color:var(--action-primary-pressed);background:var(--action-primary-pressed)}
+.ilaw-plan-actions .lesson-row-delete{border-color:#ecc6cc;background:#fff1f2;color:#a63543}
+.ilaw-plan-actions .lesson-row-delete:hover{border-color:#dfa6af;background:#fde5e8;color:#922b38}
+.ilaw-plan-actions .lesson-submit-review-form{margin:0}
+.ilaw-plan-actions .ilaw-plan-details-button{margin-right:auto}
+.ilaw-plan-details-dialog{box-sizing:border-box;width:min(1080px,calc(100vw - 32px));max-width:none;height:min(88dvh,920px);max-height:94dvh;margin:auto;padding:0;overflow:hidden;border:1px solid #dce5f1;border-radius:18px;background:#f7f9fc;color:#203c61;box-shadow:0 24px 80px rgba(17,39,69,.26)}
+.ilaw-plan-details-dialog::backdrop{background:rgba(15,31,54,.58);backdrop-filter:blur(2px)}
+.ilaw-plan-details-shell{display:flex;height:100%;max-height:94dvh;flex-direction:column}
+.ilaw-plan-details-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:22px 25px 17px;border-bottom:1px solid #e5ebf3;background:#fff}
+.ilaw-plan-details-header .eyebrow{margin:0 0 7px;color:#6e87a7;font-size:11px;font-weight:800;letter-spacing:.12em}
+.ilaw-plan-details-header h2{margin:0;color:#193a64;font:750 25px/1.3 Manrope,sans-serif;overflow-wrap:anywhere}
+.ilaw-plan-details-header>div>p:last-child{margin:6px 0 0;color:#71839a;font-size:14px}
+.ilaw-plan-details-close-icon{display:grid;flex:0 0 34px;width:34px;height:34px;place-items:center;border:1px solid #dce5ef;border-radius:50%;background:#f8fafd;color:#48627f;cursor:pointer;font:400 23px/1 Arial,sans-serif}
+.ilaw-plan-details-body{display:grid;flex:1 1 auto;gap:16px;min-height:0;padding:22px 26px;overflow:auto}
+.ilaw-plan-details-section{min-width:0;padding:20px 21px;border:1px solid #e3eaf3;border-radius:13px;background:#fff}
+.ilaw-plan-details-section-heading{margin-bottom:12px}
+.ilaw-plan-details-section-heading h3{margin:0;color:#203e65;font:750 18px/1.3 Manrope,sans-serif}
+.ilaw-plan-details-section-heading p{margin:5px 0 0;color:#77869a;font-size:13px;line-height:1.5}
+.ilaw-plan-details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 22px;margin:0}
+.ilaw-plan-details-field{min-width:0}
+.ilaw-plan-details-field dt{margin:0 0 4px;color:#71849e;font-size:12px;font-weight:750}
+.ilaw-plan-details-field dd{margin:0;color:#2c4566;font-size:15px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.ilaw-plan-details-targets,.ilaw-plan-details-prose{margin-top:14px}
+.ilaw-plan-details-targets h4,.ilaw-plan-details-prose h4{margin:0 0 7px;color:#4e6583;font-size:13px;font-weight:800}
+.ilaw-plan-details-targets{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ilaw-plan-details-targets h4{flex-basis:100%}
+.ilaw-plan-details-chip{padding:6px 10px;border:1px solid #dce7f5;border-radius:999px;background:#f3f7fc;color:#345a87;font-size:12px;font-weight:700}
+.ilaw-plan-details-prose p,.ilaw-plan-details-empty{margin:0;color:#667b96;font-size:14px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.ilaw-plan-details-list{display:grid;gap:7px;margin:0;padding-left:21px;color:#536b88;font-size:14px;line-height:1.6}
+.ilaw-plan-details-sessions{display:grid;gap:10px}
+.ilaw-plan-details-session{padding:16px;border:1px solid #e7edf5;border-radius:11px;background:#fbfcfe}
+.ilaw-plan-details-session-heading{display:flex;align-items:baseline;gap:10px;margin-bottom:13px}
+.ilaw-plan-details-session-number{flex:none;color:#2865bd;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.ilaw-plan-details-session-heading h4{margin:0;color:#254368;font:700 15px/1.45 Manrope,sans-serif}
+.ilaw-plan-details-grid-compact{grid-template-columns:repeat(2,minmax(0,1fr));padding-bottom:1px}
+.ilaw-plan-details-footer{display:flex;justify-content:flex-end;padding:13px 22px;border-top:1px solid #e5ebf3;background:#fff}
+@media(max-width:600px){.ilaw-plan-details-dialog{width:calc(100vw - 18px);height:auto;min-height:0;max-height:94dvh;border-radius:14px}.ilaw-plan-details-shell{height:auto;max-height:94dvh}.ilaw-plan-details-header{padding:18px 16px 14px}.ilaw-plan-details-header h2{font-size:21px}.ilaw-plan-details-body{flex:0 1 auto;gap:10px;padding:12px}.ilaw-plan-details-section{padding:13px}.ilaw-plan-details-section-heading h3{font-size:16px}.ilaw-plan-details-grid,.ilaw-plan-details-grid-compact{grid-template-columns:minmax(0,1fr);gap:9px}.ilaw-plan-details-field dd{font-size:14px}.ilaw-plan-details-prose p,.ilaw-plan-details-empty,.ilaw-plan-details-list{font-size:13px}.ilaw-plan-details-footer{padding:11px 14px}}
+.ilaw-plan-empty{display:grid;justify-items:center;gap:7px;min-height:180px;margin:0 25px 25px;padding:35px 16px;border:1px solid #e2e9f2;border-radius:12px;background:#fff;text-align:center;align-content:center}
+.ilaw-plan-empty b{color:#132f53;font:750 17px/1.3 Manrope,sans-serif}
+.ilaw-plan-empty a{color:#245de8;font-size:14px}
+.ilaw-plan-empty p{margin:0;color:#74859b;font-size:12px}
+.ilaw-back-link{display:inline-flex;min-height:31px;margin-top:8px;padding:0 10px;border:1px solid #d7e2ef;border-radius:8px;background:#f7f9fc;color:#36577b;font-size:10px}
+@media(max-width:760px){.ilaw-plan-list-heading{align-items:flex-start;flex-direction:column;padding:20px 17px 15px}.ilaw-plan-list-heading h2{font-size:21px}.ilaw-plan-list-header-actions{width:100%;justify-content:flex-start}.ilaw-plan-list-header-actions .button{white-space:normal}.ilaw-plan-filters{grid-template-columns:minmax(0,1fr);padding:0 17px 13px}.ilaw-plan-list.lesson-list{margin:0 17px}.ilaw-plan-row{grid-template-columns:minmax(0,1fr);gap:9px;padding:14px}.ilaw-plan-row>.ilaw-workflow-badge{justify-self:start}.ilaw-plan-actions{justify-content:flex-start}.ilaw-plan-empty{margin:0 17px 17px}.ilaw-plan-actions .button{white-space:normal}}
+
+body.teacher-interface .lesson-ai-declaration-dialog[open]{width:min(560px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 32px);margin:auto;padding:0;overflow:auto;border:1px solid #e1e8f2;border-radius:18px;background:#fff;color:#1d2c47;box-shadow:0 24px 80px rgba(17,39,69,.26)}
+body.teacher-interface .lesson-ai-declaration-dialog::backdrop{background:rgba(13,27,49,.52);backdrop-filter:blur(2px)}
+.lesson-ai-dialog-content{display:grid;gap:16px;padding:26px}
+.teacher-tos-library{padding:24px}.teacher-tos-library-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}.teacher-tos-library-heading h2{margin:2px 0;color:#17315e}.teacher-tos-library-heading p:last-child{margin:6px 0 0;color:#637895;line-height:1.55}.teacher-tos-library-list{display:grid;gap:12px}.teacher-tos-library-item{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:17px;border:1px solid #e0e8f3;border-radius:13px;background:#fff}.teacher-tos-library-copy{min-width:0}.teacher-tos-library-copy h3{margin:0;color:#17315e;font-size:1rem;overflow-wrap:anywhere}.teacher-tos-library-copy p{margin:5px 0;color:#60728d;font-size:.88rem;line-height:1.45;overflow-wrap:anywhere}.teacher-tos-library-copy small{color:#8795a8;font-size:.78rem}.teacher-tos-library-actions{display:flex;flex:none;flex-wrap:wrap;gap:8px}.teacher-tos-empty{min-height:220px}.teacher-tos-empty .button{margin-top:8px}
+@media(max-width:760px){.teacher-tos-library{padding:18px}.teacher-tos-library-heading{flex-direction:column;gap:10px}.teacher-tos-library-item{align-items:flex-start;flex-direction:column;gap:12px;padding:15px}.teacher-tos-library-actions{width:100%}.teacher-tos-library-actions .button{flex:1;justify-content:center}}
+.lesson-ai-dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+.lesson-ai-dialog-heading .eyebrow,.lesson-ai-review-heading .eyebrow{margin:0 0 5px;color:#7889a1;font-size:9px;font-weight:800;letter-spacing:.13em}
+.lesson-ai-dialog-heading h2{margin:0;color:#172844;font:750 22px/1.25 Manrope,sans-serif;letter-spacing:-.4px}
+.lesson-ai-dialog-close{display:grid;place-items:center;width:36px;height:36px;flex:0 0 auto;border:1px solid #e1e8f2;border-radius:10px;background:#fff;color:#687b96;font:400 25px/1 sans-serif;cursor:pointer}
+.lesson-ai-dialog-content>p{margin:0;color:#63738d;font-size:13px;line-height:1.65}
+.lesson-ai-dialog-fields{display:grid;gap:15px}
+.lesson-ai-dialog-field{display:grid;gap:7px;color:#253b5c;font-size:12px;font-weight:700}
+.lesson-ai-dialog-field[hidden]{display:none}
+.lesson-ai-dialog-field select,.lesson-ai-dialog-field textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid #cdd9e9;border-radius:10px;background:#f9fbfe;color:#243b5c;font:500 13px/1.45 "DM Sans",sans-serif}
+.lesson-ai-dialog-field select:focus,.lesson-ai-dialog-field textarea:focus{outline:0;border-color:#3567e8;box-shadow:0 0 0 3px rgba(53,103,232,.14)}
+.lesson-ai-dialog-field textarea{min-height:100px;resize:vertical}
+.lesson-ai-dialog-field small{color:#8190a5;font-size:11px;font-weight:400;line-height:1.45}
+.lesson-ai-dialog-attestation{display:flex;align-items:flex-start;gap:10px;padding:12px;border:1px solid #e0e8f2;border-radius:10px;background:#f7f9fc;color:#3b4d68;font-size:12px;line-height:1.5;cursor:pointer}
+.lesson-ai-dialog-attestation input{width:18px;height:18px;flex:0 0 auto;margin:1px 0 0;accent-color:#2455db}
+.lesson-ai-dialog-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:2px}
+.lesson-ai-dialog-actions .button{min-height:42px;padding:0 16px;border-radius:10px;font-size:12px}
+.lesson-ai-review-declaration{display:grid;gap:10px;margin:0 0 20px;padding:16px 18px;border:1px solid #dce7f5;border-radius:13px;background:#f7faff}
+.lesson-ai-review-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.lesson-ai-review-heading h3{margin:0;color:#203b61;font:750 15px/1.3 Manrope,sans-serif}
+.lesson-ai-review-badge{max-width:100%;padding:7px 10px;border:1px solid #d6e3f4;border-radius:999px;background:#fff;color:#315782;font-size:11px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.lesson-ai-review-details{margin:0;color:#435673;font-size:12px;line-height:1.55;white-space:normal}
+.lesson-ai-review-attestation,.lesson-ai-review-missing{margin:0;color:#586d89;font-size:11px;line-height:1.5}
+.lesson-ai-review-attestation span{display:inline-grid;place-items:center;width:17px;height:17px;margin-right:5px;border-radius:50%;background:#e4f5eb;color:#147544;font-weight:800}
+.lesson-ai-review-time{color:#8997aa;font-size:10px}
+@media(max-width:600px){body.teacher-interface .lesson-ai-declaration-dialog[open]{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:15px}.lesson-ai-dialog-content{gap:14px;padding:21px 18px}.lesson-ai-dialog-heading h2{font-size:20px}.lesson-ai-dialog-content>p{font-size:12px}.lesson-ai-dialog-actions{display:grid;grid-template-columns:1fr 1fr}.lesson-ai-dialog-actions .button{padding:0 10px;white-space:normal}.lesson-ai-review-declaration{padding:14px}}
+
+
+body.subject-coordinator-interface .coordinator-dashboard-heading .dashboard-subtitle{margin:9px 0 0;color:#40577e;font-size:14px;line-height:1.4}
+body.subject-coordinator-interface .coordinator-dashboard-heading .dashboard-updated{display:flex;align-items:center;gap:7px;margin:9px 0 0;color:#7285a0;font-size:11px;line-height:1.4}
+body.subject-coordinator-interface .coordinator-dashboard-heading .dashboard-updated svg{display:block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+body.subject-coordinator-interface .coordinator-dashboard-heading>div:first-child{width:auto;max-width:680px;min-width:0}
+body.subject-coordinator-interface .coordinator-greeting-quick-actions{display:flex;align-items:center;justify-content:flex-start}
+body.subject-coordinator-interface .coordinator-greeting-action{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;min-height:42px;margin:0;padding:0 16px;border-radius:12px;font-size:12px;white-space:nowrap}
+body.subject-coordinator-interface .coordinator-greeting-action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+body.subject-coordinator-interface .coordinator-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+body.subject-coordinator-interface .coordinator-activity-panel .coordinator-review-history-table{min-width:900px}
+body.subject-coordinator-interface .coordinator-activity-badge{display:inline-flex;padding:6px 9px;border-radius:999px;background:#e7f7ef;color:#147448;font-size:10px;font-weight:800;line-height:1.35;white-space:nowrap}
+body.subject-coordinator-interface .coordinator-activity-badge.is-returned{background:#fff0ec;color:#a5422e}
+body.subject-coordinator-interface .coordinator-activity-panel td.coordinator-review-note{max-width:320px;color:#5d718d;font-size:11px;line-height:1.5;white-space:normal;overflow-wrap:anywhere}
+body.subject-coordinator-interface .coordinator-review-note span{color:#8a97a9;font-style:italic}
+body.subject-coordinator-interface .subject-coordinator-main [id]{scroll-margin-top:90px}
+@media(max-width:1100px){body.subject-coordinator-interface .coordinator-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1220px){body.subject-coordinator-interface .coordinator-dashboard-heading{height:auto;min-height:0;align-items:stretch;flex-direction:column;padding-bottom:20px}body.subject-coordinator-interface .coordinator-dashboard-heading>div:first-child{width:100%;margin-bottom:14px}body.subject-coordinator-interface .coordinator-greeting-quick-actions{position:relative;inset:auto;width:100%}}
+@media(max-width:600px){body.subject-coordinator-interface .coordinator-dashboard-heading>div:first-child{width:100%}body.subject-coordinator-interface .coordinator-dashboard-heading h1{font-size:27px}}

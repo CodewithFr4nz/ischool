@@ -1,0 +1,230 @@
+/* DepEd Region 8 palette for sign-in and account creation. */
+body.auth-interface {
+    --auth-navy: #102b52;
+    --auth-blue: #1768c5;
+    --auth-red: #d9092f;
+    --auth-gold: #eab52f;
+    --auth-ink: #173454;
+    --auth-muted: #657b98;
+    --auth-line: #dce5f1;
+    color: var(--auth-ink);
+    background: #f7f9fd;
+}
+
+body.auth-interface .site-header {
+    background: rgba(255, 255, 255, .96);
+    border-bottom-color: #e2e9f3;
+}
+
+body.auth-interface .brand-text b span {
+    color: var(--auth-red);
+}
+
+body.auth-interface .main-nav a,
+body.auth-interface .header-signin {
+    color: #526b89;
+}
+
+body.auth-interface .main-nav a:hover,
+body.auth-interface .header-signin:hover {
+    color: var(--auth-red);
+}
+
+body.auth-interface .button-primary {
+    background: var(--action-primary);
+    color: var(--action-primary-text);
+    box-shadow: 0 7px 18px var(--action-primary-shadow);
+}
+
+body.auth-interface .button-primary:hover {
+    background: var(--action-primary-hover);
+    box-shadow: 0 10px 24px var(--action-primary-hover-shadow);
+}
+
+body.auth-interface .button-primary span {
+    color: #ffd15b;
+}
+
+body.auth-interface .auth-page {
+    color: var(--auth-ink);
+    background:
+        radial-gradient(ellipse at 14% 16%, rgba(220, 234, 253, .9), transparent 31%),
+        radial-gradient(ellipse at 88% 12%, rgba(255, 220, 125, .13), transparent 27%),
+        #f7f9fd;
+}
+
+body.auth-interface .auth-intro .eyebrow,
+body.auth-interface .auth-card-top .eyebrow {
+    color: var(--auth-blue);
+}
+
+body.auth-interface .auth-intro h1,
+body.auth-interface .auth-card h2 {
+    color: var(--auth-navy);
+}
+
+body.auth-interface .auth-intro h1 em {
+    color: var(--auth-red);
+}
+
+body.auth-interface .auth-intro > p:not(.eyebrow),
+body.auth-interface .auth-aside-note,
+body.auth-interface .back-link {
+    color: var(--auth-muted);
+}
+
+body.auth-interface .back-link:hover {
+    color: var(--auth-blue);
+}
+
+body.auth-interface .aside-mark,
+body.auth-interface .signup-benefits span {
+    background: #eaf1fc;
+    color: var(--auth-blue);
+}
+
+body.auth-interface .auth-card {
+    border-color: #e3eaf4;
+    box-shadow: 0 20px 60px rgba(16, 43, 82, .08);
+}
+
+body.auth-interface .step-pill,
+body.auth-interface .secure-badge {
+    color: #526d91;
+    background: #eff4fb;
+}
+
+body.auth-interface .secure-badge i {
+    color: var(--auth-blue);
+}
+
+body.auth-interface .signup-benefits div {
+    color: #526984;
+}
+
+body.auth-interface .form-stack label,
+body.auth-interface .gender-field-label {
+    color: var(--auth-navy);
+}
+
+body.auth-interface .form-stack input,
+body.auth-interface .form-stack select {
+    border-color: var(--auth-line);
+    color: var(--auth-ink);
+}
+
+body.auth-interface .form-stack input:focus,
+body.auth-interface .form-stack select:focus {
+    border-color: #6e9edb;
+    box-shadow: 0 0 0 3px rgba(23, 104, 197, .13);
+}
+
+body.auth-interface .form-stack input::placeholder {
+    color: #9aa9ba;
+}
+
+body.auth-interface .field-hint,
+body.auth-interface .optional,
+body.auth-interface .form-between,
+body.auth-interface .auth-switch {
+    color: #7589a2;
+}
+
+body.auth-interface .gender-option {
+    border-color: var(--auth-line);
+}
+
+body.auth-interface .gender-option span {
+    color: var(--auth-ink);
+}
+
+body.auth-interface .gender-option input[type="radio"] {
+    accent-color: var(--auth-blue);
+}
+
+body.auth-interface .gender-option:focus-within {
+    border-color: #6e9edb;
+    box-shadow: 0 0 0 3px rgba(23, 104, 197, .12);
+}
+
+body.auth-interface .password-toggle {
+    color: #587392;
+}
+
+body.auth-interface .password-toggle:hover {
+    background: #edf3fb;
+    color: var(--auth-blue);
+}
+
+body.auth-interface .password-toggle:focus-visible {
+    outline-color: #6e9edb;
+}
+
+body.auth-interface .lock-note,
+body.auth-interface .auth-switch a {
+    color: var(--auth-blue);
+}
+
+body.auth-interface .auth-switch {
+    border-top-color: #e6ebf3;
+}
+
+body.auth-interface .role-hint,
+body.auth-interface .signup-approval {
+    color: #617895;
+    background: #f0f5fc;
+    border: 1px solid #e3ebf6;
+}
+
+body.auth-interface .role-hint b {
+    color: var(--auth-navy);
+}
+
+body.auth-interface .signup-approval > span:first-child {
+    color: var(--auth-blue);
+}
+
+body.auth-interface .signup-success-overlay {
+    background: rgba(16, 43, 82, .5);
+}
+
+body.auth-interface .signup-success-card {
+    border-color: #e3eaf4;
+    box-shadow: 0 24px 80px rgba(16, 43, 82, .2);
+}
+
+body.auth-interface .signup-success-icon {
+    color: var(--auth-blue);
+    background: #eaf1fc;
+}
+
+body.auth-interface .signup-success-card > .eyebrow {
+    color: var(--auth-blue);
+}
+
+body.auth-interface .signup-success-card h1 {
+    color: var(--auth-navy);
+}
+
+body.auth-interface .alert-success {
+    color: #17477b;
+    background: #edf4fc;
+    border-color: #d8e5f5;
+}
+
+body.auth-interface .alert-error {
+    color: #a3263d;
+    background: #fff1f3;
+    border-color: #f2d2d9;
+}
+
+@media (max-width: 760px) {
+    body.auth-interface .auth-intro .back-link {
+        display: none;
+    }
+
+    body.auth-interface .signup-page .auth-intro > p:not(.eyebrow),
+    body.auth-interface .signup-page .signup-benefits {
+        display: none;
+    }
+}
