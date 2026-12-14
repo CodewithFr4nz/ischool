@@ -38,6 +38,20 @@ $activeTeacherTool = defined('ISCHOOL_TEACHER_TOOL_PAGE') ? (string)constant('IS
 $teacherDashboardOverviewFastPath = $role === 'teacher'
     && $activeTeacherTool === ''
     && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET';
+$teacherDashboardLoadScorebookSetup = $role === 'teacher'
+    && (in_array($activeTeacherTool, ['subject-scorebook', 'subjects'], true)
+        || ($activeTeacherTool === '' && !$teacherDashboardOverviewFastPath));
+$teacherDashboardLoadScorebookRecords = $role === 'teacher'
+    && (in_array($activeTeacherTool, ['subject-scorebook'], true)
+        || ($activeTeacherTool === '' && !$teacherDashboardOverviewFastPath));
+$teacherDashboardLoadAssessmentData = $role === 'teacher'
+    && (in_array($activeTeacherTool, ['subject-scorebook', 'classroom-tasks', 'tos', 'tos-analysis'], true)
+        || ($activeTeacherTool === '' && !$teacherDashboardOverviewFastPath));
+$teacherDashboardLoadAssessmentOptions = $teacherDashboardLoadAssessmentData
+    || ($role === 'teacher' && $activeTeacherTool === 'subjects');
+$teacherDashboardLoadLessonPlans = $role === 'teacher'
+    && (in_array($activeTeacherTool, ['lesson-plans', 'classroom-tasks', 'tos', 'tos-analysis', 'topic-progress'], true)
+        || ($activeTeacherTool === '' && !$teacherDashboardOverviewFastPath));
 $schoolHeadSchoolId = '';
 if ($role === 'school_head') {
     $schoolHeadSchoolQuery = $pdo->prepare("SELECT school_id FROM users WHERE id = ? AND role = 'school_head' AND status = 'active' LIMIT 1");
@@ -46,17 +60,22 @@ if ($role === 'school_head') {
     $schoolHeadSchoolId = $schoolHeadSchoolValue === false || $schoolHeadSchoolValue === null ? '' : trim((string)$schoolHeadSchoolValue);
 }
 $learnerOnlineAssessments = $role === 'learner' ? learner_assessment_list($pdo, (int)$user['id']) : [];
-$qrAttendanceSchemaReady = !$teacherDashboardOverviewFastPath && qr_attendance_schema_ready($pdo);
+$qrAttendanceSchemaReady = $role !== 'teacher'
+    ? qr_attendance_schema_ready($pdo)
+    : (in_array($activeTeacherTool, ['attendance', 'qr-scanner'], true) && qr_attendance_schema_ready($pdo));
 $qrAttendanceVisitsReady = $qrAttendanceSchemaReady && qr_attendance_visit_schema_ready($pdo);
 if ($role === 'subject_coordinator') redirect('subject_coordinator_dashboard.php');
-$teacherAssessmentOptionsReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_assessment_options_table_ready($pdo);
-$teacherAssessmentBuilderSchemaReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_assessment_builder_schema_ready($pdo);
-$teacherAssessmentStatusSchemaReady = $role === 'teacher' && teacher_assessment_status_schema_ready($pdo);
+$teacherAssessmentOptionsReady = $teacherDashboardLoadAssessmentOptions && teacher_assessment_options_table_ready($pdo);
+$teacherAssessmentBuilderSchemaReady = $role === 'teacher'
+    && in_array($activeTeacherTool, ['classroom-tasks', 'tos'], true)
+    && teacher_assessment_builder_schema_ready($pdo);
+$teacherAssessmentStatusSchemaReady = ($teacherDashboardLoadAssessmentData || $teacherDashboardOverviewFastPath)
+    && teacher_assessment_status_schema_ready($pdo);
 $teacherAssessmentTypeOptions = [];
 $teacherAssessmentPhaseOptions = [];
 $teacherAssessmentTypeOptionHistory = [];
 $teacherAssessmentPhaseOptionHistory = [];
-if ($role === 'teacher' && !$teacherDashboardOverviewFastPath) {
+if ($teacherDashboardLoadAssessmentOptions) {
     if ($teacherAssessmentOptionsReady) teacher_assessment_options_seed($pdo, (int)$user['id']);
     foreach (teacher_assessment_option_defaults() as $group => $defaults) {
         $fallbackOptions = array_map(static fn($option) => ['option_value' => $option[0], 'option_label' => $option[1], 'sort_order' => $option[2], 'is_active' => 1], $defaults);
@@ -75,30 +94,43 @@ $teacherScoreQuarterSchemaReady = false;
 $teacherClassRecordSchemaReady = false;
 $assessmentPassingScoreSchemaReady = false;
 $assessmentPhaseSchemaReady = false;
-if ($role === 'teacher' && !$teacherDashboardOverviewFastPath) {
-    $teacherClassRecordSchemaReady = teacher_class_record_schema_ready($pdo);
-    $quarterSchemaQuery = $pdo->prepare('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ? LIMIT 1');
-    $quarterSchemaQuery->execute(['teacher_score_items', 'quarter_number']);
-    $teacherScoreQuarterSchemaReady = (bool)$quarterSchemaQuery->fetchColumn();
-    $quarterSchemaQuery->closeCursor();
-    $quarterSchemaQuery->execute(['assessments', 'passing_score']);
-    $assessmentPassingScoreSchemaReady = (bool)$quarterSchemaQuery->fetchColumn();
-    $quarterSchemaQuery->closeCursor();
-    $assessmentPhaseSchemaReady = teacher_assessment_phase_schema_ready($pdo);
+if ($teacherDashboardLoadScorebookSetup || ($role === 'teacher' && in_array($activeTeacherTool, ['classroom-tasks', 'tos'], true))) {
+    if ($teacherDashboardLoadScorebookSetup || in_array($activeTeacherTool, ['classroom-tasks', 'tos'], true)) {
+        $teacherClassRecordSchemaReady = teacher_class_record_schema_ready($pdo);
+    }
+    if ($teacherDashboardLoadScorebookSetup) {
+        $quarterSchemaQuery = $pdo->prepare('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ? LIMIT 1');
+        $quarterSchemaQuery->execute(['teacher_score_items', 'quarter_number']);
+        $teacherScoreQuarterSchemaReady = (bool)$quarterSchemaQuery->fetchColumn();
+        $quarterSchemaQuery->closeCursor();
+    }
+    if (in_array($activeTeacherTool, ['classroom-tasks', 'tos'], true)) {
+        $assessmentSchemaQuery = $pdo->prepare('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ? LIMIT 1');
+        $assessmentSchemaQuery->execute(['assessments', 'passing_score']);
+        $assessmentPassingScoreSchemaReady = (bool)$assessmentSchemaQuery->fetchColumn();
+        $assessmentSchemaQuery->closeCursor();
+        $assessmentPhaseSchemaReady = teacher_assessment_phase_schema_ready($pdo);
+    }
 }
-$teacherSubjectSetupReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_subject_setup_ready($pdo);
-$teacherSubjectSectionOptions = $role === 'teacher' && !$teacherDashboardOverviewFastPath ? teacher_subject_section_options($pdo, (int)$user['id'], $teacherSubjectSetupReady) : [];
+$teacherSubjectSetupReady = $teacherDashboardLoadScorebookSetup && teacher_subject_setup_ready($pdo);
+$teacherSubjectSectionOptions = $teacherDashboardLoadScorebookSetup
+    ? teacher_subject_section_options($pdo, (int)$user['id'], $teacherSubjectSetupReady)
+    : [];
 $teacherSubjectDirectoryReady = false;
 $teacherSubjectDirectoryData = ['classes' => [], 'subjects_by_class' => [], 'class_assignments_by_subject' => []];
 $teacherScorebookSubjects = [];
 $teacherSubjectSections = [];
-$teacherAssessmentSectionsReady = $teacherSubjectSetupReady && teacher_assessment_sections_ready($pdo);
+$teacherAssessmentSectionsReady = $teacherDashboardLoadScorebookSetup
+    && $teacherSubjectSetupReady
+    && teacher_assessment_sections_ready($pdo);
 $teacherAssessmentTypeSections = [];
 $greetingHour = (int) teacher_attendance_now()->format('G');
 $timeGreeting = $greetingHour >= 5 && $greetingHour < 12
     ? 'Good morning'
     : ($greetingHour >= 12 && $greetingHour < 18 ? 'Good afternoon' : 'Good evening');
-$curriculumCatalog = $role === 'teacher' && !$teacherDashboardOverviewFastPath ? matatag_kinder_curriculum_catalog($pdo) : ['ready' => false, 'guide' => null, 'themes' => []];
+$curriculumCatalog = $role === 'teacher' && in_array($activeTeacherTool, ['lesson-plans', 'topic-progress', 'tos', 'tos-analysis'], true)
+    ? matatag_kinder_curriculum_catalog($pdo)
+    : ['ready' => false, 'guide' => null, 'themes' => []];
 $curriculumSchemaReady = (bool)$curriculumCatalog['ready'];
 $curriculumGuide = $curriculumCatalog['guide'];
 $curriculumThemes = $curriculumCatalog['themes'];
@@ -157,7 +189,7 @@ if ($isAssessmentWorkspace || $isLegacyAssessmentWorkspace) {
 }
 if ($activeTeacherTool === 'research-projects') $activeTeacherToolEyebrow = 'SCHOOL WORK';
 if ($activeTeacherTool === 'school-work-documents') $activeTeacherToolEyebrow = 'SCHOOL WORK';
-$sf1ClassesSchemaReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_sf1_classes_schema_ready($pdo);
+$sf1ClassesSchemaReady = $role === 'teacher' && $activeTeacherTool === 'sf1-import' && teacher_sf1_classes_schema_ready($pdo);
 $sf1SchoolProfile = ['school_id' => '', 'school_name' => '', 'district' => '', 'division' => '', 'region' => ''];
 if ($sf1ClassesSchemaReady) {
     try { $sf1SchoolProfile = teacher_sf1_school_profile($pdo, (int)$user['id']); }
@@ -172,7 +204,7 @@ $ilawViewOnly = false;
 $ilawFocusEditMode = $activeTeacherTool === 'lesson-plans' && (string)($_GET['focus_edit'] ?? '') === '1';
 $ilawInitialDraft = null;
 $ilawDraftReferenceFilename = '';
-if ($role === 'teacher' && !$teacherDashboardOverviewFastPath) $ilawWorkflowSchemaReady = ilaw_lesson_workflow_ready($pdo);
+if ($role === 'teacher' && $activeTeacherTool === 'lesson-plans') $ilawWorkflowSchemaReady = ilaw_lesson_workflow_ready($pdo);
 if ($role === 'teacher' && $activeTeacherTool === 'lesson-plans') {
     $ilawColumnCheck = $pdo->prepare('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ? LIMIT 1');
     $ilawColumnCheck->execute(['lesson_plans', 'ilaw_content']);
@@ -2525,7 +2557,11 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 $scoreItemQuery->execute([(int)$user['id'], $today]);
                 $teacherScoreItems = $scoreItemQuery->fetchAll();
             } else {
-            $q = $pdo->prepare('SELECT * FROM lesson_plans WHERE teacher_id = ? ORDER BY lesson_date DESC, id DESC'); $q->execute([$user['id']]); $lessons = $q->fetchAll();
+             if ($teacherDashboardLoadLessonPlans) {
+                 $q = $pdo->prepare('SELECT * FROM lesson_plans WHERE teacher_id = ? ORDER BY lesson_date DESC, id DESC'); $q->execute([$user['id']]); $lessons = $q->fetchAll();
+             } else {
+                 $lessons = [];
+             }
             $teacherIlawPlans = [];
             if ($activeTeacherTool === 'lesson-plans' && $ilawLessonPlanSchemaReady) {
                 $workflowSelect = $ilawWorkflowSchemaReady ? 'lp.workflow_status' : "'draft' AS workflow_status";
@@ -2534,7 +2570,11 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 $ilawListQuery->execute([$user['id']]);
                 $teacherIlawPlans = $ilawListQuery->fetchAll();
             }
-            $q = $pdo->prepare('SELECT a.*, lp.subject, lp.topic, lp.lesson_date, lp.grade_level, (SELECT COUNT(*) FROM assessment_scores s WHERE s.assessment_id = a.id) score_count FROM assessments a JOIN lesson_plans lp ON lp.id = a.lesson_plan_id WHERE a.teacher_id = ? ORDER BY a.created_at DESC'); $q->execute([$user['id']]); $assessments = $q->fetchAll();
+             if ($teacherDashboardLoadAssessmentData) {
+                 $q = $pdo->prepare('SELECT a.*, lp.subject, lp.topic, lp.lesson_date, lp.grade_level, (SELECT COUNT(*) FROM assessment_scores s WHERE s.assessment_id = a.id) score_count FROM assessments a JOIN lesson_plans lp ON lp.id = a.lesson_plan_id WHERE a.teacher_id = ? ORDER BY a.created_at DESC'); $q->execute([$user['id']]); $assessments = $q->fetchAll();
+             } else {
+                 $assessments = [];
+             }
             $q = $pdo->prepare('SELECT * FROM teacher_subjects WHERE teacher_id = ? ORDER BY subject_name'); $q->execute([$user['id']]); $teacherSubjects = $q->fetchAll();
             $teacherScorebookSubjects = $teacherSubjects;
             if ($activeTeacherTool === 'subject-scorebook' && $teacherScoreGradeFilter !== '' && $teacherScoreSectionFilter !== '' && teacher_subject_directory_schema_ready($pdo)) {
@@ -2545,14 +2585,15 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 $teacherSubjectDirectoryReady = true;
                 $teacherSubjectDirectoryData = teacher_subject_directory_data($pdo, (int)$user['id']);
             }
-            if ($teacherSubjectSetupReady) {
+             if ($teacherDashboardLoadScorebookSetup && $teacherSubjectSetupReady) {
                 $sectionQuery = $pdo->prepare('SELECT ss.* FROM teacher_subject_sections ss JOIN teacher_subjects s ON s.id = ss.subject_id WHERE s.teacher_id = ? ORDER BY ss.grade_level, ss.section_name');
                 $sectionQuery->execute([$user['id']]);
                 foreach ($sectionQuery->fetchAll() as $sectionRow) $teacherSubjectSections[(int)$sectionRow['subject_id']][teacher_subject_section_key($sectionRow['grade_level'], $sectionRow['section_name'])] = $sectionRow;
             }
+             $teacherScoreTypesBySubject = [];
+             $teacherScorebookTypeOptions = [];
+             if ($teacherDashboardLoadScorebookSetup) {
             $q = $pdo->prepare("SELECT t.*, s.subject_name, CASE WHEN t.type_name IN ('Exam', 'Other') AND EXISTS (SELECT 1 FROM teacher_score_items old_item WHERE old_item.score_type_id = t.id) THEN 1 ELSE 0 END AS is_legacy FROM teacher_score_types t JOIN teacher_subjects s ON s.id = t.subject_id WHERE t.teacher_id = ? ORDER BY t.subject_id, CASE t.type_name WHEN 'Quiz' THEN 1 WHEN 'Midterm Exam' THEN 2 WHEN 'Final Exam' THEN 3 WHEN 'Oral Presentation' THEN 4 ELSE 5 END, t.type_name"); $q->execute([$user['id']]); $teacherScoreTypes = $q->fetchAll();
-            $teacherScoreTypesBySubject = [];
-            $teacherScorebookTypeOptions = [];
             if ($teacherAssessmentSectionsReady) $teacherAssessmentTypeSections = teacher_assessment_type_sections($pdo, (int)$user['id']);
             foreach ($teacherScoreTypes as $scoreType) {
                 $isLegacyName = in_array((string)$scoreType['type_name'], ['Exam', 'Other'], true);
@@ -2561,6 +2602,8 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 $typeMatchesSection = teacher_assessment_type_matches($typeSections, $teacherScoreGradeFilter, $teacherScoreSectionFilter);
                 if (!$isLegacyName && ($activeTeacherTool !== 'subject-scorebook' || $typeMatchesSection)) $teacherScorebookTypeOptions[] = $scoreType;
             }
+             }
+             if ($teacherDashboardLoadScorebookRecords) {
             $scoreQuarterSort = $teacherScoreQuarterSchemaReady ? 'COALESCE(i.quarter_number, 5), ' : '';
             $q = $pdo->prepare("SELECT i.*, s.subject_name, t.type_name, (SELECT COUNT(*) FROM teacher_score_records r WHERE r.score_item_id = i.id) score_count FROM teacher_score_items i JOIN teacher_subjects s ON s.id = i.subject_id JOIN teacher_score_types t ON t.id = i.score_type_id WHERE i.teacher_id = ? ORDER BY $scoreQuarterSort i.activity_date DESC, i.created_at DESC"); $q->execute([$user['id']]); $teacherScoreItems = $q->fetchAll();
             if ($activeTeacherTool === 'subject-scorebook' && $teacherClassRecordSchemaReady) {
@@ -2597,6 +2640,7 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             $scoreQuarterSelect = $teacherScoreQuarterSchemaReady ? 'i.quarter_number' : 'NULL';
             $scoreTermSelect = $teacherClassRecordSchemaReady ? 'i.term_number, i.school_year, i.grade_component' : 'NULL AS term_number, NULL AS school_year, NULL AS grade_component';
             $q = $pdo->prepare("SELECT r.*, u.full_name, lp.grade_level, lp.section_name, i.title, i.total_points, $scoreQuarterSelect AS quarter_number, $scoreTermSelect, s.subject_name, t.type_name FROM teacher_score_records r JOIN teacher_score_items i ON i.id = r.score_item_id JOIN teacher_subjects s ON s.id = i.subject_id JOIN teacher_score_types t ON t.id = i.score_type_id JOIN users u ON u.id = r.learner_user_id LEFT JOIN learner_profiles lp ON lp.user_id = u.id WHERE $scoreRecordWhere ORDER BY r.updated_at DESC LIMIT $scoreRecordLimit"); $q->execute($scoreRecordParams); $subjectScoreRecords = $q->fetchAll();
+             }
             if ($activeTeacherTool === 'subject-scorebook' && $teacherScoreGradeFilter !== '' && $teacherScoreSectionFilter !== '') {
                 $classroomRecordFilterSql = '';
                 $classroomRecordParams = [];
@@ -2615,7 +2659,7 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             }
             $assessmentItems = [];
             $assessmentTos = [];
-            if ($assessments) {
+             if ($activeTeacherTool === '' && !$teacherDashboardOverviewFastPath && $assessments) {
                 $assessmentIds = array_map(static fn($assessment) => (int)$assessment['id'], $assessments);
                 $marks = implode(',', array_fill(0, count($assessmentIds), '?'));
                 $itemsQuery = $pdo->prepare("SELECT * FROM assessment_items WHERE assessment_id IN ($marks) ORDER BY assessment_id, item_order");
@@ -2632,9 +2676,10 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                     }
                 }
             }
-            $learners = [];
-            $teacherClassRosterTables = $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('teacher_classes', 'teacher_class_learners')");
-            if ((int)$teacherClassRosterTables->fetchColumn() === 2) {
+             $learners = [];
+             if ($teacherDashboardLoadScorebookRecords) {
+             $teacherClassRosterTables = $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('teacher_classes', 'teacher_class_learners')");
+             if ((int)$teacherClassRosterTables->fetchColumn() === 2) {
                 $learnerQuery = $pdo->prepare("SELECT DISTINCT u.id, u.full_name, c.grade_level, c.section_name FROM teacher_classes c JOIN teacher_class_learners cl ON cl.class_id = c.id AND cl.is_active = 1 JOIN users u ON u.id = cl.learner_user_id WHERE c.teacher_id = ? AND u.role = 'learner' AND u.status = 'active' ORDER BY c.grade_level, c.section_name, u.full_name");
                 $learnerQuery->execute([$user['id']]);
                 $learners = $learnerQuery->fetchAll();
@@ -2644,6 +2689,7 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 $learnerQuery->execute([$user['id']]);
                 $learners = $learnerQuery->fetchAll();
             }
+             }
             foreach ($learners as $learner) {
                 $gradeOption = trim((string)($learner['grade_level'] ?? ''));
                 $sectionOption = trim((string)($learner['section_name'] ?? ''));
@@ -2731,12 +2777,34 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                     }
                 }
             }
-            $lessonCount = count($lessons);
-            $assessmentCount = count($assessments);
+             if ($activeTeacherTool === '') {
+                 if ($teacherDashboardLoadLessonPlans) {
+                     $lessonCount = count($lessons);
+                 } else {
+                     $lessonCountQuery = $pdo->prepare('SELECT COUNT(*) FROM lesson_plans WHERE teacher_id = ?');
+                     $lessonCountQuery->execute([(int)$user['id']]);
+                     $lessonCount = (int)$lessonCountQuery->fetchColumn();
+                 }
+                 if ($teacherDashboardLoadAssessmentData) {
+                     $assessmentCount = count($assessments);
+                 } else {
+                     $assessmentCountQuery = $pdo->prepare('SELECT COUNT(*) FROM assessments WHERE teacher_id = ?');
+                     $assessmentCountQuery->execute([(int)$user['id']]);
+                     $assessmentCount = (int)$assessmentCountQuery->fetchColumn();
+                 }
+             } else {
+                 $lessonCount = 0;
+                 $assessmentCount = 0;
+             }
             }
-            $q = $pdo->prepare('SELECT COUNT(*) FROM attendance WHERE recorded_by = ? AND attendance_date = ?'); $q->execute([$user['id'], $today]); $todayAttendance = (int)$q->fetchColumn();
-            $q = $pdo->prepare('SELECT (SELECT COUNT(*) FROM assessment_scores WHERE recorded_by = ? AND updated_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)) + (SELECT COUNT(*) FROM teacher_score_records WHERE recorded_by = ? AND updated_at >= DATE_SUB(NOW(), INTERVAL 30 DAY))'); $q->execute([$user['id'], $user['id']]); $recordedScores = (int)$q->fetchColumn();
-            if (!$teacherDashboardOverviewFastPath) {
+            if ($activeTeacherTool === '') {
+                $q = $pdo->prepare('SELECT COUNT(*) FROM attendance WHERE recorded_by = ? AND attendance_date = ?'); $q->execute([$user['id'], $today]); $todayAttendance = (int)$q->fetchColumn();
+                $q = $pdo->prepare('SELECT (SELECT COUNT(*) FROM assessment_scores WHERE recorded_by = ? AND updated_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)) + (SELECT COUNT(*) FROM teacher_score_records WHERE recorded_by = ? AND updated_at >= DATE_SUB(NOW(), INTERVAL 30 DAY))'); $q->execute([$user['id'], $user['id']]); $recordedScores = (int)$q->fetchColumn();
+            } else {
+                $todayAttendance = 0;
+                $recordedScores = 0;
+            }
+             if ($activeTeacherTool === '' && !$teacherDashboardOverviewFastPath) {
                 $q = $pdo->prepare('SELECT g.*, u.full_name FROM academic_grades g JOIN users u ON u.id = g.learner_user_id WHERE g.recorded_by = ? ORDER BY g.updated_at DESC LIMIT 15'); $q->execute([$user['id']]); $gradeRecords = $q->fetchAll();
             } else {
                 $gradeRecords = [];
