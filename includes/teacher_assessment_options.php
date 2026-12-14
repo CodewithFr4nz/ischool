@@ -38,12 +38,17 @@ function teacher_assessment_option_defaults(): array
 
 function teacher_assessment_options_seed(PDO $pdo, int $teacherId): void
 {
-    $insert = $pdo->prepare('INSERT IGNORE INTO teacher_assessment_options (teacher_id, option_group, option_value, option_label, sort_order) VALUES (?, ?, ?, ?, ?)');
+    $values = [];
+    $parameters = [];
     foreach (teacher_assessment_option_defaults() as $group => $options) {
         foreach ($options as [$value, $label, $sortOrder]) {
-            $insert->execute([$teacherId, $group, $value, $label, $sortOrder]);
+            $values[] = '(?, ?, ?, ?, ?)';
+            array_push($parameters, $teacherId, $group, $value, $label, $sortOrder);
         }
     }
+    if (!$values) return;
+    $insert = $pdo->prepare('INSERT IGNORE INTO teacher_assessment_options (teacher_id, option_group, option_value, option_label, sort_order) VALUES ' . implode(', ', $values));
+    $insert->execute($parameters);
 }
 
 function teacher_assessment_options_list(PDO $pdo, int $teacherId, string $group, bool $activeOnly = true): array

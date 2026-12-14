@@ -41,6 +41,10 @@ if (!in_array($user['role'], ['learner', 'teacher', 'school_head', 'subject_coor
 $pdo = db();
 $dashboardPerfCheckpoint('database-connected');
 $role = $user['role'];
+$activeTeacherTool = defined('ISCHOOL_TEACHER_TOOL_PAGE') ? (string)constant('ISCHOOL_TEACHER_TOOL_PAGE') : '';
+$teacherDashboardOverviewFastPath = $role === 'teacher'
+    && $activeTeacherTool === ''
+    && ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET';
 $schoolHeadSchoolId = '';
 if ($role === 'school_head') {
     $schoolHeadSchoolQuery = $pdo->prepare("SELECT school_id FROM users WHERE id = ? AND role = 'school_head' AND status = 'active' LIMIT 1");
@@ -49,17 +53,17 @@ if ($role === 'school_head') {
     $schoolHeadSchoolId = $schoolHeadSchoolValue === false || $schoolHeadSchoolValue === null ? '' : trim((string)$schoolHeadSchoolValue);
 }
 $learnerOnlineAssessments = $role === 'learner' ? learner_assessment_list($pdo, (int)$user['id']) : [];
-$qrAttendanceSchemaReady = qr_attendance_schema_ready($pdo);
+$qrAttendanceSchemaReady = !$teacherDashboardOverviewFastPath && qr_attendance_schema_ready($pdo);
 $qrAttendanceVisitsReady = $qrAttendanceSchemaReady && qr_attendance_visit_schema_ready($pdo);
 if ($role === 'subject_coordinator') redirect('subject_coordinator_dashboard.php');
-$teacherAssessmentOptionsReady = $role === 'teacher' && teacher_assessment_options_table_ready($pdo);
-$teacherAssessmentBuilderSchemaReady = $role === 'teacher' && teacher_assessment_builder_schema_ready($pdo);
+$teacherAssessmentOptionsReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_assessment_options_table_ready($pdo);
+$teacherAssessmentBuilderSchemaReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_assessment_builder_schema_ready($pdo);
 $teacherAssessmentStatusSchemaReady = $role === 'teacher' && teacher_assessment_status_schema_ready($pdo);
 $teacherAssessmentTypeOptions = [];
 $teacherAssessmentPhaseOptions = [];
 $teacherAssessmentTypeOptionHistory = [];
 $teacherAssessmentPhaseOptionHistory = [];
-if ($role === 'teacher') {
+if ($role === 'teacher' && !$teacherDashboardOverviewFastPath) {
     if ($teacherAssessmentOptionsReady) teacher_assessment_options_seed($pdo, (int)$user['id']);
     foreach (teacher_assessment_option_defaults() as $group => $defaults) {
         $fallbackOptions = array_map(static fn($option) => ['option_value' => $option[0], 'option_label' => $option[1], 'sort_order' => $option[2], 'is_active' => 1], $defaults);
@@ -78,7 +82,7 @@ $teacherScoreQuarterSchemaReady = false;
 $teacherClassRecordSchemaReady = false;
 $assessmentPassingScoreSchemaReady = false;
 $assessmentPhaseSchemaReady = false;
-if ($role === 'teacher') {
+if ($role === 'teacher' && !$teacherDashboardOverviewFastPath) {
     $teacherClassRecordSchemaReady = teacher_class_record_schema_ready($pdo);
     $quarterSchemaQuery = $pdo->prepare('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ? LIMIT 1');
     $quarterSchemaQuery->execute(['teacher_score_items', 'quarter_number']);
@@ -89,8 +93,8 @@ if ($role === 'teacher') {
     $quarterSchemaQuery->closeCursor();
     $assessmentPhaseSchemaReady = teacher_assessment_phase_schema_ready($pdo);
 }
-$teacherSubjectSetupReady = $role === 'teacher' && teacher_subject_setup_ready($pdo);
-$teacherSubjectSectionOptions = $role === 'teacher' ? teacher_subject_section_options($pdo, (int)$user['id'], $teacherSubjectSetupReady) : [];
+$teacherSubjectSetupReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_subject_setup_ready($pdo);
+$teacherSubjectSectionOptions = $role === 'teacher' && !$teacherDashboardOverviewFastPath ? teacher_subject_section_options($pdo, (int)$user['id'], $teacherSubjectSetupReady) : [];
 $teacherSubjectDirectoryReady = false;
 $teacherSubjectDirectoryData = ['classes' => [], 'subjects_by_class' => [], 'class_assignments_by_subject' => []];
 $teacherScorebookSubjects = [];
@@ -101,7 +105,7 @@ $greetingHour = (int) teacher_attendance_now()->format('G');
 $timeGreeting = $greetingHour >= 5 && $greetingHour < 12
     ? 'Good morning'
     : ($greetingHour >= 12 && $greetingHour < 18 ? 'Good afternoon' : 'Good evening');
-$curriculumCatalog = $role === 'teacher' ? matatag_kinder_curriculum_catalog($pdo) : ['ready' => false, 'guide' => null, 'themes' => []];
+$curriculumCatalog = $role === 'teacher' && !$teacherDashboardOverviewFastPath ? matatag_kinder_curriculum_catalog($pdo) : ['ready' => false, 'guide' => null, 'themes' => []];
 $curriculumSchemaReady = (bool)$curriculumCatalog['ready'];
 $curriculumGuide = $curriculumCatalog['guide'];
 $curriculumThemes = $curriculumCatalog['themes'];
@@ -133,7 +137,6 @@ if ($activeSchoolHeadPage !== 'overview' && $role !== 'school_head') {
     http_response_code(403);
     exit('This page is only available to school head accounts.');
 }
-$activeTeacherTool = defined('ISCHOOL_TEACHER_TOOL_PAGE') ? (string)constant('ISCHOOL_TEACHER_TOOL_PAGE') : '';
 $isTeacherTosQuestionsView = $activeTeacherTool === 'tos'
     && (int)($_GET['tos_id'] ?? 0) > 0
     && (string)($_GET['view'] ?? '') === 'questions';
@@ -162,7 +165,7 @@ if ($isAssessmentWorkspace || $isLegacyAssessmentWorkspace) {
 }
 if ($activeTeacherTool === 'research-projects') $activeTeacherToolEyebrow = 'SCHOOL WORK';
 if ($activeTeacherTool === 'school-work-documents') $activeTeacherToolEyebrow = 'SCHOOL WORK';
-$sf1ClassesSchemaReady = $role === 'teacher' && teacher_sf1_classes_schema_ready($pdo);
+$sf1ClassesSchemaReady = $role === 'teacher' && !$teacherDashboardOverviewFastPath && teacher_sf1_classes_schema_ready($pdo);
 $sf1SchoolProfile = ['school_id' => '', 'school_name' => '', 'district' => '', 'division' => '', 'region' => ''];
 if ($sf1ClassesSchemaReady) {
     try { $sf1SchoolProfile = teacher_sf1_school_profile($pdo, (int)$user['id']); }
@@ -177,7 +180,7 @@ $ilawViewOnly = false;
 $ilawFocusEditMode = $activeTeacherTool === 'lesson-plans' && (string)($_GET['focus_edit'] ?? '') === '1';
 $ilawInitialDraft = null;
 $ilawDraftReferenceFilename = '';
-if ($role === 'teacher') $ilawWorkflowSchemaReady = ilaw_lesson_workflow_ready($pdo);
+if ($role === 'teacher' && !$teacherDashboardOverviewFastPath) $ilawWorkflowSchemaReady = ilaw_lesson_workflow_ready($pdo);
 if ($role === 'teacher' && $activeTeacherTool === 'lesson-plans') {
     $ilawColumnCheck = $pdo->prepare('SELECT 1 FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = ? AND column_name = ? LIMIT 1');
     $ilawColumnCheck->execute(['lesson_plans', 'ilaw_content']);
@@ -2502,7 +2505,36 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             </div>
         </div>
         <?php elseif ($role === 'teacher'):
+            $teacherIlawPlans = [];
+            $assessmentItems = [];
+            $assessmentTos = [];
+            $learners = [];
+            $teacherSubjects = [];
+            $teacherScoreTypes = [];
+            $teacherScoreItems = [];
+            $subjectScoreRecords = [];
             $dashboardPerfCheckpoint('teacher-data-start');
+            if ($teacherDashboardOverviewFastPath) {
+                $lessonCountQuery = $pdo->prepare('SELECT COUNT(*) FROM lesson_plans WHERE teacher_id = ?');
+                $lessonCountQuery->execute([(int)$user['id']]);
+                $lessonCount = (int)$lessonCountQuery->fetchColumn();
+                $lessonQuery = $pdo->prepare('SELECT id, subject, topic, lesson_date FROM lesson_plans WHERE teacher_id = ? AND lesson_date >= ? ORDER BY lesson_date, id DESC LIMIT 4');
+                $lessonQuery->execute([(int)$user['id'], $today]);
+                $lessons = $lessonQuery->fetchAll();
+
+                $assessmentCountQuery = $pdo->prepare('SELECT COUNT(*) FROM assessments WHERE teacher_id = ?');
+                $assessmentCountQuery->execute([(int)$user['id']]);
+                $assessmentCount = (int)$assessmentCountQuery->fetchColumn();
+                $assessmentStatusFilter = $teacherAssessmentStatusSchemaReady ? " AND a.assessment_status = 'published'" : '';
+                $assessmentQuery = $pdo->prepare("SELECT a.id, a.title, a.assessment_type, a.due_date, lp.subject FROM assessments a JOIN lesson_plans lp ON lp.id = a.lesson_plan_id WHERE a.teacher_id = ? AND a.due_date >= ?$assessmentStatusFilter ORDER BY a.due_date, a.id DESC LIMIT 4");
+                $assessmentQuery->execute([(int)$user['id'], $today]);
+                $assessments = $assessmentQuery->fetchAll();
+
+                $scoreItemQuery = $pdo->prepare('SELECT i.id, i.title, i.activity_date, s.subject_name, t.type_name FROM teacher_score_items i JOIN teacher_subjects s ON s.id = i.subject_id JOIN teacher_score_types t ON t.id = i.score_type_id WHERE i.teacher_id = ? AND i.activity_date >= ? ORDER BY i.activity_date, i.id DESC LIMIT 4');
+                $scoreItemQuery->execute([(int)$user['id'], $today]);
+                $teacherScoreItems = $scoreItemQuery->fetchAll();
+                $dashboardPerfCheckpoint('teacher-overview-core-complete');
+            } else {
             $q = $pdo->prepare('SELECT * FROM lesson_plans WHERE teacher_id = ? ORDER BY lesson_date DESC, id DESC'); $q->execute([$user['id']]); $lessons = $q->fetchAll();
             $teacherIlawPlans = [];
             if ($activeTeacherTool === 'lesson-plans' && $ilawLessonPlanSchemaReady) {
@@ -2712,9 +2744,16 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                     }
                 }
             }
+            $lessonCount = count($lessons);
+            $assessmentCount = count($assessments);
+            }
             $q = $pdo->prepare('SELECT COUNT(*) FROM attendance WHERE recorded_by = ? AND attendance_date = ?'); $q->execute([$user['id'], $today]); $todayAttendance = (int)$q->fetchColumn();
             $q = $pdo->prepare('SELECT (SELECT COUNT(*) FROM assessment_scores WHERE recorded_by = ? AND updated_at >= DATE_SUB(NOW(), INTERVAL 30 DAY)) + (SELECT COUNT(*) FROM teacher_score_records WHERE recorded_by = ? AND updated_at >= DATE_SUB(NOW(), INTERVAL 30 DAY))'); $q->execute([$user['id'], $user['id']]); $recordedScores = (int)$q->fetchColumn();
-            $q = $pdo->prepare('SELECT g.*, u.full_name FROM academic_grades g JOIN users u ON u.id = g.learner_user_id WHERE g.recorded_by = ? ORDER BY g.updated_at DESC LIMIT 15'); $q->execute([$user['id']]); $gradeRecords = $q->fetchAll();
+            if (!$teacherDashboardOverviewFastPath) {
+                $q = $pdo->prepare('SELECT g.*, u.full_name FROM academic_grades g JOIN users u ON u.id = g.learner_user_id WHERE g.recorded_by = ? ORDER BY g.updated_at DESC LIMIT 15'); $q->execute([$user['id']]); $gradeRecords = $q->fetchAll();
+            } else {
+                $gradeRecords = [];
+            }
             if ($activeTeacherTool === '') {
             $pendingLearnerQuery = $pdo->query("SELECT u.id, u.full_name, u.created_at, lp.grade_level, lp.section_name FROM users u JOIN learner_profiles lp ON lp.user_id = u.id WHERE u.role = 'learner' AND u.status = 'pending' ORDER BY u.created_at ASC, u.id ASC");
             $pendingLearnerSignups = $pendingLearnerQuery->fetchAll();
@@ -2784,14 +2823,38 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             usort($upcomingItems, static fn($left, $right) => strcmp($left['date'], $right['date']));
             $upcomingItems = array_slice($upcomingItems, 0, 4);
 
-            $teacherActivityQuery = $pdo->prepare("SELECT activity_time, activity_type, activity_title, activity_detail FROM (SELECT g.updated_at AS activity_time, 'grade' AS activity_type, CONCAT('Grade recorded - ', g.subject) AS activity_title, CONCAT(u.full_name, ' - ', g.term, ' - ', FORMAT(g.grade, 2)) AS activity_detail FROM academic_grades g JOIN users u ON u.id = g.learner_user_id WHERE g.recorded_by = ? UNION ALL SELECT r.updated_at AS activity_time, 'score' AS activity_type, CONCAT('Score recorded - ', s.subject_name) AS activity_title, CONCAT(u.full_name, ' - ', i.title, ' - ', r.score, ' / ', i.total_points) AS activity_detail FROM teacher_score_records r JOIN teacher_score_items i ON i.id = r.score_item_id JOIN teacher_subjects s ON s.id = i.subject_id JOIN users u ON u.id = r.learner_user_id WHERE i.teacher_id = ? AND r.recorded_by = ? UNION ALL SELECT s.updated_at AS activity_time, 'score' AS activity_type, CONCAT('Score recorded - ', lp.subject) AS activity_title, CONCAT(u.full_name, ' - ', a.title, ' - ', s.score, ' / ', a.total_points) AS activity_detail FROM assessment_scores s JOIN assessments a ON a.id = s.assessment_id JOIN lesson_plans lp ON lp.id = a.lesson_plan_id JOIN users u ON u.id = s.learner_user_id WHERE a.teacher_id = ? AND s.recorded_by = ? UNION ALL SELECT a.updated_at AS activity_time, 'attendance' AS activity_type, CONCAT('Attendance updated - ', u.full_name) AS activity_title, CONCAT(UPPER(a.status), ' - ', DATE_FORMAT(a.attendance_date, '%b %e, %Y')) AS activity_detail FROM attendance a JOIN users u ON u.id = a.learner_user_id WHERE a.recorded_by = ? UNION ALL SELECT lp.created_at AS activity_time, 'lesson' AS activity_type, CONCAT('Lesson plan created - ', lp.subject) AS activity_title, CONCAT(lp.topic, ' - ', lp.grade_level) AS activity_detail FROM lesson_plans lp WHERE lp.teacher_id = ?) teacher_activity ORDER BY activity_time DESC LIMIT 5");
+            $activitySql = $teacherDashboardOverviewFastPath
+                ? "SELECT activity_time, activity_type, activity_title, activity_detail FROM (
+                    SELECT activity_time, activity_type, activity_title, activity_detail FROM (
+                        SELECT g.updated_at AS activity_time, 'grade' AS activity_type, CONCAT('Grade recorded - ', g.subject) AS activity_title, CONCAT(u.full_name, ' - ', g.term, ' - ', FORMAT(g.grade, 2)) AS activity_detail FROM academic_grades g JOIN users u ON u.id = g.learner_user_id WHERE g.recorded_by = ? ORDER BY g.updated_at DESC LIMIT 5
+                    ) recent_grades
+                    UNION ALL
+                    SELECT activity_time, activity_type, activity_title, activity_detail FROM (
+                        SELECT r.updated_at AS activity_time, 'score' AS activity_type, CONCAT('Score recorded - ', s.subject_name) AS activity_title, CONCAT(u.full_name, ' - ', i.title, ' - ', r.score, ' / ', i.total_points) AS activity_detail FROM teacher_score_records r JOIN teacher_score_items i ON i.id = r.score_item_id JOIN teacher_subjects s ON s.id = i.subject_id JOIN users u ON u.id = r.learner_user_id WHERE i.teacher_id = ? AND r.recorded_by = ? ORDER BY r.updated_at DESC LIMIT 5
+                    ) recent_subject_scores
+                    UNION ALL
+                    SELECT activity_time, activity_type, activity_title, activity_detail FROM (
+                        SELECT s.updated_at AS activity_time, 'score' AS activity_type, CONCAT('Score recorded - ', lp.subject) AS activity_title, CONCAT(u.full_name, ' - ', a.title, ' - ', s.score, ' / ', a.total_points) AS activity_detail FROM assessment_scores s JOIN assessments a ON a.id = s.assessment_id JOIN lesson_plans lp ON lp.id = a.lesson_plan_id JOIN users u ON u.id = s.learner_user_id WHERE a.teacher_id = ? AND s.recorded_by = ? ORDER BY s.updated_at DESC LIMIT 5
+                    ) recent_classroom_scores
+                    UNION ALL
+                    SELECT activity_time, activity_type, activity_title, activity_detail FROM (
+                        SELECT a.updated_at AS activity_time, 'attendance' AS activity_type, CONCAT('Attendance updated - ', u.full_name) AS activity_title, CONCAT(UPPER(a.status), ' - ', DATE_FORMAT(a.attendance_date, '%b %e, %Y')) AS activity_detail FROM attendance a JOIN users u ON u.id = a.learner_user_id WHERE a.recorded_by = ? ORDER BY a.updated_at DESC LIMIT 5
+                    ) recent_attendance
+                    UNION ALL
+                    SELECT activity_time, activity_type, activity_title, activity_detail FROM (
+                        SELECT lp.created_at AS activity_time, 'lesson' AS activity_type, CONCAT('Lesson plan created - ', lp.subject) AS activity_title, CONCAT(lp.topic, ' - ', lp.grade_level) AS activity_detail FROM lesson_plans lp WHERE lp.teacher_id = ? ORDER BY lp.created_at DESC LIMIT 5
+                    ) recent_lessons
+                ) teacher_activity ORDER BY activity_time DESC LIMIT 5"
+                : "SELECT activity_time, activity_type, activity_title, activity_detail FROM (SELECT g.updated_at AS activity_time, 'grade' AS activity_type, CONCAT('Grade recorded - ', g.subject) AS activity_title, CONCAT(u.full_name, ' - ', g.term, ' - ', FORMAT(g.grade, 2)) AS activity_detail FROM academic_grades g JOIN users u ON u.id = g.learner_user_id WHERE g.recorded_by = ? UNION ALL SELECT r.updated_at AS activity_time, 'score' AS activity_type, CONCAT('Score recorded - ', s.subject_name) AS activity_title, CONCAT(u.full_name, ' - ', i.title, ' - ', r.score, ' / ', i.total_points) AS activity_detail FROM teacher_score_records r JOIN teacher_score_items i ON i.id = r.score_item_id JOIN teacher_subjects s ON s.id = i.subject_id JOIN users u ON u.id = r.learner_user_id WHERE i.teacher_id = ? AND r.recorded_by = ? UNION ALL SELECT s.updated_at AS activity_time, 'score' AS activity_type, CONCAT('Score recorded - ', lp.subject) AS activity_title, CONCAT(u.full_name, ' - ', a.title, ' - ', s.score, ' / ', a.total_points) AS activity_detail FROM assessment_scores s JOIN assessments a ON a.id = s.assessment_id JOIN lesson_plans lp ON lp.id = a.lesson_plan_id JOIN users u ON u.id = s.learner_user_id WHERE a.teacher_id = ? AND s.recorded_by = ? UNION ALL SELECT a.updated_at AS activity_time, 'attendance' AS activity_type, CONCAT('Attendance updated - ', u.full_name) AS activity_title, CONCAT(UPPER(a.status), ' - ', DATE_FORMAT(a.attendance_date, '%b %e, %Y')) AS activity_detail FROM attendance a JOIN users u ON u.id = a.learner_user_id WHERE a.recorded_by = ? UNION ALL SELECT lp.created_at AS activity_time, 'lesson' AS activity_type, CONCAT('Lesson plan created - ', lp.subject) AS activity_title, CONCAT(lp.topic, ' - ', lp.grade_level) AS activity_detail FROM lesson_plans lp WHERE lp.teacher_id = ?) teacher_activity ORDER BY activity_time DESC LIMIT 5";
+            $teacherActivityQuery = $pdo->prepare($activitySql);
             $teacherActivityQuery->execute([$user['id'], $user['id'], $user['id'], $user['id'], $user['id'], $user['id'], $user['id']]);
             $teacherActivityRows = $teacherActivityQuery->fetchAll();
+            $dashboardPerfCheckpoint('teacher-overview-complete');
             }
         ?>
         <div class="dash-summary-grid teacher-stats">
-            <a class="summary-card teacher-stat-card" data-mascot-tour="teacher-lesson-plans" href="<?= e(tab_url('teacher_lessons.php')) ?>"><div class="summary-card-head"><span>Lesson plans</span><span class="summary-icon teacher-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h6"/></svg></span></div><strong><?= count($lessons) ?></strong><small>Created for your classes</small><div class="summary-bottom">View lesson plans <span aria-hidden="true">&#8599;</span></div></a>
-            <a class="summary-card teacher-stat-card" data-mascot-tour="teacher-assessments" href="<?= e(tab_url('teacher_assessments.php')) ?>"><div class="summary-card-head"><span>Assessments</span><span class="summary-icon teacher-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5v-2h6v2M8.5 11l2 2 5-5M8.5 17h7"/></svg></span></div><strong><?= count($assessments) ?></strong><small>Quizzes and examinations</small><div class="summary-bottom">Review assessments <span aria-hidden="true">&#8599;</span></div></a>
+            <a class="summary-card teacher-stat-card" data-mascot-tour="teacher-lesson-plans" href="<?= e(tab_url('teacher_lessons.php')) ?>"><div class="summary-card-head"><span>Lesson plans</span><span class="summary-icon teacher-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 16h6"/></svg></span></div><strong><?= (int)$lessonCount ?></strong><small>Created for your classes</small><div class="summary-bottom">View lesson plans <span aria-hidden="true">&#8599;</span></div></a>
+            <a class="summary-card teacher-stat-card" data-mascot-tour="teacher-assessments" href="<?= e(tab_url('teacher_assessments.php')) ?>"><div class="summary-card-head"><span>Assessments</span><span class="summary-icon teacher-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4.5" width="14" height="17" rx="2"/><path d="M9 4.5v-2h6v2M8.5 11l2 2 5-5M8.5 17h7"/></svg></span></div><strong><?= (int)$assessmentCount ?></strong><small>Quizzes and examinations</small><div class="summary-bottom">Review assessments <span aria-hidden="true">&#8599;</span></div></a>
             <a class="summary-card teacher-stat-card" data-mascot-tour="teacher-scores" href="<?= e(tab_url('teacher_lesson_scores.php')) ?>"><div class="summary-card-head"><span>Scores recorded</span><span class="summary-icon teacher-stat-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V11h4v9M10 20V5h4v15M16 20V8h4v12"/></svg></span></div><strong><?= $recordedScores ?></strong><small>Recorded in the last 30 days</small><div class="summary-bottom">Open lesson scores <span aria-hidden="true">&#8599;</span></div></a>
             <a class="summary-card teacher-stat-card" data-mascot-tour="teacher-attendance" href="<?= e(tab_url('teacher_attendance.php')) ?>"><div class="summary-card-head"><span>Attendance today</span><span class="summary-icon teacher-stat-icon teacher-stat-icon-red"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 14h3M8 17h7"/></svg></span></div><strong><?= $todayAttendance ?></strong><small>Entries recorded today</small><div class="summary-bottom">Record attendance <span aria-hidden="true">&#8599;</span></div></a>
         </div>
