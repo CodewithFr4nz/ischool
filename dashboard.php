@@ -25,21 +25,14 @@ require_once __DIR__ . '/includes/teacher_topic_progress.php';
 require_once __DIR__ . '/includes/profile_photo.php';
 require_once __DIR__ . '/includes/staff_announcements.php';
 require_once __DIR__ . '/includes/teacher_announcements.php';
-$dashboardPerfStartedAt = microtime(true);
-$dashboardPerfTraceId = bin2hex(random_bytes(3));
-$dashboardPerfCheckpoint = static function (string $stage) use ($dashboardPerfStartedAt, $dashboardPerfTraceId): void {
-    error_log('[dashboard-perf:' . $dashboardPerfTraceId . '] ' . $stage . ' +' . (int)round((microtime(true) - $dashboardPerfStartedAt) * 1000) . 'ms');
-};
 require_once __DIR__ . '/includes/qr_attendance.php';
 $user = require_login();
-$dashboardPerfCheckpoint('authenticated');
 if (($user['role'] ?? '') === 'gate_guard') redirect('guard_dashboard.php');
 if (!in_array($user['role'], ['learner', 'teacher', 'school_head', 'subject_coordinator'], true)) {
     logout_current_tab();
     redirect('login.php');
 }
 $pdo = db();
-$dashboardPerfCheckpoint('database-connected');
 $role = $user['role'];
 $activeTeacherTool = defined('ISCHOOL_TEACHER_TOOL_PAGE') ? (string)constant('ISCHOOL_TEACHER_TOOL_PAGE') : '';
 $teacherDashboardOverviewFastPath = $role === 'teacher'
@@ -109,7 +102,6 @@ $curriculumCatalog = $role === 'teacher' && !$teacherDashboardOverviewFastPath ?
 $curriculumSchemaReady = (bool)$curriculumCatalog['ready'];
 $curriculumGuide = $curriculumCatalog['guide'];
 $curriculumThemes = $curriculumCatalog['themes'];
-$dashboardPerfCheckpoint('preload-complete');
 $teacherToolPages = [
     'sf1-import' => ['file' => 'teacher_sf1_import.php', 'title' => 'Class roster', 'description' => 'Manage your class roster, import SF1 learner lists, and update active learner records.'],
     'lesson-plans' => ['file' => 'teacher_lessons.php', 'title' => 'Lesson plans', 'description' => 'Generate lesson plans in five formats and save editable blank templates as drafts.'],
@@ -2513,7 +2505,6 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             $teacherScoreTypes = [];
             $teacherScoreItems = [];
             $subjectScoreRecords = [];
-            $dashboardPerfCheckpoint('teacher-data-start');
             if ($teacherDashboardOverviewFastPath) {
                 $lessonCountQuery = $pdo->prepare('SELECT COUNT(*) FROM lesson_plans WHERE teacher_id = ?');
                 $lessonCountQuery->execute([(int)$user['id']]);
@@ -2533,7 +2524,6 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 $scoreItemQuery = $pdo->prepare('SELECT i.id, i.title, i.activity_date, s.subject_name, t.type_name FROM teacher_score_items i JOIN teacher_subjects s ON s.id = i.subject_id JOIN teacher_score_types t ON t.id = i.score_type_id WHERE i.teacher_id = ? AND i.activity_date >= ? ORDER BY i.activity_date, i.id DESC LIMIT 4');
                 $scoreItemQuery->execute([(int)$user['id'], $today]);
                 $teacherScoreItems = $scoreItemQuery->fetchAll();
-                $dashboardPerfCheckpoint('teacher-overview-core-complete');
             } else {
             $q = $pdo->prepare('SELECT * FROM lesson_plans WHERE teacher_id = ? ORDER BY lesson_date DESC, id DESC'); $q->execute([$user['id']]); $lessons = $q->fetchAll();
             $teacherIlawPlans = [];
@@ -2607,7 +2597,6 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             $scoreQuarterSelect = $teacherScoreQuarterSchemaReady ? 'i.quarter_number' : 'NULL';
             $scoreTermSelect = $teacherClassRecordSchemaReady ? 'i.term_number, i.school_year, i.grade_component' : 'NULL AS term_number, NULL AS school_year, NULL AS grade_component';
             $q = $pdo->prepare("SELECT r.*, u.full_name, lp.grade_level, lp.section_name, i.title, i.total_points, $scoreQuarterSelect AS quarter_number, $scoreTermSelect, s.subject_name, t.type_name FROM teacher_score_records r JOIN teacher_score_items i ON i.id = r.score_item_id JOIN teacher_subjects s ON s.id = i.subject_id JOIN teacher_score_types t ON t.id = i.score_type_id JOIN users u ON u.id = r.learner_user_id LEFT JOIN learner_profiles lp ON lp.user_id = u.id WHERE $scoreRecordWhere ORDER BY r.updated_at DESC LIMIT $scoreRecordLimit"); $q->execute($scoreRecordParams); $subjectScoreRecords = $q->fetchAll();
-            $dashboardPerfCheckpoint('scorebook-queries-complete');
             if ($activeTeacherTool === 'subject-scorebook' && $teacherScoreGradeFilter !== '' && $teacherScoreSectionFilter !== '') {
                 $classroomRecordFilterSql = '';
                 $classroomRecordParams = [];
@@ -2643,7 +2632,6 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                     }
                 }
             }
-            $dashboardPerfCheckpoint('learner-roster-start');
             $learners = [];
             $teacherClassRosterTables = $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('teacher_classes', 'teacher_class_learners')");
             if ((int)$teacherClassRosterTables->fetchColumn() === 2) {
@@ -2651,7 +2639,6 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 $learnerQuery->execute([$user['id']]);
                 $learners = $learnerQuery->fetchAll();
             }
-            $dashboardPerfCheckpoint('learner-roster-complete');
             if (!$learners && $teacherSubjectSetupReady) {
                 $learnerQuery = $pdo->prepare("SELECT DISTINCT u.id, u.full_name, lp.grade_level, lp.section_name FROM teacher_subjects ts JOIN teacher_subject_sections ss ON ss.subject_id = ts.id JOIN learner_profiles lp ON lp.grade_level = ss.grade_level AND lp.section_name = ss.section_name JOIN users u ON u.id = lp.user_id WHERE ts.teacher_id = ? AND u.role = 'learner' AND u.status = 'active' ORDER BY lp.grade_level, lp.section_name, u.full_name");
                 $learnerQuery->execute([$user['id']]);
@@ -2760,10 +2747,8 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             $weekStart = new DateTimeImmutable('monday this week');
             $weekStartKey = $weekStart->format('Y-m-d');
             $tomorrowKey = date('Y-m-d', strtotime($today . ' +1 day'));
-            $dashboardPerfCheckpoint('weekly-trend-start');
             $weeklyTrendQuery = $pdo->prepare("SELECT report_date, activity_kind, score_percent FROM (SELECT attendance_date AS report_date, 'attendance' AS activity_kind, NULL AS score_percent FROM attendance WHERE recorded_by = ? AND attendance_date >= ? AND attendance_date <= ? UNION ALL SELECT DATE(s.updated_at) AS report_date, 'score' AS activity_kind, (s.score / NULLIF(a.total_points, 0)) * 100 AS score_percent FROM assessment_scores s JOIN assessments a ON a.id = s.assessment_id WHERE a.teacher_id = ? AND s.recorded_by = ? AND s.updated_at >= ? AND s.updated_at < ? UNION ALL SELECT DATE(r.updated_at) AS report_date, 'score' AS activity_kind, (r.score / NULLIF(i.total_points, 0)) * 100 AS score_percent FROM teacher_score_records r JOIN teacher_score_items i ON i.id = r.score_item_id WHERE i.teacher_id = ? AND r.recorded_by = ? AND r.updated_at >= ? AND r.updated_at < ?) weekly_events ORDER BY report_date");
             $weeklyTrendQuery->execute([$user['id'], $weekStartKey, $today, $user['id'], $user['id'], $weekStartKey . ' 00:00:00', $tomorrowKey . ' 00:00:00', $user['id'], $user['id'], $weekStartKey . ' 00:00:00', $tomorrowKey . ' 00:00:00']);
-            $dashboardPerfCheckpoint('weekly-trend-complete');
             $weeklyTrendByDate = [];
             foreach ($weeklyTrendQuery->fetchAll() as $trendRow) {
                 $trendDate = (string)$trendRow['report_date'];
@@ -2849,7 +2834,6 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
             $teacherActivityQuery = $pdo->prepare($activitySql);
             $teacherActivityQuery->execute([$user['id'], $user['id'], $user['id'], $user['id'], $user['id'], $user['id'], $user['id']]);
             $teacherActivityRows = $teacherActivityQuery->fetchAll();
-            $dashboardPerfCheckpoint('teacher-overview-complete');
             }
         ?>
         <div class="dash-summary-grid teacher-stats">
