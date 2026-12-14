@@ -10,6 +10,41 @@
 }
 
 .research-workspace > .portal-flash { margin: 0; }
+.research-compass-workspace { min-height: min(70vh, 760px); display: grid; align-items: center; }
+.research-compass-launcher { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(260px, .9fr); align-items: center; gap: 30px; min-height: 470px; overflow: hidden; padding: clamp(28px, 5vw, 64px); border: 1px solid rgba(182, 214, 226, .24); border-radius: 24px; color: #f4f8fa; background: radial-gradient(circle at 77% 45%, rgba(38, 114, 133, .35), transparent 34%), linear-gradient(128deg, #07151d 0%, #0a2631 57%, #0d3440 100%); box-shadow: 0 20px 50px rgba(14, 37, 52, .16); }
+.research-compass-launcher::after { position: absolute; inset: 0; z-index: 0; pointer-events: none; content: ""; opacity: .12; background-image: linear-gradient(rgba(208, 231, 235, .45) 1px, transparent 1px), linear-gradient(90deg, rgba(208, 231, 235, .45) 1px, transparent 1px); background-size: 48px 48px; mask-image: linear-gradient(90deg, transparent 22%, #000 100%); }
+.research-compass-launcher-copy, .research-compass-visual { position: relative; z-index: 1; }
+.research-compass-kicker { display: inline-flex; align-items: center; gap: 9px; color: #e8b844; font-size: 11px; font-weight: 800; letter-spacing: .16em; }
+.research-compass-kicker-mark { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgba(232, 184, 68, .7); border-radius: 50%; font: 700 12px/1 Georgia, serif; letter-spacing: 0; }
+.research-compass-launcher h2 { max-width: 620px; margin: 23px 0 14px; color: #f5f7f8; font: 800 clamp(30px, 4vw, 52px)/1.06 Manrope, sans-serif; letter-spacing: -.045em; }
+.research-compass-launcher-copy > p { max-width: 550px; margin: 0; color: #bdcbd0; font-size: 15px; line-height: 1.7; }
+.research-compass-types { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 26px; }
+.research-compass-types span { padding: 8px 11px; border: 1px solid rgba(197, 219, 224, .2); border-radius: 999px; color: #d3dfe2; background: rgba(255, 255, 255, .055); font-size: 11px; font-weight: 650; }
+.research-compass-open { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 10px; padding: 0 19px; border: 0; border-radius: 12px; color: #202019; background: #f1bd48; box-shadow: 0 8px 22px rgba(225, 171, 46, .2); font-size: 13px; font-weight: 800; text-decoration: none; transition: background .18s ease, transform .18s ease, box-shadow .18s ease; }
+.research-compass-open:hover { color: #202019; background: #ffd06a; box-shadow: 0 10px 25px rgba(225, 171, 46, .28); transform: translateY(-1px); }
+.research-compass-open:focus-visible { outline: 3px solid #8ee1ed; outline-offset: 3px; }
+.research-compass-open span { font-size: 17px; }
+.research-compass-open-note { display: block; margin-top: 11px; color: #99adb3; font-size: 11px; }
+.research-compass-visual { display: grid; width: min(100%, 370px); aspect-ratio: 1; place-items: center; justify-self: center; }
+.research-compass-visual svg { position: relative; z-index: 1; width: min(100%, 310px); overflow: visible; fill: none; stroke: rgba(196, 220, 225, .45); stroke-width: 1; }
+.research-compass-visual svg path { stroke-width: 1; }
+.research-compass-visual svg .research-compass-needle { fill: #f1bd48; stroke: #f1bd48; }
+.research-compass-visual svg .research-compass-center { fill: #f1bd48; stroke: #07151d; stroke-width: 3; }
+.research-compass-visual svg .research-compass-north { fill: #f1bd48; stroke: #f1bd48; }
+.research-compass-orbit { position: absolute; border: 1px solid rgba(150, 194, 203, .1); border-radius: 50%; }
+.research-compass-orbit-outer { inset: 0; }
+.research-compass-orbit-inner { inset: 12%; }
+.research-compass-direction { position: absolute; z-index: 2; color: #d8e5e8; font-size: 12px; font-weight: 750; }
+.research-compass-direction-n { top: 4%; }
+.research-compass-direction-e { right: 4%; }
+.research-compass-direction-s { bottom: 4%; }
+.research-compass-direction-w { left: 4%; }
+@media (max-width: 760px) {
+    .research-compass-workspace { min-height: initial; }
+    .research-compass-launcher { grid-template-columns: minmax(0, 1fr); gap: 16px; min-height: initial; padding: 28px 22px; border-radius: 19px; }
+    .research-compass-launcher h2 { margin-top: 17px; font-size: clamp(30px, 8vw, 42px); }
+    .research-compass-visual { width: min(74vw, 270px); }
+}
 .research-workspace-top,
 .research-review-intro,
 .research-panel-heading,

@@ -214,7 +214,8 @@ body.subject-coordinator-interface .coordinator-dashboard-heading .dashboard-sub
 body.subject-coordinator-interface .coordinator-dashboard-heading .dashboard-updated{display:flex;align-items:center;gap:7px;margin:9px 0 0;color:#7285a0;font-size:11px;line-height:1.4}
 body.subject-coordinator-interface .coordinator-dashboard-heading .dashboard-updated svg{display:block;width:15px;height:15px;flex:0 0 15px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
 body.subject-coordinator-interface .coordinator-dashboard-heading>div:first-child{width:auto;max-width:680px;min-width:0}
-body.subject-coordinator-interface .coordinator-greeting-quick-actions{display:flex;align-items:center;justify-content:flex-start}
+body.teacher-interface.subject-coordinator-interface .coordinator-greeting-quick-actions{display:block}
+body.teacher-interface.subject-coordinator-interface .coordinator-greeting-quick-actions .teacher-quick-actions{grid-template-columns:repeat(4,minmax(190px,1fr));gap:8px;overflow-x:auto}
 body.subject-coordinator-interface .coordinator-greeting-action{position:relative;z-index:2;display:inline-flex;align-items:center;gap:9px;min-height:42px;margin:0;padding:0 16px;border-radius:12px;font-size:12px;white-space:nowrap}
 body.subject-coordinator-interface .coordinator-greeting-action svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 body.subject-coordinator-interface .coordinator-dashboard-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -225,5 +226,6 @@ body.subject-coordinator-interface .coordinator-activity-panel td.coordinator-re
 body.subject-coordinator-interface .coordinator-review-note span{color:#8a97a9;font-style:italic}
 body.subject-coordinator-interface .subject-coordinator-main [id]{scroll-margin-top:90px}
 @media(max-width:1100px){body.subject-coordinator-interface .coordinator-dashboard-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1220px){body.subject-coordinator-interface .coordinator-dashboard-heading{height:auto;min-height:0;align-items:stretch;flex-direction:column;padding-bottom:20px}body.subject-coordinator-interface .coordinator-dashboard-heading>div:first-child{width:100%;margin-bottom:14px}body.subject-coordinator-interface .coordinator-greeting-quick-actions{position:relative;inset:auto;width:100%}}
+@media(max-width:1220px){body.teacher-interface.subject-coordinator-interface .coordinator-dashboard-heading{height:310px;min-height:310px;align-items:stretch;flex-direction:column;padding-bottom:20px}body.teacher-interface.subject-coordinator-interface .coordinator-dashboard-heading>div:first-child{width:100%;margin-bottom:14px}body.teacher-interface.subject-coordinator-interface .coordinator-greeting-quick-actions{position:relative;inset:auto;width:100%;margin-top:auto}}
 @media(max-width:600px){body.subject-coordinator-interface .coordinator-dashboard-heading>div:first-child{width:100%}body.subject-coordinator-interface .coordinator-dashboard-heading h1{font-size:27px}}
+@media(max-width:760px){body.teacher-interface.subject-coordinator-interface .coordinator-greeting-quick-actions .teacher-quick-actions{grid-template-columns:repeat(2,minmax(170px,1fr));overflow-x:auto}}

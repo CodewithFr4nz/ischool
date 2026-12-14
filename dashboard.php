@@ -110,7 +110,7 @@ $teacherToolPages = [
     'learner-records' => ['file' => 'teacher_learner_records.php', 'title' => 'Learner Records', 'description' => 'Prepare internal SF9 progress report and SF10 permanent-record working copies from saved grades.'],
     'attendance' => ['file' => 'teacher_attendance.php', 'title' => 'Attendance', 'description' => 'Review and finalize attendance for your scheduled class sessions.'],
     'classroom-tasks' => ['file' => 'teacher_assignments.php', 'title' => 'Assignments & Projects', 'description' => 'Assign classroom work to your learners, review submissions, and return feedback.'],
-    'research-projects' => ['file' => 'teacher_research_projects.php', 'title' => 'Research & Projects', 'description' => 'Prepare research and school project proposals, attach supporting files, and track coordinator and school-head review.'],
+    'research-projects' => ['file' => 'teacher_research_projects.php', 'title' => 'Research & Projects', 'description' => 'Develop research and innovation proposals with Project COMPASS.'],
     'school-documents' => ['file' => 'teacher_school_documents.php', 'title' => 'Learning Resources', 'description' => 'Share lesson files and learning materials directly with learners in your classes.'],
     'school-work-documents' => ['file' => 'teacher_school_work_documents.php', 'title' => 'Document Submissions', 'description' => 'Prepare school documents and send them to your subject coordinator or school head.'],
 ];
@@ -2394,7 +2394,6 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                     <a class="teacher-quick-action" href="<?= e(tab_url('teacher_subject_scorebook.php')) ?>"><span class="teacher-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5c3-1.5 6-.8 9 1v14c-3-1.8-6-2.5-9-1V5.5ZM21 5.5c-3-1.5-6-.8-9 1v14c3-1.8 6-2.5 9-1V5.5Z"/><path d="M6.5 9h2M6.5 12h2M15.5 9h2M15.5 12h2"/></svg></span><span><b>Open Class Record</b><small>Enter scores and review term totals</small></span><span class="teacher-quick-arrow" aria-hidden="true">&#8599;</span></a>
                     <a class="teacher-quick-action" href="<?= e(tab_url('teacher_attendance.php')) ?>"><span class="teacher-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20v-1.5a6 6 0 0 1 12 0V20M16 5.5a3 3 0 0 1 0 5.5M18 14a4 4 0 0 1 3 4v2"/></svg></span><span><b>Record attendance</b><small>Update today's class attendance</small></span><span class="teacher-quick-arrow" aria-hidden="true">&#8599;</span></a>
                     <a class="teacher-quick-action" href="<?= e(tab_url('teacher_research_projects.php')) ?>"><span class="teacher-quick-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V21H6zM14 3.5v4h4M9 12h6M9 16h6"/><path d="m4 8-1.5 1.5L4 11"/></svg></span><span><b>Research &amp; Projects</b><small>Prepare proposals and track school review</small></span><span class="teacher-quick-arrow" aria-hidden="true">&#8599;</span></a>
-                    
                 </nav>
             </div>
             <?php elseif ($role === 'school_head'): ?>
@@ -2850,7 +2849,7 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
 <?php if ($activeTeacherTool === 'learner-records') require __DIR__ . '/includes/teacher_learner_records_view.php'; ?>
 <?php if ($activeTeacherTool === 'subject-scorebook') require __DIR__ . '/includes/teacher_subject_scorebook_view.php'; ?>
 <?php if ($activeTeacherTool === 'topic-progress') require __DIR__ . '/includes/teacher_topic_progress_view.php'; ?>
-<?php if ($activeTeacherTool === 'research-projects') require __DIR__ . '/includes/teacher_research_projects_view.php'; ?>
+<?php if ($activeTeacherTool === 'research-projects') require __DIR__ . '/includes/teacher_compass_view.php'; ?>
 <?php if ($activeTeacherTool === 'classroom-tasks') require __DIR__ . '/includes/teacher_classroom_workspace_view.php'; ?>
 <?php if ($isLegacyAssessmentWorkspace) require __DIR__ . '/includes/teacher_assessment_workspace_view.php'; ?>
 <?php if ($activeTeacherTool === 'school-documents') require __DIR__ . '/includes/teacher_school_documents_view.php'; ?>
