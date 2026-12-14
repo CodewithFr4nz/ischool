@@ -105,8 +105,17 @@ if (filter_var($homeQrBaseUrl, FILTER_VALIDATE_URL) && in_array($homeQrScheme, [
                 <article class="benefit-card benefit-lifelong"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V13M16 18c-1-7-5-10-11-10 0 7 4 11 11 11M16 15c1-6 5-9 11-9 0 6-4 10-11 10M16 13V7"/></svg><span>Lifelong Possibilities</span></article>
             </div>
         </div>
-        <a class="workflow-scroll-cue" href="#school-workflow"><span aria-hidden="true">&#8595;</span> Explore the iSchool workflow</a>
     </section>
+
+    <a class="workflow-scroll-widget" href="#school-workflow" aria-label="Scroll to explore how iSchool works">
+        <svg class="workflow-scroll-icon" viewBox="0 0 34 40" aria-hidden="true" focusable="false">
+            <rect x="9" y="1.5" width="16" height="25" rx="8" />
+            <path class="workflow-scroll-wheel" d="M17 7v6" />
+            <path class="workflow-scroll-arrow" d="M12 29l5 5 5-5M17 22v12" />
+        </svg>
+        <span class="workflow-scroll-copy"><strong>SCROLL TO EXPLORE</strong><small>See how iSchool works</small></span>
+        <span class="workflow-scroll-hint" aria-hidden="true">&#8595;</span>
+    </a>
 
     <button class="mobile-login-launch" type="button" data-home-mobile-login-open aria-controls="home-signin" aria-expanded="false">Get Started <span aria-hidden="true">&#8594;</span></button>
 
