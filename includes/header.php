@@ -32,7 +32,7 @@ $bodyClass = trim($dashboardBodyClass . ($isLearnerDashboardShell && $currentPag
 <?php if ($isStaffAnnouncementsPage) $bodyClass = trim($bodyClass . ' staff-announcements-shell' . ($isClassAnnouncementsView ? ' class-announcements-view' : '')); ?>
 <?php if ($isStaffDashboardShell): require_once __DIR__ . '/staff_announcements.php'; try { $staffAnnouncementUnreadCount = staff_announcement_unread_count(db(), (int)$user['id']); } catch (Throwable) { $staffAnnouncementUnreadCount = 0; } endif; ?>
 <?php if ($isLearnerDashboardShell): require_once __DIR__ . '/teacher_announcements.php'; require_once __DIR__ . '/teacher_classroom_tasks.php'; try { $teacherAnnouncementUnreadCount = teacher_announcement_unread_count(db(), (int)$user['id']); $learnerTaskUnreadCount = teacher_classroom_tasks_notification_unread_count(db(), (int)$user['id']); } catch (Throwable) { $teacherAnnouncementUnreadCount = 0; $learnerTaskUnreadCount = 0; } endif; ?>
-<?php if ($staffMessagingRole): require_once __DIR__ . '/staff_messaging.php'; try { $staffMessageUnreadCount = staff_messages_unread_count(db(), (int)$user['id']); } catch (Throwable) { $staffMessageUnreadCount = 0; } endif; ?>
+<?php if ($staffMessagingRole): require_once __DIR__ . '/staff_messaging.php'; try { $staffMessageUnreadCount = staff_messages_unread_count(db(), (int)$user['id'], (string)($user['role'] ?? '')); } catch (Throwable) { $staffMessageUnreadCount = 0; } endif; ?>
 <!doctype html>
 <html lang="en">
 <head>
