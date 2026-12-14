@@ -105,6 +105,7 @@ if (filter_var($homeQrBaseUrl, FILTER_VALIDATE_URL) && in_array($homeQrScheme, [
                 <article class="benefit-card benefit-lifelong"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 28V13M16 18c-1-7-5-10-11-10 0 7 4 11 11 11M16 15c1-6 5-9 11-9 0 6-4 10-11 10M16 13V7"/></svg><span>Lifelong Possibilities</span></article>
             </div>
         </div>
+        <a class="workflow-scroll-cue" href="#school-workflow"><span aria-hidden="true">&#8595;</span> Explore the iSchool workflow</a>
     </section>
 
     <button class="mobile-login-launch" type="button" data-home-mobile-login-open aria-controls="home-signin" aria-expanded="false">Get Started <span aria-hidden="true">&#8594;</span></button>
@@ -165,6 +166,178 @@ if (filter_var($homeQrBaseUrl, FILTER_VALIDATE_URL) && in_array($homeQrScheme, [
     </section>
 </main>
 
+<section class="homepage-workflow" id="school-workflow" aria-labelledby="workflow-title" data-homepage-workflow>
+    <div class="homepage-workflow-inner">
+        <header class="workflow-editorial-header">
+            <div class="workflow-editorial-copy">
+                <p class="workflow-eyebrow"><span aria-hidden="true"></span> A closer look at iSchool</p>
+                <h2 id="workflow-title">One school.<br>Every role moves. <mark>Abante Southern Leyte.</mark></h2>
+                <p class="workflow-intro">From setting up a school account to a learner checking today’s work, iSchool connects the people and decisions behind the school day.</p>
+            </div>
+            <aside class="workflow-route-widget" aria-label="Lesson plan review route: teacher submits, subject coordinator is first reviewer, then school head makes the final decision">
+                <div class="route-widget-top"><span>THE REVIEW ROUTE</span><i aria-hidden="true">↗</i></div>
+                <p>Subject coordinator first. School head final.</p>
+                <div class="route-widget-roles"><span>Teacher</span><b aria-hidden="true">→</b><span>Subject coordinator</span><b aria-hidden="true">→</b><span>School head</span></div>
+                <div class="route-widget-progress"><span></span></div>
+                <small>Review, feedback, final decision</small>
+                <i class="route-widget-orbit" aria-hidden="true"></i>
+            </aside>
+        </header>
+
+        <div class="workflow-section-label">
+            <span><i aria-hidden="true"></i> THE SCHOOL WORKFLOW</span>
+            <small>Six connected stages · with separate school paths</small>
+        </div>
+
+        <ol class="workflow-steps" aria-label="Six stages in the iSchool workflow">
+            <li class="workflow-step" data-workflow-reveal>
+                <div class="workflow-step-top"><span class="workflow-number">01</span><span class="workflow-step-mark" aria-hidden="true">↗</span></div>
+                <p class="workflow-kicker">ACCESS &amp; PEOPLE</p>
+                <h3>Set up school access</h3>
+                <p>The portal administrator provisions school-head access. From Staff Accounts, the school head creates the people who will use the school workspace and manages their access.</p>
+                <ul class="workflow-detail-list"><li>Create teacher and subject-coordinator accounts, and separate gate-guard accounts for arrival check-in</li><li>Assign learning areas to subject coordinators so lesson plans enter the correct review queue</li><li>Staff sign in with their temporary password and change it at first sign-in</li></ul>
+                <div class="workflow-roles"><span>Portal admin</span><span>School head</span></div>
+            </li>
+            <li class="workflow-step" data-workflow-reveal>
+                <div class="workflow-step-top"><span class="workflow-number">02</span><span class="workflow-step-mark" aria-hidden="true">↗</span></div>
+                <p class="workflow-kicker">CLASSES &amp; ROSTER</p>
+                <h3>Build the class foundation</h3>
+                <p>Teachers use Class Roster and Subject Setup to organize active learners by school year, grade, section, and learning area.</p>
+                <ul class="workflow-detail-list"><li>Create classes, import their SF1 learner lists, and update active roster records</li><li>Assign the learning areas taught to each class and create learner sign-in access from its roster</li><li>Give learners their LRN and initial password; issue or reissue a personal QR card from Student Accounts</li></ul>
+                <div class="workflow-roles"><span>Teacher</span><span>Learner</span></div>
+            </li>
+            <li class="workflow-step" data-workflow-reveal>
+                <div class="workflow-step-top"><span class="workflow-number">03</span><span class="workflow-step-mark" aria-hidden="true">↗</span></div>
+                <p class="workflow-kicker">PREPARE LEARNING</p>
+                <h3>Plan lessons and class work</h3>
+                <p>Teachers use Lesson Plans, Assignments &amp; Projects, and Learning Resources to prepare instruction and classroom work.</p>
+                <ul class="workflow-detail-list"><li>Generate lesson plans in five formats with subject, grade, competency, and session details; keep editable templates as drafts</li><li>Before submitting a completed plan, declare AI use and confirm authorship</li><li>Create assessments and assignments, share lesson files, review learner submissions, return feedback, and post class announcements</li></ul>
+                <div class="workflow-roles"><span>Teacher</span><span>Classroom</span></div>
+            </li>
+            <li class="workflow-step workflow-step-review" data-workflow-reveal>
+                <div class="workflow-step-top"><span class="workflow-number">04</span><span class="workflow-step-mark" aria-hidden="true">↗</span></div>
+                <p class="workflow-kicker">REVIEW &amp; APPROVAL</p>
+                <h3>Move plans through review</h3>
+                <p>A completed lesson plan enters the review queue for its learning area. The subject coordinator reviews it first; approval moves it to the school head for the final decision.</p>
+                <ul class="workflow-detail-list"><li>The coordinator responsible for the plan’s learning area checks it and its AI-use declaration, then approves it onward or returns it with a revision note</li><li>A returned plan goes back to the teacher to edit and resubmit to coordinator review</li><li>The school head reviews coordinator-approved plans and gives final approval or returns the plan to the teacher</li></ul>
+                <div class="workflow-roles"><span>Teacher</span><span>Subject coordinator</span><span>School head</span></div>
+                <span class="workflow-loop"><span aria-hidden="true">↶</span> Feedback sends the plan back to its author</span>
+            </li>
+            <li class="workflow-step" data-workflow-reveal>
+                <div class="workflow-step-top"><span class="workflow-number">05</span><span class="workflow-step-mark" aria-hidden="true">↗</span></div>
+                <p class="workflow-kicker">TEACH &amp; RECORD</p>
+                <h3>Record learning and attendance</h3>
+                <p>Teachers track topic coverage, assessment results, grades, and class attendance. School heads follow teaching progress and consolidate school attendance in SF4.</p>
+                <ul class="workflow-detail-list"><li>Mark lesson-plan topics as discussed; use approved plans to build a Table of Specifications and enter term-based assessment scores in Class Record</li><li>Use Test Item Analysis to review end-term results by item and competency; keep academic grades separate and prepare internal SF9/SF10 working copies</li><li>Take and finalize scheduled class attendance, or scan learner QR cards against the open session roster</li><li>Gate guards use the same learner QR card for arrival and check-out, with manual attendance available</li></ul>
+                <div class="workflow-roles"><span>Teacher</span><span>Gate guard</span><span>School head</span></div>
+            </li>
+            <li class="workflow-step" data-workflow-reveal>
+                <div class="workflow-step-top"><span class="workflow-number">06</span><span class="workflow-step-mark" aria-hidden="true">↗</span></div>
+                <p class="workflow-kicker">LEARNER EXPERIENCE</p>
+                <h3>Put progress in the learner’s hands</h3>
+                <p>The learner dashboard brings daily streaks, assigned subjects, classroom activity, and upcoming work into a mobile-first home screen.</p>
+                <ul class="workflow-detail-list"><li>Track a daily streak; open assigned subjects and classrooms, modules, assignments, projects, and shared resources</li><li>Review assessment results, academic grades, attendance, and learner reports; show a personal QR card for class or gate attendance</li><li>Read teacher announcements and messages, and see records linked to the learner’s own account</li></ul>
+                <div class="workflow-roles"><span>Learner</span><span>Mobile dashboard</span></div>
+            </li>
+        </ol>
+
+        <section class="workflow-approval-panel" aria-labelledby="approval-route-title" data-workflow-reveal>
+            <div class="approval-panel-copy">
+                <p class="workflow-eyebrow"><span aria-hidden="true"></span> The approval loop</p>
+                <h3 id="approval-route-title">A clear decision at each handoff.</h3>
+                <p>The subject coordinator is the first reviewer for a teacher’s submitted plan. If approved, it moves to the school head for final review. A return includes feedback for the teacher, who revises and resubmits it through the review route.</p>
+                <div class="approval-panel-note"><span aria-hidden="true">↶</span><span><b>Returned for revision</b><small>The teacher updates the plan and resubmits it for coordinator review.</small></span></div>
+            </div>
+            <ol class="approval-route" aria-label="Teacher submits a lesson plan, the subject coordinator reviews first, then the school head makes the final decision">
+                <li><span class="approval-route-number">01</span><b>Teacher submits</b><small>Completed plan + AI-use and authorship confirmations</small></li>
+                <li><span class="approval-route-number">02</span><b>Subject coordinator reviews first</b><small>Approve to school head or return with notes</small></li>
+                <li><span class="approval-route-number">03</span><b>School head reviews last</b><small>Final approval or return for revision</small></li>
+            </ol>
+            <div class="approval-final-state"><span aria-hidden="true">✓</span><span><b>Approved plans</b><small>Ready for teacher export and approved-plan tools</small></span></div>
+        </section>
+
+        <section class="workflow-showcase" aria-labelledby="workflow-showcase-title">
+            <div class="workflow-showcase-heading">
+                <div>
+                    <p class="workflow-eyebrow"><span aria-hidden="true"></span> The real workspaces</p>
+                    <h3 id="workflow-showcase-title">See each role at work.</h3>
+                    <p>These are captures of the iSchool dashboards you shared, arranged to show how each workspace supports the steps above.</p>
+                </div>
+                <span class="workflow-preview-note"><span aria-hidden="true">✳</span> Supplied dashboard views</span>
+            </div>
+
+            <div class="workflow-showcase-grid">
+                <article class="dashboard-preview workflow-dashboard-card workflow-dashboard-card-teacher" aria-labelledby="workflow-teacher-title" data-workflow-reveal>
+                    <header class="workflow-dashboard-heading"><div><p class="workflow-kicker">01 / TEACHER</p><h4 id="workflow-teacher-title">Classroom overview</h4><p>Lesson-plan, assessment, Class Record, and attendance actions with weekly class totals.</p></div><span class="dashboard-role-badge">DESKTOP</span></header>
+                    <figure class="dashboard-shot dashboard-shot-desktop dashboard-shot-teacher">
+                        <img src="assets/images/workflow-previews/teacher-dashboard.png" alt="Teacher dashboard capture showing the classroom tools sidebar, quick actions, lesson and assessment totals, class performance chart, and upcoming schedule." loading="lazy" width="1920" height="1080">
+                        <span class="shot-mask shot-mask-initials" aria-hidden="true">T</span><span class="shot-mask shot-mask-profile" aria-hidden="true">Teacher</span><span class="shot-mask shot-mask-greeting" aria-hidden="true">Welcome back!</span>
+                    </figure>
+                    <div class="dashboard-card-foot"><span>LESSON PLANS</span><span>ASSESSMENTS</span><span>CLASS RECORD</span><span>ATTENDANCE</span></div>
+                </article>
+
+                <article class="dashboard-preview workflow-dashboard-card workflow-dashboard-card-learner" aria-labelledby="workflow-learner-title" data-workflow-reveal>
+                    <header class="workflow-dashboard-heading"><div><p class="workflow-kicker">02 / LEARNER</p><h4 id="workflow-learner-title">Learning, in their hands</h4><p>Daily streak, subjects, upcoming work, and learner navigation.</p></div><span class="dashboard-role-badge">MOBILE</span></header>
+                    <div class="learner-dashboard-stage">
+                        <figure class="dashboard-shot dashboard-shot-mobile">
+                            <img src="assets/images/workflow-previews/learner-mobile-dashboard.png" alt="Learner mobile dashboard capture showing the learner home banner, daily streak, subjects, upcoming work, and Home, Classrooms, Modules, Grades, and Tasks navigation." loading="lazy" width="398" height="859">
+                            <span class="shot-mask shot-mask-learner" aria-hidden="true">Good evening!</span>
+                        </figure>
+                        <aside class="learner-progress-widget" aria-label="Learner workspace preview: subjects, modules, grades, and tasks">
+                            <span class="learner-widget-icon" aria-hidden="true">↗</span><small>LEARNING AT A GLANCE</small><b>One place to keep moving.</b><span class="learner-widget-chips"><i>Subjects</i><i>Tasks</i><i>Grades</i></span>
+                        </aside>
+                    </div>
+                    <p class="dashboard-card-caption">Home · Classrooms · Modules · Grades · Tasks</p>
+                </article>
+
+                <article class="dashboard-preview workflow-dashboard-card workflow-dashboard-card-coordinator" aria-labelledby="workflow-coordinator-title" data-workflow-reveal>
+                    <header class="workflow-dashboard-heading"><div><p class="workflow-kicker">03 / SUBJECT COORDINATOR</p><h4 id="workflow-coordinator-title">Review queue</h4><p>Learning-area lesson-plan reviews, proposal first review, documents, and decision history.</p></div><span class="dashboard-role-badge">DESKTOP</span></header>
+                    <figure class="dashboard-shot dashboard-shot-desktop dashboard-shot-coordinator">
+                        <img src="assets/images/workflow-previews/coordinator-dashboard.png" alt="Subject coordinator dashboard capture showing the review queue actions, waiting and completed review summaries, the approval route, and next action." loading="lazy" width="1920" height="1080">
+                        <span class="shot-mask shot-mask-initials" aria-hidden="true">C</span><span class="shot-mask shot-mask-profile" aria-hidden="true">Coordinator</span><span class="shot-mask shot-mask-greeting" aria-hidden="true">Welcome back!</span>
+                    </figure>
+                    <p class="dashboard-card-caption">Teacher submits → subject coordinator is first reviewer → school head makes the final decision</p>
+                </article>
+
+                <article class="dashboard-preview workflow-dashboard-card workflow-dashboard-card-schoolhead" aria-labelledby="workflow-schoolhead-title" data-workflow-reveal>
+                    <header class="workflow-dashboard-heading"><div><p class="workflow-kicker">04 / SCHOOL HEAD</p><h4 id="workflow-schoolhead-title">School overview</h4><p>Staff and gate-guard accounts, final reviews, teaching progress, SF4, document review, and finance.</p></div><span class="dashboard-role-badge">DESKTOP</span></header>
+                    <figure class="dashboard-shot dashboard-shot-desktop dashboard-shot-schoolhead">
+                        <img src="assets/images/workflow-previews/school-head-dashboard.png" alt="School-head dashboard capture showing staff and school management navigation, proposal and SF4 actions, budget allocation, and topic progress by teacher." loading="lazy" width="1920" height="1080">
+                        <span class="shot-mask shot-mask-initials" aria-hidden="true">H</span><span class="shot-mask shot-mask-profile" aria-hidden="true">School head</span><span class="shot-mask shot-mask-greeting" aria-hidden="true">Welcome back!</span>
+                    </figure>
+                    <p class="dashboard-card-caption">Staff access · final reviews · teaching progress · SF4 · budgets and expenses</p>
+                </article>
+
+                <article class="dashboard-preview workflow-dashboard-card workflow-dashboard-card-gate" aria-labelledby="workflow-gate-title" data-workflow-reveal>
+                    <header class="workflow-dashboard-heading"><div><p class="workflow-kicker">05 / GATE ATTENDANCE</p><h4 id="workflow-gate-title">Arrival check-in</h4><p>Check learners in or out by QR scan, review recent activity, or enter attendance manually.</p></div><span class="dashboard-role-badge">DESKTOP</span></header>
+                    <figure class="dashboard-shot dashboard-shot-desktop dashboard-shot-gate">
+                        <img src="assets/images/workflow-previews/gate-dashboard.png" alt="Gate attendance dashboard capture showing the learner QR scanner, check-in and check-out controls, recent activity, and manual attendance option." loading="lazy" width="1920" height="1080">
+                        <span class="shot-mask shot-mask-gate-user" aria-hidden="true">Gate staff</span>
+                    </figure>
+                    <p class="dashboard-card-caption">Arrival records · check-in / check-out · recent activity · weekly attendance</p>
+                </article>
+            </div>
+            <p class="workflow-privacy-caption"><span aria-hidden="true">✳</span> Dashboard previews keep the original layouts; account names are covered for this public sign-in page.</p>
+        </section>
+
+        <section class="workflow-branches" aria-labelledby="workflow-branches-title">
+            <div class="workflow-branches-heading"><div><p class="workflow-eyebrow"><span aria-hidden="true"></span> Connected paths</p><h3 id="workflow-branches-title">The school has more than one workflow.</h3></div><p>These activities support the core teaching and learner journey while following their own review or daily routine.</p></div>
+            <div class="workflow-branch-grid">
+                <article class="workflow-branch" data-workflow-reveal><span class="branch-index">A</span><div><h4>Teacher’s Program</h4><p>Teachers build a weekly subject load by adding day-and-time slots for teaching, advisory, preparation, or ancillary assignments, with class, learning area, activity, and room details. The school head approves the program or returns it with a review note.</p></div><div class="branch-route"><span>Teacher</span><i aria-hidden="true">→</i><span>School head</span></div></article>
+                <article class="workflow-branch" data-workflow-reveal><span class="branch-index">B</span><div><h4>Research &amp; proposals</h4><p>Teachers draft a research or project proposal, complete its required sections, and attach supporting files. The subject coordinator reviews first and can approve it for school-head review or return it with a note. The school head can endorse, return with a note, or decline it; endorsed work can be tracked through in-progress and completed.</p></div><div class="branch-route"><span>Teacher</span><i aria-hidden="true">→</i><span>Coordinator → school head</span></div></article>
+                <article class="workflow-branch" data-workflow-reveal><span class="branch-index">C</span><div><h4>School communication</h4><p>School heads publish school-wide announcements for active teachers and subject coordinators. Teachers share class announcements with their learners; staff can follow unread updates in the dashboard.</p></div><div class="branch-route"><span>School head</span><i aria-hidden="true">→</i><span>Staff / learners</span></div></article>
+                <article class="workflow-branch" data-workflow-reveal><span class="branch-index">D</span><div><h4>Document submissions</h4><p>Teachers prepare school-work documents and send them to a subject coordinator or directly to the school head. The recipient reviews the submission and marks it as reviewed so the teacher can see that it was received.</p></div><div class="branch-route"><span>Teacher</span><i aria-hidden="true">→</i><span>Coordinator / school head</span></div></article>
+                <article class="workflow-branch" data-workflow-reveal><span class="branch-index">E</span><div><h4>Daily oversight</h4><p>School heads manage staff and gate-guard accounts; complete final lesson-plan, proposal, and teacher-program reviews; monitor teacher-confirmed topic coverage; consolidate monthly SF4 attendance and learner movement; and manage budget allocations and recorded expenses.</p></div><div class="branch-route"><span>School records</span><i aria-hidden="true">→</i><span>School head</span></div></article>
+            </div>
+        </section>
+
+        <div class="workflow-signin-cta">
+            <span class="workflow-cta-icon" aria-hidden="true">↗</span>
+            <span><b>Your school workspace is ready when you are.</b><small>Use the account details provided by your school to sign in.</small></span>
+            <a href="#home-signin">Go to sign in <span aria-hidden="true">↗</span></a>
+        </div>
+    </div>
+</section>
 <aside class="teacher-qr-card" aria-label="Teacher QR attendance access">
     <p class="teacher-qr-eyebrow">TEACHER QR ATTENDANCE</p>
     <div class="teacher-qr-code-wrap">

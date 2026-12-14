@@ -184,6 +184,39 @@
         if (initialHomeUrl.searchParams.get('flow') === 'teacher-qr') setTeacherQrMode(true);
     }
 
+    const workflowSection = document.querySelector('[data-homepage-workflow]');
+    if (workflowSection instanceof HTMLElement) {
+        const hero = document.querySelector('.homepage-layout');
+        let workflowScrollFrame = 0;
+        const syncWorkflowScrollState = () => {
+            workflowScrollFrame = 0;
+            if (!(hero instanceof HTMLElement)) return;
+            const hasScrolledPastHero = hero.getBoundingClientRect().bottom <= window.innerHeight * .92;
+            document.body.classList.toggle('homepage-workflow-scrolled', hasScrolledPastHero);
+        };
+        const scheduleWorkflowScrollState = () => {
+            if (workflowScrollFrame) return;
+            workflowScrollFrame = window.requestAnimationFrame(syncWorkflowScrollState);
+        };
+
+        syncWorkflowScrollState();
+        window.addEventListener('scroll', scheduleWorkflowScrollState, { passive: true });
+        window.addEventListener('resize', scheduleWorkflowScrollState);
+
+        const workflowSteps = document.querySelectorAll('[data-workflow-reveal]');
+        if (workflowSteps.length && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.body.classList.add('has-workflow-motion');
+            const workflowObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: .12, rootMargin: '0px 0px -5% 0px' });
+            workflowSteps.forEach((step) => workflowObserver.observe(step));
+        }
+    }
+
     document.querySelectorAll('[data-home-password-toggle]').forEach((button) => {
         button.addEventListener('click', () => {
             const input = document.getElementById(button.getAttribute('aria-controls') || '');
