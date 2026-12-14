@@ -2601,7 +2601,18 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                     }
                 }
             }
-            $learners = $pdo->query("SELECT u.id, u.full_name, lp.grade_level, lp.section_name FROM users u LEFT JOIN learner_profiles lp ON lp.user_id = u.id WHERE u.role = 'learner' AND u.status = 'active' ORDER BY lp.grade_level, lp.section_name, u.full_name")->fetchAll();
+            $learners = [];
+            $teacherClassRosterTables = $pdo->query("SELECT COUNT(*) FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name IN ('teacher_classes', 'teacher_class_learners')");
+            if ((int)$teacherClassRosterTables->fetchColumn() === 2) {
+                $learnerQuery = $pdo->prepare("SELECT DISTINCT u.id, u.full_name, c.grade_level, c.section_name FROM teacher_classes c JOIN teacher_class_learners cl ON cl.class_id = c.id AND cl.is_active = 1 JOIN users u ON u.id = cl.learner_user_id WHERE c.teacher_id = ? AND u.role = 'learner' AND u.status = 'active' ORDER BY c.grade_level, c.section_name, u.full_name");
+                $learnerQuery->execute([$user['id']]);
+                $learners = $learnerQuery->fetchAll();
+            }
+            if (!$learners && $teacherSubjectSetupReady) {
+                $learnerQuery = $pdo->prepare("SELECT DISTINCT u.id, u.full_name, lp.grade_level, lp.section_name FROM teacher_subjects ts JOIN teacher_subject_sections ss ON ss.subject_id = ts.id JOIN learner_profiles lp ON lp.grade_level = ss.grade_level AND lp.section_name = ss.section_name JOIN users u ON u.id = lp.user_id WHERE ts.teacher_id = ? AND u.role = 'learner' AND u.status = 'active' ORDER BY lp.grade_level, lp.section_name, u.full_name");
+                $learnerQuery->execute([$user['id']]);
+                $learners = $learnerQuery->fetchAll();
+            }
             foreach ($learners as $learner) {
                 $gradeOption = trim((string)($learner['grade_level'] ?? ''));
                 $sectionOption = trim((string)($learner['section_name'] ?? ''));
