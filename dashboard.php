@@ -2690,7 +2690,7 @@ if ($role === 'teacher') include __DIR__ . '/includes/kinder_curriculum_fields_t
                 }
             }
             $q = $pdo->prepare('SELECT COUNT(*) FROM attendance WHERE recorded_by = ? AND attendance_date = ?'); $q->execute([$user['id'], $today]); $todayAttendance = (int)$q->fetchColumn();
-            $q = $pdo->prepare('SELECT (SELECT COUNT(*) FROM assessment_scores s JOIN assessments a ON a.id = s.assessment_id WHERE a.teacher_id = ?) + (SELECT COUNT(*) FROM teacher_score_records r JOIN teacher_score_items i ON i.id = r.score_item_id WHERE i.teacher_id = ?)'); $q->execute([$user['id'], $user['id']]); $recordedScores = (int)$q->fetchColumn();
+            $q = $pdo->prepare('SELECT (SELECT COUNT(*) FROM assessment_scores WHERE recorded_by = ?) + (SELECT COUNT(*) FROM teacher_score_records WHERE recorded_by = ?)'); $q->execute([$user['id'], $user['id']]); $recordedScores = (int)$q->fetchColumn();
             $q = $pdo->prepare('SELECT COUNT(*) FROM academic_grades WHERE recorded_by = ?'); $q->execute([$user['id']]); $recordedGrades = (int)$q->fetchColumn();
             $q = $pdo->prepare('SELECT g.*, u.full_name FROM academic_grades g JOIN users u ON u.id = g.learner_user_id WHERE g.recorded_by = ? ORDER BY g.updated_at DESC LIMIT 15'); $q->execute([$user['id']]); $gradeRecords = $q->fetchAll();
             if ($activeTeacherTool === '') {
