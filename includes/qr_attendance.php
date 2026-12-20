@@ -27,6 +27,38 @@ function qr_attendance_schema_ready(PDO $pdo): bool
     }
 }
 
+function qr_attendance_profile_photo_schema_ready(PDO $pdo): bool
+{
+    static $ready = null;
+    if ($ready !== null) return $ready;
+    try {
+        $check = $pdo->prepare("SELECT COUNT(*) FROM information_schema.columns WHERE table_schema = DATABASE() AND table_name = 'users' AND column_name = 'profile_photo'");
+        $check->execute();
+        return $ready = (int)$check->fetchColumn() === 1;
+    } catch (Throwable) {
+        return $ready = false;
+    }
+}
+
+function qr_attendance_profile_photo_absolute_path(int $learnerId, ?string $relativePath): ?string
+{
+    if ($learnerId < 1 || !$relativePath) return null;
+    $pattern = '~\\Auploads/profile_photos/' . $learnerId . '-[a-z0-9-]+/profile-[a-f0-9]{16}\\.(?:jpg|png|webp)\\z~i';
+    if (preg_match($pattern, $relativePath) !== 1) return null;
+    $uploadRoot = realpath(dirname(__DIR__) . '/uploads/profile_photos');
+    $photoPath = realpath(dirname(__DIR__) . '/' . $relativePath);
+    if ($uploadRoot === false || $photoPath === false || !is_file($photoPath)) return null;
+    $prefix = rtrim($uploadRoot, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+    if (!str_starts_with($photoPath, $prefix)) return null;
+    return $photoPath;
+}
+
+function qr_attendance_profile_photo_url(int $learnerId, ?string $relativePath): string
+{
+    if (!qr_attendance_profile_photo_absolute_path($learnerId, $relativePath)) return '';
+    return tab_url('guard_learner_photo.php?learner_id=' . $learnerId);
+}
+
 function qr_attendance_require_schema(PDO $pdo): void
 {
     if (!qr_attendance_schema_ready($pdo)) {

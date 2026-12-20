@@ -95,12 +95,13 @@ function logout_current_tab(): void
 {
     current_user();
     $tabId = current_tab_id();
-    unset($_SESSION['_tab_users'][$tabId], $_SESSION['_tab_csrf'][$tabId], $_SESSION['_tab_flash'][$tabId], $_SESSION['_tab_sf1_previews'][$tabId], $_SESSION['_tab_sf1_credentials'][$tabId]);
+    unset($_SESSION['_tab_users'][$tabId], $_SESSION['_tab_csrf'][$tabId], $_SESSION['_tab_flash'][$tabId], $_SESSION['_tab_sf1_previews'][$tabId], $_SESSION['_tab_sf1_credentials'][$tabId], $_SESSION['_tab_qr_gate_verification'][$tabId]);
     if (empty($_SESSION['_tab_users'])) unset($_SESSION['_tab_users']);
     if (empty($_SESSION['_tab_csrf'])) unset($_SESSION['_tab_csrf']);
     if (empty($_SESSION['_tab_flash'])) unset($_SESSION['_tab_flash']);
     if (empty($_SESSION['_tab_sf1_previews'])) unset($_SESSION['_tab_sf1_previews']);
     if (empty($_SESSION['_tab_sf1_credentials'])) unset($_SESSION['_tab_sf1_credentials']);
+    if (empty($_SESSION['_tab_qr_gate_verification'])) unset($_SESSION['_tab_qr_gate_verification']);
 }
 
 function app_user_must_change_password_schema_ready(): bool

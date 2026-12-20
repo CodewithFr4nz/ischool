@@ -29,6 +29,7 @@ Options -Indexes
   RewriteRule ^guard_attendance\.php$ pages/guard/attendance.php [END]
   RewriteRule ^verify_guardian_email\.php$ pages/shared/verify_guardian_email.php [END]
   RewriteRule ^qr_attendance_scan\.php$ api/qr/scan.php [END]
+  RewriteRule ^guard_learner_photo\.php$ api/qr/learner_photo.php [END]
   RewriteRule ^teacher_attendance_scan\.php$ api/qr/scan.php [END]
   RewriteRule ^sms_delivery_webhook\.php$ api/webhooks/sms_delivery_webhook.php [END]
   RewriteRule ^(teacher_ilaw_draft|teacher_ilaw_status|teacher_research_proposal_save|teacher_research_proposal_ai|teacher_lesson_presentation_save|teacher_work_video_upload)\.php$ api/teacher/$1.php [END]

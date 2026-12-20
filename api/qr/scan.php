@@ -14,6 +14,12 @@ function qr_scan_reply(int $status, array $data): never
     exit;
 }
 
+function qr_gate_clear_pending_verification(string $tabId): void
+{
+    if (isset($_SESSION['_tab_qr_gate_verification'][$tabId])) unset($_SESSION['_tab_qr_gate_verification'][$tabId]);
+    if (empty($_SESSION['_tab_qr_gate_verification'])) unset($_SESSION['_tab_qr_gate_verification']);
+}
+
 function qr_gate_reply_data(array $learner, array $event, string $movement, bool $duplicate, string $message, string $source = 'qr'): array
 {
     $checkInAt = !empty($event['scanned_at']) ? date('g:i A', strtotime((string)$event['scanned_at'])) : '';
@@ -30,6 +36,7 @@ function qr_gate_reply_data(array $learner, array $event, string $movement, bool
             'gender' => !empty($learner['gender']) ? ucfirst((string)$learner['gender']) : 'Not set',
             'grade' => (string)($learner['grade_level'] ?: 'Grade not set'),
             'section' => (string)($learner['section_name'] ?: 'Section not set'),
+            'photo_url' => qr_attendance_profile_photo_url((int)$learner['id'], isset($learner['profile_photo']) ? (string)$learner['profile_photo'] : null),
         ],
         'check_in_at' => $checkInAt,
         'check_out_at' => $checkOutAt,
@@ -54,11 +61,12 @@ try {
     $mode = (string)($_POST['mode'] ?? '');
     $rawToken = trim((string)($_POST['credential'] ?? ''));
     if ($rawToken !== '' && !preg_match('/\A[A-Za-z0-9_-]{40,48}\z/', $rawToken)) qr_scan_reply(422, ['ok' => false, 'message' => 'That QR code is not a valid learner credential.']);
+    if (in_array($mode, ['gate', 'gate_checkout'], true)) qr_scan_reply(409, ['ok' => false, 'message' => 'Refresh the gate scanner to review the learner photo before recording attendance.']);
     $now = teacher_attendance_now();
     $nowSql = $now->format('Y-m-d H:i:s');
     $attendanceDate = $now->format('Y-m-d');
 
-    if (in_array($mode, ['gate', 'gate_checkout', 'manual_gate', 'manual_gate_checkout'], true)) {
+    if (in_array($mode, ['gate_preview', 'gate_confirm', 'manual_gate', 'manual_gate_checkout'], true)) {
         if (($user['role'] ?? '') !== 'gate_guard') qr_scan_reply(403, ['ok' => false, 'message' => 'Only a gate guard can record school arrivals.']);
         qr_attendance_visit_schema_require($pdo);
         $guardQuery = $pdo->prepare("SELECT id, school_id FROM users WHERE id = ? AND role = 'gate_guard' AND status = 'active' LIMIT 1");
@@ -68,6 +76,8 @@ try {
         if (!$guard || $schoolId === '') qr_scan_reply(403, ['ok' => false, 'message' => 'This guard account is not linked to an active school. Ask the school head to update the account.']);
 
         $manual = str_starts_with($mode, 'manual_gate');
+        $isPreview = $mode === 'gate_preview';
+        $isConfirm = $mode === 'gate_confirm';
         $movement = in_array($mode, ['gate_checkout', 'manual_gate_checkout'], true)
             ? 'check_out'
             : (string)($_POST['movement'] ?? 'check_in');
@@ -78,6 +88,58 @@ try {
 
         if (!$manual && $rawToken === '') qr_scan_reply(422, ['ok' => false, 'message' => $movement === 'check_out' ? 'Scan a learner QR code to check out.' : 'Scan a learner QR code first.']);
 
+        $hasPhotoColumn = qr_attendance_profile_photo_schema_ready($pdo);
+        $photoColumn = $hasPhotoColumn ? ', u.profile_photo' : ', NULL AS profile_photo';
+        $tabId = current_tab_id();
+        $pendingVerification = null;
+        if ($isPreview) {
+            $learnerQuery = $pdo->prepare("SELECT q.id AS credential_id, u.id, u.full_name, u.gender, u.school_id, lp.grade_level, lp.section_name{$photoColumn} FROM learner_qr_credentials q JOIN users u ON u.id = q.learner_user_id JOIN learner_profiles lp ON lp.user_id = u.id WHERE q.credential_hash = ? AND q.revoked_at IS NULL AND u.role = 'learner' AND u.status = 'active' AND u.school_id = ? LIMIT 1");
+            $learnerQuery->execute([hash('sha256', $rawToken), $schoolId]);
+            $learner = $learnerQuery->fetch();
+            if (!$learner) qr_scan_reply(404, ['ok' => false, 'message' => 'This learner QR is invalid, revoked, or belongs to another school.']);
+            $photoUrl = qr_attendance_profile_photo_url((int)$learner['id'], isset($learner['profile_photo']) ? (string)$learner['profile_photo'] : null);
+            $verificationToken = bin2hex(random_bytes(32));
+            if (!isset($_SESSION['_tab_qr_gate_verification']) || !is_array($_SESSION['_tab_qr_gate_verification'])) $_SESSION['_tab_qr_gate_verification'] = [];
+            $_SESSION['_tab_qr_gate_verification'][$tabId] = [
+                'token_hash' => hash('sha256', $verificationToken),
+                'credential_hash' => hash('sha256', $rawToken),
+                'learner_id' => (int)$learner['id'],
+                'school_id' => $schoolId,
+                'movement' => $movement,
+                'photo_hash' => hash('sha256', (string)($learner['profile_photo'] ?? '')),
+                'expires_at' => time() + 120,
+            ];
+            qr_scan_reply(200, [
+                'ok' => true,
+                'preview' => true,
+                'movement' => $movement,
+                'verification_token' => $verificationToken,
+                'message' => 'Compare the learner with the photo before recording attendance.',
+                'learner' => [
+                    'id' => (int)$learner['id'],
+                    'name' => (string)$learner['full_name'],
+                    'gender' => !empty($learner['gender']) ? ucfirst((string)$learner['gender']) : 'Not set',
+                    'grade' => (string)($learner['grade_level'] ?: 'Grade not set'),
+                    'section' => (string)($learner['section_name'] ?: 'Section not set'),
+                    'photo_url' => $photoUrl,
+                ],
+            ]);
+        }
+
+        if ($isConfirm) {
+            $pendingVerification = $_SESSION['_tab_qr_gate_verification'][$tabId] ?? null;
+            $postedVerificationToken = trim((string)($_POST['verification_token'] ?? ''));
+            $validPending = is_array($pendingVerification)
+                && strlen($postedVerificationToken) === 64
+                && (int)($pendingVerification['expires_at'] ?? 0) >= time()
+                && hash_equals((string)($pendingVerification['token_hash'] ?? ''), hash('sha256', $postedVerificationToken))
+                && hash_equals((string)($pendingVerification['credential_hash'] ?? ''), hash('sha256', $rawToken))
+                && (int)($pendingVerification['learner_id'] ?? 0) > 0
+                && (string)($pendingVerification['school_id'] ?? '') === $schoolId
+                && (string)($pendingVerification['movement'] ?? '') === $movement;
+            if (!$validPending) qr_scan_reply(409, ['ok' => false, 'message' => 'This identity check expired. Scan the learner’s QR again to review the current photo.']);
+        }
+
         $pdo->beginTransaction();
         if ($manual) {
             $lrn = trim((string)($_POST['lrn'] ?? ''));
@@ -85,15 +147,27 @@ try {
                 $pdo->rollBack();
                 qr_scan_reply(422, ['ok' => false, 'message' => 'Enter the learner LRN and a reason of at least 8 characters for a manual attendance scan.']);
             }
-            $learnerQuery = $pdo->prepare("SELECT u.id, u.full_name, u.gender, u.school_id, lp.grade_level, lp.section_name FROM users u JOIN learner_profiles lp ON lp.user_id = u.id WHERE u.role = 'learner' AND u.status = 'active' AND u.school_id = ? AND lp.learner_reference = ? LIMIT 1 FOR UPDATE");
+            $learnerQuery = $pdo->prepare("SELECT u.id, u.full_name, u.gender, u.school_id, lp.grade_level, lp.section_name{$photoColumn} FROM users u JOIN learner_profiles lp ON lp.user_id = u.id WHERE u.role = 'learner' AND u.status = 'active' AND u.school_id = ? AND lp.learner_reference = ? LIMIT 1 FOR UPDATE");
             $learnerQuery->execute([$schoolId, $lrn]);
             $learner = $learnerQuery->fetch();
             if (!$learner) { $pdo->rollBack(); qr_scan_reply(404, ['ok' => false, 'message' => 'No active learner in this school matches that LRN.']); }
         } else {
-            $learnerQuery = $pdo->prepare("SELECT q.id AS credential_id, u.id, u.full_name, u.gender, u.school_id, lp.grade_level, lp.section_name FROM learner_qr_credentials q JOIN users u ON u.id = q.learner_user_id JOIN learner_profiles lp ON lp.user_id = u.id WHERE q.credential_hash = ? AND q.revoked_at IS NULL AND u.role = 'learner' AND u.status = 'active' AND u.school_id = ? LIMIT 1 FOR UPDATE");
+            $learnerQuery = $pdo->prepare("SELECT q.id AS credential_id, u.id, u.full_name, u.gender, u.school_id, lp.grade_level, lp.section_name{$photoColumn} FROM learner_qr_credentials q JOIN users u ON u.id = q.learner_user_id JOIN learner_profiles lp ON lp.user_id = u.id WHERE q.credential_hash = ? AND q.revoked_at IS NULL AND u.role = 'learner' AND u.status = 'active' AND u.school_id = ? LIMIT 1 FOR UPDATE");
             $learnerQuery->execute([hash('sha256', $rawToken), $schoolId]);
             $learner = $learnerQuery->fetch();
             if (!$learner) { $pdo->rollBack(); qr_scan_reply(404, ['ok' => false, 'message' => 'This learner QR is invalid, revoked, or belongs to another school.']); }
+            if ($isConfirm) {
+                $currentPhotoHash = hash('sha256', (string)($learner['profile_photo'] ?? ''));
+                $photoPath = qr_attendance_profile_photo_absolute_path((int)$learner['id'], isset($learner['profile_photo']) ? (string)$learner['profile_photo'] : null);
+                if (!$photoPath || !hash_equals((string)($pendingVerification['photo_hash'] ?? ''), $currentPhotoHash)) {
+                    $pdo->rollBack();
+                    qr_scan_reply(409, ['ok' => false, 'message' => 'This learner has no current profile photo to compare. Use the manual attendance process after checking the learner’s school ID.']);
+                }
+                if ((int)$learner['id'] !== (int)$pendingVerification['learner_id']) {
+                    $pdo->rollBack();
+                    qr_scan_reply(409, ['ok' => false, 'message' => 'The learner identity changed. Scan the QR again before recording attendance.']);
+                }
+            }
             $credentialId = (int)$learner['credential_id'];
         }
 
@@ -103,6 +177,7 @@ try {
             $existing = $existingQuery->fetch();
             if ($existing) {
                 $pdo->commit();
+                qr_gate_clear_pending_verification($tabId);
                 qr_scan_reply(200, qr_gate_reply_data($learner, $existing, 'check_in', true, 'Already checked in. Check this learner out before starting another visit.', (string)$existing['source']));
             }
 
@@ -117,6 +192,7 @@ try {
                 $openQuery->execute([(int)$learner['id'], $attendanceDate]);
                 $existing = $openQuery->fetch();
                 if (!$existing) throw $error;
+                qr_gate_clear_pending_verification($tabId);
                 qr_scan_reply(200, qr_gate_reply_data($learner, $existing, 'check_in', true, 'Already checked in. Check this learner out before starting another visit.', (string)$existing['source']));
             }
             $eventId = (int)$pdo->lastInsertId();
@@ -138,6 +214,7 @@ try {
             } catch (Throwable) {
                 // Attendance remains saved if email configuration is unavailable.
             }
+            qr_gate_clear_pending_verification($tabId);
             qr_scan_reply(200, qr_gate_reply_data($learner, $event, 'check_in', false, $source === 'manual' ? 'Manual check-in recorded.' : 'Check-in recorded.', $source));
         }
 
@@ -149,12 +226,17 @@ try {
             $recentQuery = $pdo->prepare('SELECT * FROM gate_attendance_events WHERE learner_user_id = ? AND school_id = ? AND attendance_date = ? AND visit_state = \'closed\' ORDER BY id DESC LIMIT 1');
             $recentQuery->execute([(int)$learner['id'], $schoolId, $attendanceDate]);
             $recent = $recentQuery->fetch();
-            if ($recent) qr_scan_reply(200, qr_gate_reply_data($learner, $recent, 'check_out', true, 'Already checked out today.', (string)($recent['checkout_source'] ?? 'qr')));
+            if ($recent) {
+                qr_gate_clear_pending_verification($tabId);
+                qr_scan_reply(200, qr_gate_reply_data($learner, $recent, 'check_out', true, 'Already checked out today.', (string)($recent['checkout_source'] ?? 'qr')));
+            }
+            qr_gate_clear_pending_verification($tabId);
             qr_scan_reply(409, ['ok' => false, 'message' => 'No active check-in was found for this learner. Record a check-in first.']);
         }
 
         if ((string)$openEvent['school_id'] !== $schoolId) {
             $pdo->commit();
+            qr_gate_clear_pending_verification($tabId);
             qr_scan_reply(409, ['ok' => false, 'message' => 'This learner has an open visit that must be resolved by the school that recorded it.']);
         }
         $checkoutUpdate = $pdo->prepare("UPDATE gate_attendance_events SET visit_state = 'closed', checked_out_at = ?, checked_out_by = ?, checkout_source = ?, checkout_reason = ? WHERE id = ? AND visit_state IN ('open','legacy')");
@@ -163,6 +245,7 @@ try {
         $openEvent['checked_out_at'] = $nowSql;
         $openEvent['checkout_source'] = $source;
         $pdo->commit();
+        qr_gate_clear_pending_verification($tabId);
         qr_scan_reply(200, qr_gate_reply_data($learner, $openEvent, 'check_out', false, $source === 'manual' ? 'Manual check-out recorded.' : 'Check-out recorded.', $source));
     }
 

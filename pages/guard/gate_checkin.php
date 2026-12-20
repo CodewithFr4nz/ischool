@@ -15,12 +15,14 @@ if (!$guard || $guard['status'] !== 'active' || trim((string)$guard['school_id']
     redirect('login.php');
 }
 $schemaReady = qr_attendance_schema_ready($pdo);
+$profilePhotoSchemaReady = qr_attendance_profile_photo_schema_ready($pdo);
 $visitSchemaReady = $schemaReady && qr_attendance_visit_schema_ready($pdo);
 $today = teacher_attendance_now()->format('Y-m-d');
 $qrResultScope = hash('sha256', csrf_token() . '|' . $guard['id'] . '|' . $guard['school_id'] . '|' . $today);
 $arrivals = [];
 if ($visitSchemaReady) {
-    $arrivalQuery = $pdo->prepare("SELECT activity.activity_at, activity.movement, activity.activity_source, u.full_name, lp.grade_level, lp.section_name FROM (SELECT e.scanned_at AS activity_at, 'check_in' AS movement, e.source AS activity_source, e.learner_user_id FROM gate_attendance_events e WHERE e.school_id = ? AND e.attendance_date = ? UNION ALL SELECT e.checked_out_at AS activity_at, 'check_out' AS movement, e.checkout_source AS activity_source, e.learner_user_id FROM gate_attendance_events e WHERE e.school_id = ? AND DATE(e.checked_out_at) = ?) activity JOIN users u ON u.id = activity.learner_user_id LEFT JOIN learner_profiles lp ON lp.user_id = u.id ORDER BY activity.activity_at DESC LIMIT 40");
+    $photoColumn = $profilePhotoSchemaReady ? ', u.profile_photo' : ', NULL AS profile_photo';
+    $arrivalQuery = $pdo->prepare("SELECT activity.activity_at, activity.movement, activity.activity_source, u.id AS learner_user_id, u.full_name, lp.grade_level, lp.section_name{$photoColumn} FROM (SELECT e.scanned_at AS activity_at, 'check_in' AS movement, e.source AS activity_source, e.learner_user_id FROM gate_attendance_events e WHERE e.school_id = ? AND e.attendance_date = ? UNION ALL SELECT e.checked_out_at AS activity_at, 'check_out' AS movement, e.checkout_source AS activity_source, e.learner_user_id FROM gate_attendance_events e WHERE e.school_id = ? AND DATE(e.checked_out_at) = ?) activity JOIN users u ON u.id = activity.learner_user_id LEFT JOIN learner_profiles lp ON lp.user_id = u.id ORDER BY activity.activity_at DESC LIMIT 40");
     $arrivalQuery->execute([(string)$guard['school_id'], $today, (string)$guard['school_id'], $today]);
     $arrivals = $arrivalQuery->fetchAll();
 }
@@ -48,7 +50,7 @@ $pageTitle = 'Gate check-in | DepEd Portal';
     <div class="qr-gate-app-shell">
     <header class="qr-gate-header"><a class="qr-gate-brand" href="<?= e(tab_url('guard_dashboard.php')) ?>"><img src="assets/images/deped-southern-leyte-favicon.svg" alt=""><span><b>DepEd Portal</b><small>GATE ATTENDANCE</small></span></a><nav class="qr-gate-nav" aria-label="Guard pages"><a href="<?= e(tab_url('guard_dashboard.php')) ?>" aria-current="page">Scanner</a><a href="<?= e(tab_url('guard_attendance.php')) ?>">Weekly attendance</a></nav><div class="qr-gate-account"><span><?= e($user['full_name']) ?></span><a href="<?= e(tab_url('logout.php')) ?>">Sign out</a></div></header>
     <main class="qr-gate-main">
-        <div class="qr-gate-intro"><div><p class="eyebrow">SCHOOL ARRIVAL</p><h1>Gate check-in</h1><p class="qr-gate-school"><?= e($schoolName) ?></p><p>Scan a learner’s QR card to record their school arrival.</p></div><div class="qr-gate-date"><b><?= e(teacher_attendance_now()->format('l')) ?></b><span><?= e(teacher_attendance_now()->format('F j, Y')) ?></span></div></div>
+        <div class="qr-gate-intro"><div><p class="eyebrow">SCHOOL ARRIVAL</p><h1>Gate check-in</h1><p class="qr-gate-school"><?= e($schoolName) ?></p><p>Scan the QR card, compare the learner with their account photo, then confirm the visit.</p></div><div class="qr-gate-date"><b><?= e(teacher_attendance_now()->format('l')) ?></b><span><?= e(teacher_attendance_now()->format('F j, Y')) ?></span></div></div>
         <?php if (!$schemaReady): ?>
             <section class="qr-migration-note"><b>QR attendance needs its database migration</b><p>Apply <code>database/migrate_qr_attendance.sql</code> after the teacher attendance and SF1 class migrations, then reload this page.</p></section>
         <?php elseif (!$visitSchemaReady): ?>
@@ -75,12 +77,16 @@ $pageTitle = 'Gate check-in | DepEd Portal';
                             <div class="qr-checkin-symbol" aria-hidden="true">
                                 <svg data-qr-success-icon viewBox="0 0 32 32" fill="none"><path d="m8 16 5 5L24 10" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
                                 <svg data-qr-duplicate-icon viewBox="0 0 32 32" fill="none" hidden><circle cx="16" cy="16" r="10" stroke="currentColor" stroke-width="2.5"/><path d="M16 10v6l4 2" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                <svg data-qr-identity-icon viewBox="0 0 32 32" fill="none" hidden><rect x="4" y="6" width="24" height="20" rx="3" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="14" r="3" stroke="currentColor" stroke-width="2"/><path d="M7.5 22a4.5 4.5 0 0 1 9 0M19 13h5M19 18h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                             </div>
                             <p class="qr-checkin-eyebrow" data-qr-checkin-eyebrow>SCHOOL GATE</p>
                             <h2 id="qr-checkin-title" data-qr-checkin-title tabindex="-1">Check-in successful</h2>
                             <p id="qr-checkin-description" class="qr-checkin-description" data-qr-checkin-description></p>
                             <div class="qr-checkin-learner">
-                                <span class="qr-checkin-avatar" data-qr-checkin-initials aria-hidden="true"></span>
+                                <div class="qr-checkin-photo-stage">
+                                    <img class="qr-checkin-photo" data-qr-checkin-photo alt="" hidden>
+                                    <span class="qr-checkin-avatar" data-qr-checkin-initials aria-hidden="true"></span>
+                                </div>
                                 <h3 data-qr-checkin-name></h3>
                                 <p><?= e($schoolName) ?></p>
                             </div>
@@ -91,16 +97,20 @@ $pageTitle = 'Gate check-in | DepEd Portal';
                             </dl>
                             <div class="qr-checkin-time" data-qr-checkin-panel><span>Check-in time</span><strong data-qr-checkin-time></strong><small>First recorded arrival for this visit.</small></div>
                             <div class="qr-checkin-time qr-checkout-time" data-qr-checkout-panel hidden><span>Check-out time</span><strong data-qr-checkout-time></strong><small data-qr-checkout-note>Departure recorded for this visit.</small></div>
-                            <div class="qr-checkin-actions"><button class="qr-button qr-button-primary" type="button" data-qr-scan-next>Scan next learner <span aria-hidden="true">→</span></button><button class="qr-button qr-button-secondary" type="button" data-qr-checkin-close>Done</button></div>
+                            <p class="qr-identity-instruction" data-qr-identity-instruction hidden>Compare the learner in front of you with this photo before recording attendance.</p>
+                            <p class="qr-identity-loading" data-qr-identity-loading hidden>Loading the learner’s account photo…</p>
+                            <p class="qr-identity-warning" data-qr-identity-warning role="alert" hidden>No current learner photo is available. Use manual attendance only after checking the learner’s school ID.</p>
+                            <p class="qr-identity-error" data-qr-identity-error role="alert" hidden></p>
+                            <div class="qr-checkin-actions"><button class="qr-button qr-button-primary" type="button" data-qr-confirm-identity hidden disabled>Confirm identity &amp; record check-in</button><button class="qr-button qr-button-primary" type="button" data-qr-scan-next>Scan next learner <span aria-hidden="true">→</span></button><button class="qr-button qr-button-secondary" type="button" data-qr-checkin-close>Done</button></div>
                         </div>
                     </dialog>
                     <details class="qr-manual-entry"><summary>Use manual attendance if the QR card is unavailable</summary><form method="post" data-qr-manual-form><?= csrf_field() ?><input type="hidden" name="mode" value="manual_gate"><input type="hidden" name="movement" value="check_in" data-qr-movement><label>Learner LRN<input name="lrn" inputmode="numeric" autocomplete="off" maxlength="40" required></label><label>Reason for manual attendance<textarea name="reason" rows="2" maxlength="500" minlength="8" required placeholder="Explain why this QR scan is unavailable"></textarea></label><button class="qr-button qr-button-secondary" type="submit" data-qr-manual-submit>Record check-in</button></form></details>
                 </section>
                 <section class="qr-arrival-card" aria-labelledby="qr-arrivals-title"><div class="qr-panel-heading"><div><p class="eyebrow">TODAY · <span data-qr-arrival-count><?= count($arrivals) ?></span> SHOWN</p><h2 id="qr-arrivals-title">Recent activity</h2></div><span class="qr-arrival-date"><?= e(teacher_attendance_now()->format('M j')) ?></span></div>
-                    <?php if (!$arrivals): ?><div class="qr-empty-state"><span aria-hidden="true">◷</span><b>No activity yet</b><p>Today’s check-ins and check-outs will appear here.</p></div><?php else: ?><div class="qr-arrival-list" data-qr-arrival-list><?php foreach ($arrivals as $arrival): $isOut = $arrival['movement'] === 'check_out'; ?><article class="qr-arrival-row"><span class="qr-arrival-check<?= $isOut ? ' is-checkout' : '' ?>" aria-hidden="true"><?= $isOut ? '↗' : '✓' ?></span><div class="qr-arrival-person"><b><?= e($arrival['full_name']) ?></b><small><?= e(trim((string)($arrival['grade_level'] ?? 'Grade not set') . ' · Section: ' . (string)($arrival['section_name'] ?? 'Section not set'))) ?></small></div><span class="qr-arrival-time"><?= e(date('g:i A', strtotime((string)$arrival['activity_at']))) ?><small><?= $isOut ? 'Check-out' : 'Check-in' ?> · <?= $arrival['activity_source'] === 'manual' ? 'Manual' : 'QR' ?></small></span></article><?php endforeach; ?></div><?php endif; ?>
+                    <?php if (!$arrivals): ?><div class="qr-empty-state"><span aria-hidden="true">◷</span><b>No activity yet</b><p>Today’s check-ins and check-outs will appear here.</p></div><?php else: ?><div class="qr-arrival-list" data-qr-arrival-list><?php foreach ($arrivals as $arrival): $isOut = $arrival['movement'] === 'check_out'; $arrivalPhoto = qr_attendance_profile_photo_url((int)$arrival['learner_user_id'], isset($arrival['profile_photo']) ? (string)$arrival['profile_photo'] : null); ?><article class="qr-arrival-row"><span class="qr-arrival-check<?= $isOut ? ' is-checkout' : '' ?>" aria-hidden="true"><?= $isOut ? '↗' : '✓' ?></span><div class="qr-arrival-person"><?php if ($arrivalPhoto !== ''): ?><img class="qr-arrival-photo" src="<?= e($arrivalPhoto) ?>" alt="" loading="lazy"><?php else: ?><span class="qr-arrival-photo qr-arrival-photo-fallback" aria-hidden="true"><?= e(initials((string)$arrival['full_name'])) ?></span><?php endif; ?><span class="qr-arrival-copy"><b><?= e($arrival['full_name']) ?></b><small><?= e(trim((string)($arrival['grade_level'] ?? 'Grade not set') . ' · Section: ' . (string)($arrival['section_name'] ?? 'Section not set'))) ?></small></span></div><span class="qr-arrival-time"><?= e(date('g:i A', strtotime((string)$arrival['activity_at']))) ?><small><?= $isOut ? 'Check-out' : 'Check-in' ?> · <?= $arrival['activity_source'] === 'manual' ? 'Manual' : 'QR' ?></small></span></article><?php endforeach; ?></div><?php endif; ?>
                 </section>
             </div>
-            <p class="qr-privacy-note">The scan shows the learner’s name, gender, grade, and section for a quick identity check. Contact details, LRN, and the rest of the SF1 record stay private.</p>
+            <p class="qr-privacy-note">The scan displays the learner’s account photo and basic class details for a visual identity check. Contact details, LRN, and the rest of the SF1 record stay private.</p>
         <?php endif; ?>
     </main>
     </div>
