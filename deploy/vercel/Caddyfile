@@ -53,6 +53,18 @@
 		@coordinator path /subject_coordinator_dashboard.php
 		rewrite @coordinator /pages/coordinator/subject_coordinator_dashboard.php
 
+		@guardDashboard path /guard_dashboard.php
+		rewrite @guardDashboard /pages/guard/gate_checkin.php
+
+		@guardAttendance path /guard_attendance.php
+		rewrite @guardAttendance /pages/guard/attendance.php
+
+		@qrAttendance path /qr_attendance_scan.php /teacher_attendance_scan.php
+		rewrite @qrAttendance /api/qr/scan.php
+
+		@guardLearnerPhoto path /guard_learner_photo.php
+		rewrite @guardLearnerPhoto /api/qr/learner_photo.php
+
 		@smsWebhook path /sms_delivery_webhook.php
 		rewrite @smsWebhook /api/webhooks/sms_delivery_webhook.php
 
