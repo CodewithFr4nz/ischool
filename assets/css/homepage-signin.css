@@ -704,6 +704,34 @@ a { color: inherit; }
 .teacher-qr-card > a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .teacher-qr-mobile-link, .teacher-qr-footer-separator { display: none; }
 .mobile-login-launch { display: none; }
+.home-install { display: none; }
+.home-install-label { white-space: nowrap; }
+.home-install-thumb {
+    position: absolute; top: 4px; right: 4px; width: 44px; height: 44px; display: grid; place-items: center;
+    border: 1px solid rgba(210,216,224,.9); border-radius: 50%; background: linear-gradient(145deg,#fff,#f2f4f6);
+    box-shadow: 0 2px 7px rgba(19,34,52,.22), inset 0 1px 2px #fff;
+}
+.home-install-thumb svg {
+    width: 21px; height: 21px; fill: none; stroke: #7a8797; stroke-width: 1.7;
+    stroke-linecap: round; stroke-linejoin: round;
+}
+.home-install:disabled { cursor: progress; opacity: .72; }
+.home-install-help {
+    width: min(340px, calc(100% - 32px)); margin: auto; padding: 24px;
+    border: 1px solid #bfcee4; border-radius: 18px; background: #fff; color: #15365e;
+}
+.home-install-help::backdrop { background: rgba(10, 23, 44, .5); }
+.home-install-help h2 { margin: 0; font-size: 21px; }
+.home-install-help p { margin: 12px 0 18px; line-height: 1.5; }
+.home-install-help button {
+    min-height: 44px; padding: 0 20px; color: #fff; background: #0b4db6;
+    border: 0; border-radius: 10px; font: inherit; cursor: pointer;
+}
+.home-install:focus-visible, .home-install-help button:focus-visible { outline: 3px solid #4785cb; outline-offset: 3px; }
+:root[data-theme="dark"] .home-install-help { background: #101b2e; color: #e1ecff; border-color: #6680a4; }
+:root[data-theme="dark"] .home-install { --install-ink: #fff; --install-surface: linear-gradient(180deg,#111,#000); --install-border: #fff; }
+:root[data-theme="dark"] .home-install-thumb { border-color: #777; background: linear-gradient(145deg,#343434,#111); box-shadow: 0 2px 7px rgba(0,0,0,.45), inset 0 1px 2px rgba(255,255,255,.3); }
+:root[data-theme="dark"] .home-install-thumb svg { stroke: #d1d7e0; }
 
 .signin-card.is-signin-mode-animating .signin-heading { animation: signinModeArrive .34s cubic-bezier(.2,.7,.25,1) both; }
 .signin-card.is-signin-mode-animating .signin-form { animation: signinModeArrive .38s .035s cubic-bezier(.2,.7,.25,1) both; }
@@ -791,8 +819,22 @@ a { color: inherit; }
 }
 @media (max-width: 620px) {
     /* Keep the original hero position when the form is replaced by the Login entry. */
-    .homepage-layout { padding-top: 72px; align-content: start; }
-    .theme-toggle { top: 12px; right: 14px; width: 156px; height: 44px; }
+    .homepage-layout { padding-top: calc(72px + env(safe-area-inset-top)); align-content: start; }
+    .theme-toggle { top: calc(12px + env(safe-area-inset-top)); right: max(14px, env(safe-area-inset-right)); width: 156px; height: 44px; }
+    .homepage-signin-page:not(.homepage-mobile-login-active) .home-install:not([hidden]) {
+        position: fixed; z-index: 30; top: calc(12px + env(safe-area-inset-top)); left: max(18px, env(safe-area-inset-left));
+        width: min(156px, calc(100vw - 200px)); height: 44px; display: inline-flex;
+        align-items: center; justify-content: flex-start; padding: 0 43px 0 9px;
+        overflow: hidden; border: 1px solid var(--install-border, #d4dce6); border-radius: 999px;
+        color: var(--install-ink, #39475c); background: var(--install-surface, linear-gradient(180deg,#f5f7f9,#e7ebef));
+        box-shadow: inset 0 2px 4px rgba(25,40,58,.15), 0 2px 7px rgba(19,40,70,.08);
+        font: 800 9px Manrope, Arial, sans-serif; letter-spacing: .045em; text-transform: uppercase; cursor: pointer;
+        transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+    }
+    .home-install:hover { box-shadow: inset 0 2px 4px rgba(25,40,58,.13), 0 4px 12px rgba(19,40,70,.15); }
+    .home-install:focus-visible { outline: 3px solid rgba(17,101,220,.48); outline-offset: 4px; }
+    .home-install-thumb { top: 3px; right: 3px; width: 36px; height: 36px; }
+    .home-install-thumb svg { width: 21px; height: 21px; }
     .theme-toggle-label { width: 84px; font-size: 9px; }
     .theme-toggle-light-label { left: 4px; }
     .theme-toggle-dark-label { right: 3px; }
@@ -815,6 +857,10 @@ a { color: inherit; }
     body.homepage-signin-page.homepage-mobile-login-active .homepage-footer-links { display: none; }
 }
 @keyframes mobileSigninArrive { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 360px) {
+    .homepage-signin-page:not(.homepage-mobile-login-active) .home-install:not([hidden]) { left: max(12px, env(safe-area-inset-left)); }
+    .home-install-brand { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
     .signin-card.is-signin-mode-animating .signin-heading,
     .signin-card.is-signin-mode-animating .signin-form,

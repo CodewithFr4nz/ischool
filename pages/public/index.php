@@ -49,15 +49,30 @@ if (filter_var($homeQrBaseUrl, FILTER_VALIDATE_URL) && in_array($homeQrScheme, [
 <meta name="description" content="Connecting schools, communities, and opportunity through school management, teaching, and learner progress tools.">
     <title><?= e($pageTitle) ?></title>
     <link rel="icon" type="image/svg+xml" href="assets/images/deped-southern-leyte-favicon.svg">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/images/ischool-180.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
     <script>try{if(localStorage.getItem('ischool-home-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
     <link rel="stylesheet" href="assets/css/homepage-signin.css?v=<?= filemtime(dirname(__DIR__, 2) . '/assets/css/homepage-signin.css') ?>">
+    <script defer src="assets/js/homepage-install.js?v=<?= filemtime(dirname(__DIR__, 2) . '/assets/js/homepage-install.js') ?>"></script>
     <script defer src="assets/js/vendor/qrcode.js?v=<?= filemtime(dirname(__DIR__, 2) . '/assets/js/vendor/qrcode.js') ?>"></script>
     <script defer src="assets/js/homepage-signin.js?v=<?= filemtime(dirname(__DIR__, 2) . '/assets/js/homepage-signin.js') ?>"></script>
 </head>
 <body class="homepage-signin-page">
+<button class="home-install" id="home-install" type="button" aria-label="Install iSchool App" hidden>
+    <span class="home-install-label">Install <span class="home-install-brand">iSchool </span>App</span>
+    <span class="home-install-thumb" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+    </span>
+</button>
+<dialog class="home-install-help" id="home-install-help" aria-labelledby="home-install-title">
+    <h2 id="home-install-title">Install iSchool App</h2>
+    <p data-install-ios hidden>In Safari, tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</p>
+    <p data-install-android hidden>Open Chrome’s menu and tap <strong>Add to Home screen</strong> or <strong>Install app</strong>. Follow the steps to add iSchool.</p>
+    <form method="dialog"><button type="submit">Close</button></form>
+</dialog>
 <button class="theme-toggle" type="button" data-home-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
     <span class="theme-toggle-label theme-toggle-light-label">LIGHT MODE</span>
     <span class="theme-toggle-label theme-toggle-dark-label">DARK MODE</span>

@@ -7,6 +7,7 @@
 		Referrer-Policy "strict-origin-when-cross-origin"
 		X-Frame-Options "SAMEORIGIN"
 	}
+	header /manifest.webmanifest Content-Type application/manifest+json
 
 	route {
 		# Internal implementation files are reached only through the public URL
