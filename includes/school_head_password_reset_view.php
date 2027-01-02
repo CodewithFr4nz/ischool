@@ -79,14 +79,19 @@ if ($schoolHeadStaffReady && $schoolHeadStaffSchoolId !== '') {
                     <?= csrf_field() ?><input type="hidden" name="action" value="create_school_staff_account">
                     <div class="form-row"><label>Full name<input name="full_name" maxlength="120" required autocomplete="name"></label><label>Email address<input name="email" type="email" maxlength="190" required autocomplete="email"></label></div>
                     <div class="form-row"><label>Role<select name="role" required><option value="teacher">Teacher</option><option value="subject_coordinator">Subject coordinator</option></select></label><label>Gender<select name="gender" required><option value="">Choose gender</option><option value="female">Female</option><option value="male">Male</option></select></label></div>
-                    <label>Coordinator subjects <span class="optional">Required for subject coordinators</span>
-                        <select name="subject_names[]" class="school-head-staff-subject-select" multiple size="6"<?= !$schoolHeadStaffCatalog ? ' disabled' : '' ?>>
-                            <?php foreach ($schoolHeadStaffCatalog as $subjectName): $assignedCount = count($schoolHeadStaffSubjectAssignments[$subjectName] ?? []); ?>
-                                <option value="<?= e($subjectName) ?>"><?= e($subjectName) ?><?= $assignedCount ? ' · ' . $assignedCount . ' assigned' : '' ?></option>
-                            <?php endforeach; ?>
-                        </select>
-                        <small class="field-hint">Use Ctrl or Command to choose multiple subjects. Existing coordinators may share any subject.</small>
-                    </label>
+                    <fieldset class="school-head-coordinator-subject-picker"<?= !$schoolHeadStaffCatalog ? ' disabled' : '' ?>>
+                        <legend>Subjects this coordinator handles <span class="optional">Required for subject coordinators</span></legend>
+                        <?php if ($schoolHeadStaffCatalog): ?>
+                            <div class="school-head-coordinator-subject-options">
+                                <?php foreach ($schoolHeadStaffCatalog as $subjectName): $assignedCount = count($schoolHeadStaffSubjectAssignments[$subjectName] ?? []); ?>
+                                    <label class="school-head-coordinator-subject-option"><input type="checkbox" name="subject_names[]" value="<?= e($subjectName) ?>"><span><?= e($subjectName) ?></span><?php if ($assignedCount): ?><small><?= $assignedCount ?> assigned</small><?php endif; ?></label>
+                                <?php endforeach; ?>
+                            </div>
+                            <small class="field-hint">Select every subject this coordinator will review. One coordinator can handle several subjects, and a subject can be shared by multiple coordinators.</small>
+                        <?php else: ?>
+                            <small class="field-hint">Add subjects at your school first, then choose the subjects this coordinator will handle.</small>
+                        <?php endif; ?>
+                    </fieldset>
                     <button class="button button-primary" type="submit">Create account</button>
                 </form>
             </section>
@@ -110,9 +115,17 @@ if ($schoolHeadStaffReady && $schoolHeadStaffSchoolId !== '') {
                                         <?php if ($account['subjects']): ?><small class="table-subtitle"><?= e(implode(', ', $account['subjects'])) ?></small><?php else: ?><small class="table-subtitle">No subjects assigned</small><?php endif; ?>
                                         <form method="post" class="school-head-coordinator-subject-form">
                                             <?= csrf_field() ?><input type="hidden" name="action" value="save_coordinator_subjects"><input type="hidden" name="target_user_id" value="<?= (int)$account['id'] ?>">
-                                            <select name="subject_names[]" multiple size="4" aria-label="Subjects assigned to <?= e($account['full_name']) ?>">
-                                                <?php foreach ($schoolHeadStaffCatalog as $subjectName): ?><option value="<?= e($subjectName) ?>"<?= in_array($subjectName, $account['subjects'], true) ? ' selected' : '' ?>><?= e($subjectName) ?></option><?php endforeach; ?>
-                                            </select>
+                                            <fieldset class="school-head-coordinator-subject-picker is-compact"<?= !$schoolHeadStaffCatalog ? ' disabled' : '' ?>>
+                                                <legend>Subjects handled by <?= e($account['full_name']) ?></legend>
+                                                <?php if ($schoolHeadStaffCatalog): ?>
+                                                    <div class="school-head-coordinator-subject-options">
+                                                        <?php foreach ($schoolHeadStaffCatalog as $subjectName): ?><label class="school-head-coordinator-subject-option"><input type="checkbox" name="subject_names[]" value="<?= e($subjectName) ?>"<?= in_array($subjectName, $account['subjects'], true) ? ' checked' : '' ?>><span><?= e($subjectName) ?></span></label><?php endforeach; ?>
+                                                    </div>
+                                                    <small class="field-hint">Check all subjects this coordinator should review.</small>
+                                                <?php else: ?>
+                                                    <small class="field-hint">Add a school subject above before assigning subjects.</small>
+                                                <?php endif; ?>
+                                            </fieldset>
                                             <button class="button button-quiet" type="submit">Save subjects</button>
                                         </form>
                                     <?php endif; ?>

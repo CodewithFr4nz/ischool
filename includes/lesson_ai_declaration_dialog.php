@@ -7,7 +7,7 @@
             </div>
             <button class="lesson-ai-dialog-close" type="button" data-lesson-ai-cancel aria-label="Close declaration">&times;</button>
         </div>
-        <p id="lesson-ai-dialog-description">This plan will be locked and sent to your subject coordinator for review. In line with DepEd Orders No. 003 and 016, s. 2026, declare how AI was used. By submitting, you confirm the core decisions (objectives, learning experience, and assessment) are yours and that you reviewed all AI-assisted output.</p>
+        <p id="lesson-ai-dialog-description">This plan will be locked and sent to your subject coordinator for review. In line with DepEd Orders No. 003 and 016, s. 2026, declare whether AI was used and, if so, how. Confirm that the plan’s core decisions are yours and that you reviewed the completed plan.</p>
         <div class="lesson-ai-dialog-fields">
             <label class="lesson-ai-dialog-field" for="lesson-ai-use-category">
                 <span>AI use declaration <span aria-hidden="true">*</span></span>
@@ -26,7 +26,7 @@
             </label>
             <label class="lesson-ai-dialog-attestation">
                 <input type="checkbox" data-lesson-ai-attested required>
-                <span>I confirm the plan’s core decisions are mine and I reviewed all AI-assisted output.</span>
+                <span data-lesson-ai-attestation-text>I confirm the plan’s core decisions are mine and I reviewed the completed plan.</span>
             </label>
         </div>
         <div class="lesson-ai-dialog-actions">

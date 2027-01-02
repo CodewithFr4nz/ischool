@@ -57,7 +57,6 @@ $bodyClass = trim($dashboardBodyClass . ($isLearnerDashboardShell && $currentPag
     <?php if ($isLearnerDashboardShell && $currentPage === 'dashboard.php'): ?><link rel="stylesheet" href="assets/css/learner-home-mobile.css?v=<?= filemtime(__DIR__ . '/../assets/css/learner-home-mobile.css') ?>"><?php endif; ?>
     <?php if ($isLearnerDashboardShell && $currentPage === 'learner_streak.php'): ?><link rel="stylesheet" href="assets/css/learner-streak.css?v=<?= filemtime(__DIR__ . '/../assets/css/learner-streak.css') ?>"><?php endif; ?>
     <?php if ($isLearnerDashboardShell && in_array($currentPage, ['dashboard.php', 'learner_streak.php'], true)): ?><link rel="stylesheet" href="assets/css/learner-daily-quest.css?v=<?= filemtime(__DIR__ . '/../assets/css/learner-daily-quest.css') ?>"><?php endif; ?>
-    <?php if ($isTeacherHeader): ?><link rel="stylesheet" href="assets/css/teacher-presentation-background.css?v=<?= filemtime(__DIR__ . '/../assets/css/teacher-presentation-background.css') ?>"><?php endif; ?>
     <?php if ((defined('ISCHOOL_TEACHER_TOOL_PAGE') && in_array(constant('ISCHOOL_TEACHER_TOOL_PAGE'), ['research-projects', 'school-documents', 'school-work-documents'], true)) || (defined('ISCHOOL_SCHOOL_HEAD_PAGE') && in_array(constant('ISCHOOL_SCHOOL_HEAD_PAGE'), ['research-proposals', 'document-submissions'], true)) || ($isSchoolHeadDashboardShell && $currentPage === 'account_settings.php') || in_array($currentPage, ['subject_coordinator_dashboard.php', 'learner_shared_resources.php'], true)): ?><link rel="stylesheet" href="assets/css/teacher-research-projects.css?v=<?= filemtime(__DIR__ . '/../assets/css/teacher-research-projects.css') ?>"><?php endif; ?>
     <?php if ((defined('ISCHOOL_TEACHER_TOOL_PAGE') && constant('ISCHOOL_TEACHER_TOOL_PAGE') === 'classroom-tasks') || in_array($currentPage, ['learner_assignment.php', 'learner_assignments.php'], true)): ?><link rel="stylesheet" href="assets/css/classroom-tasks.css?v=<?= filemtime(__DIR__ . '/../assets/css/classroom-tasks.css') ?>"><?php endif; ?>
     <?php if ($isTeacherWorkResourceComposer || in_array($currentPage, ['learner_assignment.php', 'learner_assessment.php'], true)): ?><link rel="stylesheet" href="assets/css/teacher-work-video.css?v=<?= filemtime(__DIR__ . '/../assets/css/teacher-work-video.css') ?>"><?php endif; ?>
@@ -65,7 +64,6 @@ $bodyClass = trim($dashboardBodyClass . ($isLearnerDashboardShell && $currentPag
     <?php if ($isTeacherWorkResourceComposer): ?><script defer src="assets/js/teacher-work-video-upload.js?v=<?= filemtime(__DIR__ . '/../assets/js/teacher-work-video-upload.js') ?>"></script><?php endif; ?>
     <?php if ($isMascotDashboardShell): ?><link rel="stylesheet" href="Dashboards/mascot.css?v=<?= filemtime(__DIR__ . '/../Dashboards/mascot.css') ?>"><?php endif; ?>
     <?php if ($currentPage === 'account_settings.php'): ?><link rel="stylesheet" href="assets/css/account-settings.css?v=<?= filemtime(__DIR__ . '/../assets/css/account-settings.css') ?>"><?php endif; ?>
-    <?php if ($isTeacherHeader): ?><link rel="stylesheet" href="assets/css/teacher-ai.css?v=<?= filemtime(__DIR__ . '/../assets/css/teacher-ai.css') ?>"><?php endif; ?>
     <?php if (in_array($currentPage, ['teacher_announcements.php', 'learner_announcements.php'], true) || ($currentPage === 'dashboard.php' && ($user['role'] ?? '') === 'learner') || ($isClassAnnouncementsView && $isTeacherHeader)): ?><link rel="stylesheet" href="assets/css/teacher-announcements.css?v=<?= filemtime(__DIR__ . '/../assets/css/teacher-announcements.css') ?>"><?php endif; ?>
     <?php if ($isTeacherHeader): ?><link rel="stylesheet" href="assets/css/teacher-sf1-classes.css?v=<?= filemtime(__DIR__ . '/../assets/css/teacher-sf1-classes.css') ?>"><?php endif; ?>
     <?php if (($isTeacherHeader && ($currentPage === 'dashboard.php' || (defined('ISCHOOL_TEACHER_TOOL_PAGE') && constant('ISCHOOL_TEACHER_TOOL_PAGE') === 'topic-progress'))) || ($isSchoolHeadDashboardShell && ($currentPage === 'dashboard.php' || (defined('ISCHOOL_SCHOOL_HEAD_PAGE') && constant('ISCHOOL_SCHOOL_HEAD_PAGE') === 'teaching-progress')))): ?><link rel="stylesheet" href="assets/css/topic-progress.css?v=<?= filemtime(__DIR__ . '/../assets/css/topic-progress.css') ?>"><?php endif; ?>
@@ -97,8 +95,6 @@ $bodyClass = trim($dashboardBodyClass . ($isLearnerDashboardShell && $currentPag
     <?php if ($isLearnerDashboardShell && $currentPage === 'learner_streak.php'): ?><script defer src="assets/js/learner-daily-quest.js?v=<?= filemtime(__DIR__ . '/../assets/js/learner-daily-quest.js') ?>"></script><?php endif; ?>
     <?php if ($isPublicHome): ?><script defer src="assets/js/public-portals.js?v=<?= filemtime(__DIR__ . '/../assets/js/public-portals.js') ?>"></script><script defer src="assets/js/public-home-mobile-reference.js?v=<?= filemtime(__DIR__ . '/../assets/js/public-home-mobile-reference.js') ?>"></script><?php endif; ?>
     <?php if ($isSchoolHeadDashboardShell && defined('ISCHOOL_SCHOOL_HEAD_PAGE') && constant('ISCHOOL_SCHOOL_HEAD_PAGE') === 'sf4'): ?><script defer src="assets/js/school-head-sf4.js?v=<?= filemtime(__DIR__ . '/../assets/js/school-head-sf4.js') ?>"></script><?php endif; ?>
-    <?php if ($isTeacherHeader): ?><script defer src="assets/js/teacher-presentation-background.js?v=<?= filemtime(__DIR__ . '/../assets/js/teacher-presentation-background.js') ?>"></script><?php endif; ?>
-    <?php if ($isTeacherHeader): ?><script defer src="assets/js/teacher-ai.js?v=<?= filemtime(__DIR__ . '/../assets/js/teacher-ai.js') ?>"></script><?php endif; ?>
     <?php if ($isMascotDashboardShell): ?><script defer src="Dashboards/mascot.js?v=<?= filemtime(__DIR__ . '/../Dashboards/mascot.js') ?>"></script><?php endif; ?>
     <?php if ($isTeacherHeader && ($currentPage === 'teacher_sf1_import.php' || (defined('ISCHOOL_TEACHER_TOOL_PAGE') && constant('ISCHOOL_TEACHER_TOOL_PAGE') === 'sf1-import'))): ?><script defer src="assets/js/teacher-sf1-classes.js?v=<?= filemtime(__DIR__ . '/../assets/js/teacher-sf1-classes.js') ?>"></script><?php endif; ?>
     <?php if ($isDashboardShell): ?><script defer src="assets/js/teacher-dashboard.js?v=<?= filemtime(__DIR__ . '/../assets/js/teacher-dashboard.js') ?>"></script><?php endif; ?>
@@ -110,9 +106,9 @@ $bodyClass = trim($dashboardBodyClass . ($isLearnerDashboardShell && $currentPag
     <?php if ($isStaffMessagesPage): ?><script defer src="assets/js/staff-message-contacts.js?v=<?= filemtime(__DIR__ . '/../assets/js/staff-message-contacts.js') ?>"></script><?php endif; ?>
     <?php if ($isTeacherHeader): ?><script defer src="assets/js/lesson-ai-declaration.js?v=<?= filemtime(__DIR__ . '/../assets/js/lesson-ai-declaration.js') ?>"></script><?php endif; ?>
     <?php if ($isTeacherHeader): ?><script defer src="assets/js/ilaw-word-document.js?v=<?= filemtime(__DIR__ . '/../assets/js/ilaw-word-document.js') ?>"></script><script defer src="assets/js/ilaw-word-download.js?v=<?= filemtime(__DIR__ . '/../assets/js/ilaw-word-download.js') ?>"></script><?php endif; ?>
-    <?php if ($isTeacherHeader && defined('ISCHOOL_TEACHER_TOOL_PAGE') && constant('ISCHOOL_TEACHER_TOOL_PAGE') === 'lesson-plans'): ?><script defer src="assets/js/ilaw-word-list-import.js?v=<?= filemtime(__DIR__ . '/../assets/js/ilaw-word-list-import.js') ?>"></script><script defer src="assets/js/ilaw-lesson-planner.js?v=<?= filemtime(__DIR__ . '/../assets/js/ilaw-lesson-planner.js') ?>"></script><?php endif; ?>
+    <?php if ($isTeacherHeader && defined('ISCHOOL_TEACHER_TOOL_PAGE') && constant('ISCHOOL_TEACHER_TOOL_PAGE') === 'lesson-plans'): ?><script defer src="assets/js/ilaw-word-list-import.js?v=<?= filemtime(__DIR__ . '/../assets/js/ilaw-word-list-import.js') ?>"></script><script defer src="assets/js/teacher-guided.js?v=<?= filemtime(__DIR__ . '/../assets/js/teacher-guided.js') ?>"></script><script defer src="assets/js/ilaw-lesson-planner.js?v=<?= filemtime(__DIR__ . '/../assets/js/ilaw-lesson-planner.js') ?>"></script><?php endif; ?>
     <?php if ($isTeacherHeader && defined('ISCHOOL_TEACHER_TOOL_PAGE') && constant('ISCHOOL_TEACHER_TOOL_PAGE') === 'lesson-plans'): ?><script defer src="assets/js/ilaw-plan-details-modal.js?v=<?= filemtime(__DIR__ . '/../assets/js/ilaw-plan-details-modal.js') ?>"></script><?php endif; ?>
-    <?php if ($isTeacherHeader && in_array($currentPage, ['teacher_lesson_tos.php', 'teacher_lesson_presentation.php'], true)): ?><script defer src="assets/js/approved-lesson-tools.js?v=<?= filemtime(__DIR__ . '/../assets/js/approved-lesson-tools.js') ?>"></script><?php endif; ?>
+    <?php if ($isTeacherHeader && $currentPage === 'teacher_lesson_tos.php'): ?><script defer src="assets/js/approved-lesson-tools.js?v=<?= filemtime(__DIR__ . '/../assets/js/approved-lesson-tools.js') ?>"></script><?php endif; ?>
     <?php if ($isTeacherHeader && defined('ISCHOOL_TEACHER_TOOL_PAGE') && constant('ISCHOOL_TEACHER_TOOL_PAGE') === 'tos'): ?><script defer src="assets/js/term-tos-builder.js?v=<?= filemtime(__DIR__ . '/../assets/js/term-tos-builder.js') ?>"></script><?php endif; ?>
     <?php if ($isTeacherHeader && defined('ISCHOOL_TEACHER_TOOL_PAGE') && in_array(constant('ISCHOOL_TEACHER_TOOL_PAGE'), ['tos', 'classroom-tasks'], true)): ?><script defer src="assets/js/teacher-assessment-builder.js?v=<?= filemtime(__DIR__ . '/../assets/js/teacher-assessment-builder.js') ?>"></script><?php endif; ?>
 </head>
@@ -140,16 +136,4 @@ $bodyClass = trim($dashboardBodyClass . ($isLearnerDashboardShell && $currentPag
         </div>
     </div>
 </header>
-<?php if ($isTeacherHeader): ?>
-<aside class="presentation-background-toast" data-pres-background-toast data-user-id="<?= e((string)$user['id']) ?>" data-open-url="<?= e(tab_url('teacher_lesson_presentation.php')) ?>" hidden aria-live="polite" aria-atomic="true">
-    <span class="presentation-background-mark" aria-hidden="true">✦</span>
-    <div class="presentation-background-copy">
-        <p class="eyebrow">SLIDE DECK GENERATION</p>
-        <b data-pres-background-title>Generating presentation</b>
-        <p data-pres-background-detail>Your selected AI model is preparing the storyboard in the background.</p>
-    </div>
-    <a class="button button-primary presentation-background-open" data-pres-background-open hidden href="teacher_lesson_presentation.php">Review slide deck</a>
-    <button class="presentation-background-close" type="button" data-pres-background-close aria-label="Dismiss slide generation status">×</button>
-</aside>
-<?php endif; ?>
 <?php if ($isMascotDashboardShell): require_once __DIR__ . '/../Dashboards/_mascot.php'; render_deped_mascot_assistant($user, current_tab_id()); endif; ?>

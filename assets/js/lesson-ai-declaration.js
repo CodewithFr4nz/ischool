@@ -17,9 +17,11 @@
   const detailsWrap = dialog.querySelector('[data-lesson-ai-details-wrap]');
   const details = dialog.querySelector('[data-lesson-ai-details]');
   const attested = dialog.querySelector('[data-lesson-ai-attested]');
+  const attestationText = dialog.querySelector('[data-lesson-ai-attestation-text]');
   const confirmButton = dialog.querySelector('[data-lesson-ai-confirm]');
   if (!(category instanceof HTMLSelectElement) || !(detailsWrap instanceof HTMLElement)
     || !(details instanceof HTMLTextAreaElement) || !(attested instanceof HTMLInputElement)
+    || !(attestationText instanceof HTMLElement)
     || !(confirmButton instanceof HTMLButtonElement)) return;
 
   let activeForm = null;
@@ -28,6 +30,11 @@
     detailsWrap.hidden = !needsDetails;
     details.required = needsDetails;
     if (!needsDetails) details.value = '';
+    attestationText.textContent = category.value === 'no_ai'
+      ? 'I confirm the plan’s core decisions are mine and no AI was used to create or edit this plan.'
+      : needsDetails
+        ? 'I confirm the plan’s core decisions are mine and I reviewed all AI-assisted output.'
+        : 'I confirm the plan’s core decisions are mine and I reviewed the completed plan.';
   };
 
   const resetDialog = () => {

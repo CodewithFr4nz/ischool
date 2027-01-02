@@ -48,88 +48,6 @@
   const proposalTitle = proposalDialog?.querySelector('#proposal-form-title');
   const researchFields = proposalForm?.querySelector('[data-research-fields]');
   const projectFields = proposalForm?.querySelector('[data-project-fields]');
-  const proposalAiButton = proposalForm?.querySelector('[data-proposal-ai-draft]');
-  const proposalAiStatus = proposalForm?.querySelector('[data-proposal-ai-status]');
-  const aiText = (prompt, schema) => window.iSchoolAI.generateJson(root, prompt, schema);
-
-    proposalAiButton?.addEventListener('click', async () => {
-    if (!proposalForm || proposalAiButton.disabled) return;
-    const aiChoice = window.iSchoolAI?.getChoice(root);
-    if (!aiChoice?.provider || !aiChoice?.model) {
-      if (proposalAiStatus) proposalAiStatus.textContent = 'Connect and test an AI provider in AI Connections, then choose an available model.';
-      return;
-    }
-    const value = (name) => String(proposalForm.elements.namedItem(name)?.value || '').trim();
-    const type = value('proposal_type') === 'project' ? 'project' : 'research';
-    const title = value('title');
-    if (!title) {
-      if (proposalAiStatus) proposalAiStatus.textContent = 'Add a working title before asking the selected model to draft the proposal.';
-      proposalForm.elements.namedItem('title')?.focus();
-      return;
-    }
-
-    const fields = type === 'research'
-      ? ['summary', 'problem_statement', 'objectives', 'methodology']
-      : ['summary', 'problem_statement', 'objectives', 'work_plan'];
-    const blankFields = fields.filter((name) => !value(name));
-    if (!blankFields.length) {
-      if (proposalAiStatus) proposalAiStatus.textContent = 'All draftable fields already contain text. Clear a field if you want the selected model to draft it.';
-      return;
-    }
-
-    const schema = {
-      type: 'object',
-      properties: {
-        summary: { type: 'string' },
-        problem_statement: { type: 'string' },
-        objectives: { type: 'string' },
-        methodology: { type: 'string' },
-        work_plan: { type: 'string' },
-      },
-      required: ['summary', 'problem_statement', 'objectives', 'methodology', 'work_plan'],
-    };
-    const context = {
-      type: type === 'research' ? 'teacher research proposal' : 'SIP/AIP-linked school project proposal',
-      title,
-      overview: value('summary'),
-      needOrProblem: value('problem_statement'),
-      objectives: value('objectives'),
-      researchCategory: value('research_type'),
-      researchTheme: value('research_theme'),
-      methodAndParticipants: value('methodology'),
-      schoolPriority: value('project_priority'),
-      workPlanAndTimeline: value('work_plan'),
-      fundingSource: value('funding_source'),
-    };
-    const prompt = `Help a DepEd teacher develop a ${context.type}. Return concise, editable draft text for each requested field. Use only facts and evidence supplied in the teacher's notes. Do not invent local statistics, study results, citations, budgets, dates, participant identities, school approvals, or policy requirements. If required evidence or a decision is missing, write a clear bracketed placeholder such as [teacher to add local evidence] instead of guessing. Keep the wording respectful, feasible, and suitable for a school review draft. Do not include learner names, LRNs, individual scores, or sensitive data. Existing text is context and must not be rewritten. Requested empty fields: ${blankFields.join(', ')}. Teacher context: ${JSON.stringify(context)}`;
-
-    proposalAiButton.disabled = true;
-    if (proposalAiStatus) proposalAiStatus.textContent = 'Drafting the empty fields with your selected AI model…';
-    try {
-      const draft = await aiText(prompt, schema);
-      const labels = {
-        summary: 'overview', problem_statement: 'problem statement', objectives: 'objectives',
-        methodology: 'method and participants', work_plan: 'work plan',
-      };
-      const inserted = [];
-      blankFields.forEach((name) => {
-        const field = proposalForm.elements.namedItem(name);
-        const text = String(draft?.[name] || '').trim();
-        if (field && text && !String(field.value || '').trim()) {
-          field.value = text;
-          field.dispatchEvent(new Event('input', { bubbles: true }));
-          inserted.push(labels[name] || name);
-        }
-      });
-      if (!inserted.length) throw new Error('The selected AI model returned empty text for the requested fields. Try again with more context.');
-      if (proposalAiStatus) proposalAiStatus.textContent = `Drafted ${inserted.join(', ')}. Review every statement, replace placeholders with evidence, and add references before submitting.`;
-    } catch (error) {
-      if (proposalAiStatus) proposalAiStatus.textContent = error?.message || 'The selected AI model could not draft the proposal. Check the connection and try again.';
-    } finally {
-      proposalAiButton.disabled = false;
-    }
-  });
-
   const updateProposalFields = () => {
     if (!proposalTypeSelect || !researchFields || !projectFields) return;
     const isResearch = proposalTypeSelect.value === 'research';
@@ -274,37 +192,30 @@
     if (documentPreviewTitle) documentPreviewTitle.textContent = generatedTitle.value.trim() || generatedType?.value || 'School document';
   });
 
-  generateDocumentButton?.addEventListener('click', async () => {
+  generateDocumentButton?.addEventListener('click', () => {
     const title = generatedTitle?.value.trim() || '';
     const context = generatedContext?.value.trim() || '';
     const notes = generatedNotes?.value.trim() || '';
-    const aiChoice = window.iSchoolAI?.getChoice(root);
-    if (!aiChoice?.provider || !aiChoice?.model) {
-      if (documentStatus) documentStatus.textContent = 'Connect and test an AI provider in AI Connections, then choose an available model.';
+    if (!title) {
+      if (documentStatus) documentStatus.textContent = 'Enter a working title first.';
+      generatedTitle?.focus();
       return;
     }
-    if (!title || (!context && !notes)) {
-      if (documentStatus) documentStatus.textContent = 'Enter a title and some verified context or details before drafting.';
-      (title ? generatedContext : generatedTitle)?.focus();
-      return;
-    }
-    const schema = { type: 'object', properties: { document_text: { type: 'string' } }, required: ['document_text'] };
-    const prompt = `Draft a concise, editable ${generatedType?.value || 'school document'} for a DepEd teacher. Use only details supplied below. Do not invent dates, people, results, approvals, citations, policy requirements, budgets, or learner details. If a critical fact is missing, insert a short bracketed placeholder for the teacher to complete. Use a clear title and useful section headings in plain text. Do not include learner names, LRNs, individual scores, or sensitive personal information. This is an internal draft and must not be presented as an official DepEd form or approved policy. Title: ${title}\nPurpose and context: ${context}\nVerified details to include: ${notes}`;
-    generateDocumentButton.disabled = true;
-    if (documentStatus) documentStatus.textContent = 'Drafting the document with your selected AI model…';
-    try {
-      const draft = await aiText(prompt, schema);
-      const text = String(draft?.document_text || '').trim();
-      if (!text) throw new Error('The selected AI model returned an empty draft. Add more details and try again.');
-      setGeneratedDocument(text);
-      if (documentStatus) documentStatus.textContent = 'Draft ready. Review every detail and replace placeholders before sharing or using it.';
-    } catch (error) {
-      if (documentStatus) documentStatus.textContent = error?.message || 'The selected AI model could not draft the document. Check the connection and try again.';
-    } finally {
-      generateDocumentButton.disabled = false;
-    }
+    const type = generatedType?.value || 'School document';
+    const sections = {
+      'School memorandum': ['To / From / Date', '[Teacher to complete recipient, sender, and date]', 'Subject', title, 'Purpose and context', context || '[Teacher to add verified purpose and context]', 'Details and requested action', notes || '[Teacher to add verified details and requested action]', 'Prepared by / review', '[Teacher to complete name, role, and review details]'],
+      'Narrative report': ['Activity and context', context || '[Teacher to add verified activity and context]', 'Verified details', notes || '[Teacher to add dates, actions, participants by group, and evidence]', 'Results and next steps', '[Teacher to record verified results and proposed next steps]'],
+      'Meeting minutes': ['Meeting details', context || '[Teacher to complete date, time, location, and purpose]', 'Attendees by role', '[Teacher to complete]', 'Agenda and discussion', notes || '[Teacher to record agenda items and discussion]', 'Decisions and action items', '[Teacher to record each decision, responsible role, and due date]'],
+      'Intervention plan': ['Context and learning goal', context || '[Teacher to add verified class context and goal]', 'Planned steps and resources', notes || '[Teacher to add steps and available resources]', 'Schedule and responsible roles', '[Teacher to complete]', 'Evidence and review date', '[Teacher to define evidence and review date]'],
+      'Action plan': ['Goal and context', context || '[Teacher to add verified goal and context]', 'Actions and resources', notes || '[Teacher to add actions and available resources]', 'Timeline and responsible roles', '[Teacher to complete]', 'Evidence of completion', '[Teacher to define evidence]'],
+      'Parent or guardian notice': ['Purpose', context || '[Teacher to add the verified purpose of this notice]', 'Important details', notes || '[Teacher to add dates, actions, and materials]', 'Response or contact instructions', '[Teacher to complete approved contact and response details]'],
+      'Teacher reflection': ['Teaching context', context || '[Teacher to describe the lesson or activity]', 'Evidence observed', notes || '[Teacher to add verified learner work or class-level evidence]', 'What worked and what needs adjustment', '[Teacher to complete]', 'Next step', '[Teacher to complete]'],
+      'Other teaching document': ['Purpose and context', context || '[Teacher to add verified purpose and context]', 'Verified details', notes || '[Teacher to add verified facts]', 'Next steps / review', '[Teacher to complete]'],
+    }[type] || ['Purpose and context', context || '[Teacher to add verified purpose and context]', 'Verified details', notes || '[Teacher to add verified facts]', 'Next steps / review', '[Teacher to complete]'];
+    const body = [`${title}`, '', `Document type: ${type}`, '', ...Array.from({ length: sections.length / 2 }, (_, index) => `${sections[index * 2]}\n${sections[index * 2 + 1]}${index < sections.length / 2 - 1 ? '\n\n' : ''}`)].join('\n');
+    setGeneratedDocument(body);
+    if (documentStatus) documentStatus.textContent = 'Editable outline ready from the details you supplied. Complete the bracketed fields and review it before sending.';
   });
-
   const rtfEscape = (value) => String(value || '').replace(/\\/g, '\\\\').replace(/[{}]/g, '\\$&').replace(/[^\x00-\x7F]/g, (character) => {
     const code = character.charCodeAt(0);
     return `\\u${code > 32767 ? code - 65536 : code}?`;
@@ -338,7 +249,7 @@
       fileInput.files = transfer.files;
       documentForm.elements.namedItem('title').value = generatedTitle?.value.trim() || generatedType?.value || 'School document draft';
       documentForm.elements.namedItem('category').value = 'Other learning material';
-      documentForm.elements.namedItem('description').value = `AI-assisted ${generatedType?.value || 'school document'} draft. Teacher review required.`;
+      documentForm.elements.namedItem('description').value = `${generatedType?.value || 'School document'} working draft. Teacher review required.`;
       documentForm.elements.namedItem('audience').value = 'class';
       documentForm.elements.namedItem('recipient').value = 'all';
       updateDocumentAudience();

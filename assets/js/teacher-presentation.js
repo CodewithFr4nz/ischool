@@ -3,23 +3,16 @@
   if (!root) return;
 
   const plan = (() => { try { return JSON.parse(root.dataset.plan || '{}'); } catch { return {}; } })();
-  const audienceInput = root.querySelector('[data-pres-audience]');
   const status = root.querySelector('[data-pres-status]');
   const slideContainer = root.querySelector('[data-pres-slides]');
   const emptySlideMessage = slideContainer.querySelector('.presentation-empty');
-  const generationProgress = root.querySelector('[data-pres-generation-progress]');
-  const generationProgressTitle = root.querySelector('[data-pres-generation-title]');
-  const generationProgressDetail = root.querySelector('[data-pres-generation-detail]');
-  const generationProgressSummary = root.querySelector('[data-pres-generation-summary]');
-  const generationProgressEmphasis = root.querySelector('[data-pres-generation-emphasis]');
-  const generationProgressSteps = Array.from(root.querySelectorAll('[data-pres-generation-step]'));
   const pagination = root.querySelector('[data-pres-pagination]');
   const previousSlideButton = root.querySelector('[data-pres-prev]');
   const nextSlideButton = root.querySelector('[data-pres-next]');
   const currentSlideLabel = root.querySelector('[data-pres-page-current]');
   const totalSlideLabel = root.querySelector('[data-pres-page-total]');
-  const generateButton = root.querySelector('[data-pres-generate]');
   const downloadButton = root.querySelector('[data-pres-download]');
+  const printButton = root.querySelector('[data-pres-print-pdf]');
   const autoSaveStatus = root.querySelector('[data-pres-autosave-status]');
   const retrySaveButton = root.querySelector('[data-pres-retry-save]');
   const reviewButton = root.querySelector('[data-pres-mark-reviewed]');
@@ -32,8 +25,6 @@
   const storageReady = root.dataset.storageReady === '1';
   const initialServerSavedAt = Number(root.dataset.savedAtMs || 0);
   const existingTopics = (() => { try { const topics = JSON.parse(root.dataset.existingTopics || '[]'); return Array.isArray(topics) ? topics.map(String) : []; } catch { return []; } })();
-  const dbName = 'ischool-teacher-presentation';
-  const storeName = 'jobs';
   const deckStorageName = `ischool.presentation.deck.v1.${userId}.${planId}`;
   const layouts = {
     cover: 'Cover', concept: 'Concept visual', steps: 'Steps / process', compare: 'Compare',
@@ -41,23 +32,9 @@
   };
   const layoutValues = Object.keys(layouts);
   const visualValues = ['diagram', 'sequence', 'cycle', 'cause_effect', 'compare'];
-  const generationStepIndexes = { prepare: 0, generate: 1, check: 2, preview: 3 };
-  const generationStages = {
-    prepare: { title: 'Preparing your slide brief', detail: 'Organizing the saved lesson, class readiness profile, and teacher emphasis for the presentation request.', step: 0 },
-    connect: { title: 'Connecting to your selected provider', detail: 'Sending the lesson brief through the secure iSchool server. You can continue to other dashboard pages while the background request runs.', step: 1 },
-    generate: { title: 'Your AI model is drafting the presentation', detail: 'The selected model is building the requested slides with a teaching sequence, differentiated practice, visual directions, and speaker notes.', step: 1 },
-    check: { title: 'Checking the storyboard', detail: 'Checking that the response contains the requested slide count, supported layouts, visual briefs, and speaker notes.', step: 2 },
-    preview: { title: 'Slide storyboard ready to review', detail: 'The response passed the slide checks and is loaded into the editable preview.', step: 4 },
-    error: { title: 'Slide deck generation needs attention', detail: '', step: -1 },
-  };
-  const profileLabels = {
-    mixed: 'Mixed readiness', needs_support: 'Most learners need additional support',
-    on_track: 'Most learners are on track for this target', ready_to_extend: 'Most learners are ready for extension',
-  };
   let slides = [];
   let loadedJobId = '';
   let currentSlideIndex = 0;
-  let jobsDatabase = null;
   let serverSavedAt = initialServerSavedAt;
   let serverReviewedAt = String(root.dataset.reviewedAt || '');
   let serverDeckDirty = initialServerSavedAt < 1;
@@ -66,44 +43,12 @@
   let autoSaveAgain = false;
   let deckEditVersion = 0;
 
-  const openJobsDatabase = () => new Promise((resolve, reject) => {
-    const request = indexedDB.open(dbName, 1);
-    request.onupgradeneeded = () => {
-      if (!request.result.objectStoreNames.contains(storeName)) request.result.createObjectStore(storeName, { keyPath: 'id' });
-    };
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error || new Error('Could not open slide generation storage.'));
-  });
-  const jobsDatabasePromise = 'indexedDB' in window
-    ? openJobsDatabase()
-    : Promise.reject(new Error('This browser cannot save slide generation progress.'));
-  jobsDatabasePromise.then((database) => { jobsDatabase = database; }).catch(() => {});
-  const readJobs = async () => {
-    const database = await jobsDatabasePromise;
-    return new Promise((resolve, reject) => {
-      const request = database.transaction(storeName, 'readonly').objectStore(storeName).getAll();
-      request.onsuccess = () => resolve(request.result || []);
-      request.onerror = () => reject(request.error || new Error('Could not read slide generation status.'));
-    });
-  };
   const readLocalDeck = () => {
     try {
       const value = localStorage.getItem(deckStorageName);
       return value ? JSON.parse(value) : null;
     } catch { return null; }
   };
-  const workerReady = (() => {
-    if (!('serviceWorker' in navigator) || !root.dataset.workerUrl) return Promise.reject(new Error('This browser cannot run slide generation in the background. Use a browser that supports service workers.'));
-    return navigator.serviceWorker.register(root.dataset.workerUrl)
-      .then(() => navigator.serviceWorker.ready)
-      .then((registration) => {
-        if (!registration.active) throw new Error('The background slide generator is not ready yet. Refresh this page and try again.');
-        return registration;
-      });
-  })();
-  jobsDatabasePromise.catch(() => {});
-  workerReady.catch(() => {});
-
   const make = (tag, className = '', text = '') => {
     const node = document.createElement(tag);
     if (className) node.className = className;
@@ -111,34 +56,6 @@
     return node;
   };
   const setStatus = (message, state = '') => { status.textContent = message; status.dataset.state = state; };
-  const setGenerationProgress = (stage, detail = '') => {
-    const stageInfo = generationStages[stage] || generationStages.prepare;
-    generationProgress.hidden = false;
-    generationProgress.dataset.stage = stage;
-    generationProgress.setAttribute('aria-busy', ['prepare', 'connect', 'generate', 'check'].includes(stage) ? 'true' : 'false');
-    if (emptySlideMessage && ['prepare', 'connect', 'generate', 'check'].includes(stage)) emptySlideMessage.hidden = true;
-    if (emptySlideMessage && stage === 'error' && !slides.length) emptySlideMessage.hidden = false;
-    generationProgressTitle.textContent = stageInfo.title;
-    generationProgressDetail.textContent = detail || stageInfo.detail;
-    const lessonTitle = plan.meta?.lessonTitle || plan.lessonTitle || root.dataset.planTitle || 'Lesson slide deck';
-    const subject = plan.meta?.subject || plan.subject || 'Learning area';
-    const grade = plan.meta?.gradeLevel || plan.gradeLevel || '';
-    const count = Math.max(5, Math.min(12, Math.round(Number(root.querySelector('[data-pres-slide-count]').value) || 8)));
-    const readiness = profileLabels[plan.meta?.readinessProfile] || profileLabels.mixed;
-    const aggregateCounts = [
-      ['Needs support', plan.meta?.readinessNeedsSupport],
-      ['Working toward target', plan.meta?.readinessOnTrack],
-      ['Ready to extend', plan.meta?.readinessExtend],
-    ].filter(([, value]) => value !== null && value !== undefined && value !== '').map(([label, value]) => `${label}: ${value}`).join(' · ');
-    generationProgressSummary.textContent = `${lessonTitle} · ${grade} ${subject} · ${count} slides · ${readiness}${aggregateCounts ? ` · ${aggregateCounts}` : ''}`;
-    const emphasis = root.querySelector('[data-pres-audience]').value.trim();
-    generationProgressEmphasis.textContent = `Teacher emphasis: ${emphasis || 'Use an engaging hook, clear teaching visuals, flexible practice, and a short check for understanding.'}`;
-    generationProgressSteps.forEach((step) => {
-      const index = generationStepIndexes[step.dataset.presGenerationStep] ?? -1;
-      const current = stageInfo.step;
-      step.dataset.state = stage === 'error' ? 'upcoming' : index < current ? 'done' : index === current ? 'active' : 'upcoming';
-    });
-  };
   const addField = (parent, labelText, input) => {
     const label = make('label', 'presentation-slide-field');
     label.append(document.createTextNode(labelText), input);
@@ -186,21 +103,7 @@
       currentSlideIndex,
       updatedAt: Date.now(),
     };
-    try { localStorage.setItem(deckStorageName, JSON.stringify(snapshot)); } catch { /* IndexedDB remains the fallback when local storage is unavailable. */ }
-    if (!jobsDatabase) return;
-    try {
-      const transaction = jobsDatabase.transaction(storeName, 'readwrite');
-      const store = transaction.objectStore(storeName);
-      const request = store.get(loadedJobId);
-      request.onsuccess = () => {
-        const job = request.result;
-        if (!job || job.status !== 'ready') return;
-        job.editedSlides = snapshot.slides;
-        job.currentSlideIndex = snapshot.currentSlideIndex;
-        job.deckUpdatedAt = snapshot.updatedAt;
-        store.put(job);
-      };
-    } catch { /* The synchronous browser snapshot is still available after refresh. */ }
+    try { localStorage.setItem(deckStorageName, JSON.stringify(snapshot)); } catch { /* System autosave remains available if local storage is disabled. */ }
   };
 
   const renderSlides = () => {
@@ -274,6 +177,7 @@
     previousSlideButton.disabled = currentSlideIndex <= 0;
     nextSlideButton.disabled = currentSlideIndex >= slides.length - 1;
     downloadButton.disabled = slides.length < 1;
+    if (printButton) printButton.disabled = slides.length < 1;
     updateReviewControls();
   };
 
@@ -324,7 +228,15 @@
       return Array.isArray(value) ? normalizeSlides(value) : [];
     } catch { return []; }
   })();
-  if (serverSavedAt > 0 && serverSavedSlides.length) slides = serverSavedSlides;
+  const localDeck = readLocalDeck();
+  if (localDeck && Array.isArray(localDeck.slides) && Number(localDeck.updatedAt || 0) > serverSavedAt) {
+    slides = normalizeSlides(localDeck.slides);
+    currentSlideIndex = Math.max(0, Math.min(Number(localDeck.currentSlideIndex) || 0, Math.max(0, slides.length - 1)));
+    loadedJobId = String(localDeck.jobId || `local-${planId}`);
+  } else if (serverSavedAt > 0 && serverSavedSlides.length) {
+    slides = serverSavedSlides;
+    loadedJobId = `saved-${planId}`;
+  }
 
   const updateReviewControls = () => {
     const hasDeck = slides.length > 0 && serverSavedAt > 0 && !serverDeckDirty;
@@ -336,91 +248,20 @@
     if (createTopicsButton) {
       createTopicsButton.hidden = !hasDeck;
       createTopicsButton.disabled = !hasDeck || !serverReviewedAt;
-      createTopicsButton.title = hasDeck && !serverReviewedAt ? 'Mark the deck reviewed first to enable topic suggestions.' : '';
+      createTopicsButton.title = hasDeck && !serverReviewedAt ? 'Mark the deck reviewed before selecting topics.' : '';
     }
-    if (reviewStatus) reviewStatus.textContent = !hasDeck ? '' : serverReviewedAt ? 'This saved deck has been reviewed. You can now generate topic suggestions from its sections.' : 'Review the saved slides, then mark the deck reviewed to enable topic generation.';
+    if (reviewStatus) reviewStatus.textContent = !hasDeck ? '' : serverReviewedAt ? 'This deck is reviewed. Select slide titles and ranges to add tracked topics.' : 'Review the saved slides, then mark the deck reviewed to select topics.';
   };
 
-  const applyBackgroundJob = (job) => {
-    if (!job || String(job.userId) !== userId || String(job.planId) !== planId) return;
-    if (job.requestedCount) root.querySelector('[data-pres-slide-count]').value = String(job.requestedCount);
-    if (job.teacherEmphasis && !audienceInput.value.trim()) audienceInput.value = job.teacherEmphasis;
-    if (job.status === 'running') {
-      generateButton.disabled = true;
-      setGenerationProgress(job.stage || 'generate', job.detail || 'The background slide deck request is running.');
-      setStatus(job.detail || 'The slide deck is generating in the background. You can continue to other dashboard pages.');
-      return;
-    }
-    if (job.status === 'ready') {
-      if (loadedJobId !== job.id) {
-        const serverDeckIsCurrent = slides.length > 0 && serverSavedAt > 0 && serverSavedAt >= Number(job.updatedAt || job.deckUpdatedAt || 0);
-        if (serverDeckIsCurrent) {
-          loadedJobId = job.id;
-        } else {
-        const localDeck = readLocalDeck();
-        const localIsCurrent = localDeck?.jobId === job.id && Array.isArray(localDeck.slides);
-        const localIsNewer = localIsCurrent && Number(localDeck.updatedAt || 0) >= Number(job.deckUpdatedAt || 0);
-        const editedDeckExists = Array.isArray(job.editedSlides);
-        const returnedSlides = localIsNewer
-          ? localDeck.slides
-          : editedDeckExists
-            ? job.editedSlides
-            : job.result?.slides;
-        if (!Array.isArray(returnedSlides) || (!localIsNewer && !editedDeckExists && returnedSlides.length !== Number(job.requestedCount))) {
-          setGenerationProgress('error', 'The saved storyboard could not be read. Try generating the deck again.');
-          setStatus('The saved storyboard could not be read. Try generating the deck again.', 'error');
-          generateButton.disabled = false;
-          return;
-        }
-        slides = normalizeSlides(returnedSlides);
-        const savedPage = localIsNewer ? localDeck.currentSlideIndex : job.currentSlideIndex;
-        currentSlideIndex = Math.max(0, Math.min(Number(savedPage) || 0, Math.max(0, slides.length - 1)));
-        loadedJobId = job.id;
-        renderSlides();
-        persistDeckState();
-        scheduleSystemSave(0);
-        }
-      }
-      generateButton.disabled = false;
-      setGenerationProgress('preview', job.detail || 'The slide storyboard is ready to review and edit.');
-      setStatus(serverSavedAt ? 'Saved slide deck loaded. Edits are saved to the system automatically.' : 'Slide deck ready. Saving it to the system automatically…', 'ready');
-      updateReviewControls();
-      return;
-    }
-    if (job.status === 'error') {
-      generateButton.disabled = false;
-      setGenerationProgress('error', job.detail || 'The slide deck could not be generated. Check your key and try again.');
-      setStatus(job.detail || 'The slide deck could not be generated. Check your key and try again.', 'error');
-    }
-  };
-
-  const refreshCurrentPlanJob = async () => {
-    try {
-      const jobs = await readJobs();
-      const current = jobs
-        .filter((job) => String(job.userId) === userId && String(job.planId) === planId)
-        .sort((first, second) => Number(second.updatedAt || 0) - Number(first.updatedAt || 0))[0];
-      if (current) applyBackgroundJob(current);
-    } catch { /* The visible deck editor remains available if local progress storage is unavailable. */ }
-  };
-
-  navigator.serviceWorker?.addEventListener('message', (event) => {
-    const job = event.data?.job;
-    if (event.data?.type === 'ISCHOOL_PRESENTATION_JOB_UPDATE' && String(job?.userId) === userId && String(job?.planId) === planId) {
-      refreshCurrentPlanJob();
-    }
+  root.querySelector('[data-pres-from-lesson]')?.addEventListener('click', () => {
+    if (slides.length && !window.confirm('Replace the current deck and its edits with slides from this approved lesson?')) return;
+    loadedJobId = `guided-${planId}`;
+    slides = normalizeSlides(window.iSchoolGuided.deck(plan));
+    currentSlideIndex = 0;
+    renderSlides();
+    scheduleSystemSave(0);
+    setStatus('Slides built from the approved lesson. Edit the slides or download the PowerPoint.');
   });
-
-  generateButton.disabled = true;
-  workerReady.then(async () => {
-    await jobsDatabasePromise;
-    generateButton.disabled = false;
-    setStatus('Background slide generation is ready. You can continue to other iSchool pages while the storyboard is generated.');
-    await refreshCurrentPlanJob();
-  }).catch((error) => {
-    setStatus(error?.message || 'Background slide generation is unavailable in this browser. Try a browser that supports service workers and IndexedDB.', 'error');
-  });
-
   root.querySelector('[data-pres-add-slide]').addEventListener('click', () => {
     slides.push({ title: 'New slide', layout: 'concept', visualKind: 'diagram', visualBrief: '', body: ['Add one clear learning point.'], speakerNotes: '' });
     currentSlideIndex = slides.length - 1;
@@ -428,79 +269,6 @@
     persistDeckState();
     scheduleSystemSave();
   });
-  const sendBackgroundGeneration = async (message) => {
-    const registration = await workerReady;
-    if (!registration.active) throw new Error('The background slide generator is not ready. Refresh this page and try again.');
-    return new Promise((resolve, reject) => {
-      const channel = new MessageChannel();
-      const timeout = window.setTimeout(() => {
-        channel.port1.close();
-        reject(new Error('The background slide generator did not respond. Refresh the page and try again.'));
-      }, 20000);
-      channel.port1.onmessage = (event) => {
-        window.clearTimeout(timeout);
-        channel.port1.close();
-        if (event.data?.accepted) resolve(event.data);
-        else reject(new Error(event.data?.error || 'The background slide request could not be started.'));
-      };
-      try { registration.active.postMessage(message, [channel.port2]); }
-      catch (error) { window.clearTimeout(timeout); channel.port1.close(); reject(error); }
-    });
-  };
-
-  generateButton.addEventListener('click', async (event) => {
-    const aiChoice = window.iSchoolAI?.getChoice(root);
-    if (!aiChoice?.provider || !aiChoice?.model) { setStatus('Connect and test an AI provider in AI Connections, then choose an available model.', 'error'); return; }
-    const button = event.currentTarget;
-    button.disabled = true;
-    const countField = root.querySelector('[data-pres-slide-count]');
-    const requested = Math.max(5, Math.min(12, Math.round(Number(countField.value) || 8)));
-    setGenerationProgress('prepare');
-    setStatus(`Preparing the lesson brief for ${aiChoice.provider === 'claude' ? 'Claude' : aiChoice.provider === 'openai' ? 'OpenAI' : 'Gemini'}…`);
-    const sessions = Array.isArray(plan.sessions) ? plan.sessions : [];
-    const sessionBrief = sessions.map((session, index) => ({ session: index + 1, objectives: session.objectives || [], learningExperience: session.learningExperiences || session.procedure || '', assessment: session.assessment || '', differentiation: session.differentiation || '' }));
-    const schema = { type: 'object', properties: { slides: { type: 'array', minItems: 5, maxItems: 12, items: { type: 'object', properties: {
-      title: { type: 'string' }, body: { type: 'array', minItems: 1, maxItems: 5, items: { type: 'string' } },
-      layout: { type: 'string', enum: layoutValues }, visualKind: { type: 'string', enum: visualValues }, visualBrief: { type: 'string' }, speakerNotes: { type: 'string' },
-    }, required: ['title', 'body', 'layout', 'visualKind', 'visualBrief', 'speakerNotes'] } } }, required: ['slides'] };
-    const readiness = plan.meta?.readinessProfile || 'mixed';
-    const counts = {
-      needsAdditionalSupport: plan.meta?.readinessNeedsSupport ?? null,
-      workingTowardTarget: plan.meta?.readinessOnTrack ?? null,
-      readyForExtension: plan.meta?.readinessExtend ?? null,
-    };
-    const teacherEmphasis = audienceInput.value.trim() || 'Hook prior knowledge, explain the key idea, model an example, include practice, and end with a quick formative check.';
-    const prompt = `Act as an expert classroom presentation designer and teacher for ${plan.gradeLevel || ''} ${plan.subject || ''}. Create exactly ${requested} slides including one cover, based only on this saved lesson: title ${plan.lessonTitle || ''}; topic ${plan.topic || ''}; competency ${plan.competency || ''}; lesson format ${plan.meta?.formatLabel || ''}; language ${plan.meta?.language || 'English'}. Session details: ${JSON.stringify(sessionBrief)}. Class readiness profile: ${profileLabels[readiness] || profileLabels.mixed}. Optional aggregate counts: ${JSON.stringify(counts)}. Shared class evidence: ${plan.meta?.readinessEvidence || 'none supplied'}. Teacher emphasis: ${teacherEmphasis}. Build a clear story with a cover, prior-knowledge hook, explanation, worked example, learner practice, a differentiated activity, a quick check, and a summary or exit ticket. Combine sections as needed to fit the requested count. Choose one layout from ${layoutValues.join(', ')} and one visual type from ${visualValues.join(', ')} per slide. Avoid the same layout on consecutive slides when the lesson supports variety. Give each slide 1-4 brief points, a concise title that names its topic, a visualBrief that describes a concrete editable diagram or comparison using the slide points, and useful teacher speaker notes. Keep body text large-screen readable and use direct, natural wording. Use the shared grade-level learning goal for everyone. For the activity, give flexible tasks for different starting points using student-facing labels “Try together,” “Practice,” and “Challenge.” Do not use fixed learner-ability labels, make up curriculum codes or facts, add slogans or generic instructions, or include learner names, individual scores, diagnoses, or sensitive information. Return JSON only.`;
-
-    const jobId = `presentation-${userId}-${planId}-${Date.now()}-${window.crypto?.randomUUID?.() || Math.random().toString(36).slice(2, 10)}`;
-    const summary = `${plan.meta?.gradeLevel || plan.gradeLevel || ''} ${plan.meta?.subject || plan.subject || ''} · ${requested} slides · ${profileLabels[readiness] || profileLabels.mixed}`.trim();
-    try {
-      await sendBackgroundGeneration({
-        type: 'ISCHOOL_GENERATE_PRESENTATION',
-        jobId,
-        userId,
-        planId,
-        title: plan.meta?.lessonTitle || plan.lessonTitle || root.dataset.planTitle || 'Lesson slide deck',
-        summary,
-        requestedCount: requested,
-        teacherEmphasis,
-        provider: aiChoice.provider,
-        model: aiChoice.model,
-        prompt,
-        schema,
-        apiEndpoint: root.dataset.aiEndpoint,
-        csrfToken: root.dataset.aiCsrf,
-        csrfTab: root.dataset.aiCsrfTab,
-      });
-      setStatus('Generating your presentation in the background. Continue to other iSchool pages and return here to review the storyboard.');
-      await refreshCurrentPlanJob();
-    } catch (error) {
-      button.disabled = false;
-      setGenerationProgress('error', error?.message || 'The slide deck could not be started. Check your browser support and try again.');
-      setStatus(error?.message || 'Slide generation could not be started. Try again.', 'error');
-    }
-  });
-
   const crc32 = (bytes) => { let crc = -1; for (const byte of bytes) { crc ^= byte; for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xEDB88320 : 0); } return (crc ^ -1) >>> 0; };
   const littleEndian = (size, values) => { const buffer = new ArrayBuffer(size); const view = new DataView(buffer); values.forEach(([offset, value, length]) => length === 4 ? view.setUint32(offset, value >>> 0, true) : view.setUint16(offset, value, true)); return new Uint8Array(buffer); };
   const xml = (value) => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&apos;');
@@ -583,11 +351,16 @@
     const divider = cover ? '' : shape(5, 'Gold divider', 760000, 1580000, 1650000, 55000, '', { fill: 'D3A63B' });
     const logo = cover ? picture(6, 760000, 490000, 10500000, 1210000) : '';
     const footer = cover ? '' : shape(90, 'Footer', 760000, 6490000, 10700000, 250000, `${slidePlan.meta?.subject || 'Learning area'}  ·  ${slidePlan.meta?.gradeLevel || ''}  ·  ${index + 1} / ${slideCount}`, { color: '65758A', fontSize: 950, inset: 0 });
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld name="Slide ${index + 1}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${bg}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${redBar}${brand}${title}${divider}${logo}${graphicShapes(slide, slidePlan)}${footer}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:sld>`;
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld name="Slide ${index + 1}"><p:bg><p:bgPr><a:solidFill><a:srgbClr val="${bg}"/></a:solidFill><a:effectLst/></p:bgPr></p:bg><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr>${redBar}${brand}${title}${divider}${logo}${graphicShapes(slide, slidePlan)}${footer}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
   };
+  const notesMasterXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notesMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr><p:sp><p:nvSpPr><p:cNvPr id="2" name="Slide Image Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg" idx="2"/></p:nvPr></p:nvSpPr><p:spPr/></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Notes Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" sz="quarter" idx="3"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:endParaRPr lang="en-US"/></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="4" name="Slide Number Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldNum" sz="quarter" idx="5"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:fld id="{00000000-0000-4000-8000-000000000000}" type="slidenum"><a:rPr lang="en-US" smtClean="0"/><a:t>‹#›</a:t></a:fld><a:endParaRPr lang="en-US"/></a:p></p:txBody></p:sp></p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:notesStyle><a:lvl1pPr><a:defRPr lang="en-US" sz="1200"/></a:lvl1pPr></p:notesStyle></p:notesMaster>';
   const notesSlideXml = (slide, index) => {
     const noteText = [slide.speakerNotes || '', slide.visualBrief ? `Visual direction: ${slide.visualBrief}` : ''].filter(Boolean).join('\n\n');
-    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld name="Notes ${index + 1}"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr><p:sp><p:nvSpPr><p:cNvPr id="2" name="Speaker notes"/><p:cNvSpPr txBox="1"/><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr><a:xfrm><a:off x="457200" y="457200"/><a:ext cx="5943600" cy="8229600"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom><a:noFill/><a:ln><a:noFill/></a:ln></p:spPr><p:txBody><a:bodyPr wrap="square"/><a:lstStyle/><a:p><a:r><a:rPr lang="en-US" sz="1500"/><a:t xml:space="preserve">${xml(noteText)}</a:t></a:r><a:endParaRPr lang="en-US"/></a:p></p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`;
+    const noteParagraphs = noteText.split('\n').map((line) => line
+      ? `<a:p><a:r><a:rPr lang="en-US"/><a:t xml:space="preserve">${xml(line)}</a:t></a:r><a:endParaRPr lang="en-US"/></a:p>`
+      : '<a:p><a:endParaRPr lang="en-US"/></a:p>').join('');
+    const slideFieldId = `{00000000-0000-4000-8000-${String(index + 1).padStart(12, '0')}}`;
+    return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notes xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr><p:sp><p:nvSpPr><p:cNvPr id="2" name="Slide Image Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1" noRot="1" noChangeAspect="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldImg"/></p:nvPr></p:nvSpPr><p:spPr/></p:sp><p:sp><p:nvSpPr><p:cNvPr id="3" name="Notes Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="body" idx="1"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>${noteParagraphs || '<a:p><a:endParaRPr lang="en-US"/></a:p>'}</p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id="4" name="Slide Number Placeholder"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr><p:ph type="sldNum" sz="quarter" idx="5"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:fld id="${slideFieldId}" type="slidenum"><a:rPr lang="en-PH" smtClean="0"/><a:t>${index + 1}</a:t></a:fld><a:endParaRPr lang="en-PH"/></a:p></p:txBody></p:sp></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:notes>`;
   };
 
   const buildPresentation = async (slidesToExport = slides, planForExport = plan) => {
@@ -597,19 +370,22 @@
     const slideIds = slidesToExport.map((_, index) => `<p:sldId id="${256 + index}" r:id="rId${index + 3}"/>`).join('');
     const slideRelations = slidesToExport.map((_, index) => `<Relationship Id="rId${index + 3}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide${index + 1}.xml"/>`).join('');
     const contentTypes = slidesToExport.map((_, index) => `<Override PartName="/ppt/slides/slide${index + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slide+xml"/><Override PartName="/ppt/notesSlides/notesSlide${index + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesSlide+xml"/>`).join('');
+    const presentationPropertiesId = `rId${slidesToExport.length + 3}`;
     const theme = '<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Southern Leyte Classroom"><a:themeElements><a:clrScheme name="Southern Leyte"><a:dk1><a:srgbClr val="152D4A"/></a:dk1><a:lt1><a:srgbClr val="FFFFFF"/></a:lt1><a:dk2><a:srgbClr val="10263F"/></a:dk2><a:lt2><a:srgbClr val="F9F6EF"/></a:lt2><a:accent1><a:srgbClr val="C8102E"/></a:accent1><a:accent2><a:srgbClr val="D3A63B"/></a:accent2><a:accent3><a:srgbClr val="2F7654"/></a:accent3><a:accent4><a:srgbClr val="4277A2"/></a:accent4><a:accent5><a:srgbClr val="E9B4A7"/></a:accent5><a:accent6><a:srgbClr val="65758A"/></a:accent6><a:hlink><a:srgbClr val="0563C1"/></a:hlink><a:folHlink><a:srgbClr val="954F72"/></a:folHlink></a:clrScheme><a:fontScheme name="Aptos"><a:majorFont><a:latin typeface="Aptos Display"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Aptos"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Office"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln><a:ln w="12700"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln><a:ln w="19050"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:prstDash val="solid"/></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>';
     const files = [
-      { name: '[Content_Types].xml', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/notesMasters/notesMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${contentTypes}</Types>` },
+      { name: '[Content_Types].xml', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="jpg" ContentType="image/jpeg"/><Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/><Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/><Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/><Override PartName="/ppt/notesMasters/notesMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.notesMaster+xml"/><Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/><Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/><Override PartName="/ppt/theme/theme2.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>${contentTypes}</Types>` },
       { name: '_rels/.rels', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/></Relationships>' },
       { name: 'ppt/presentation.xml', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentation xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rId1"/></p:sldMasterIdLst><p:notesMasterIdLst><p:notesMasterId r:id="rId2"/></p:notesMasterIdLst><p:sldIdLst>${slideIds}</p:sldIdLst><p:sldSz cx="12192000" cy="6858000" type="screen16x9"/><p:notesSz cx="6858000" cy="9144000"/><p:defaultTextStyle><a:defPPr><a:defRPr lang="en-US"/></a:defPPr></p:defaultTextStyle></p:presentation>` },
-      { name: 'ppt/_rels/presentation.xml.rels', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster" Target="notesMasters/notesMaster1.xml"/>${slideRelations}</Relationships>` },
-      { name: 'ppt/slideMasters/slideMaster1.xml', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="1" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle><a:lvl1pPr><a:defRPr lang="en-US"/></a:lvl1pPr></p:titleStyle><p:bodyStyle><a:lvl1pPr><a:defRPr lang="en-US"/></a:lvl1pPr></p:bodyStyle><p:otherStyle><a:lvl1pPr><a:defRPr lang="en-US"/></a:lvl1pPr></p:otherStyle></p:txStyles></p:sldMaster>' },
+      { name: 'ppt/_rels/presentation.xml.rels', content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesMaster" Target="notesMasters/notesMaster1.xml"/>${slideRelations}<Relationship Id="${presentationPropertiesId}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/></Relationships>` },
+      { name: 'ppt/presProps.xml', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:presentationPr xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"/>' },
+      { name: 'ppt/slideMasters/slideMaster1.xml', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle><a:lvl1pPr><a:defRPr lang="en-US"/></a:lvl1pPr></p:titleStyle><p:bodyStyle><a:lvl1pPr><a:defRPr lang="en-US"/></a:lvl1pPr></p:bodyStyle><p:otherStyle><a:lvl1pPr><a:defRPr lang="en-US"/></a:lvl1pPr></p:otherStyle></p:txStyles></p:sldMaster>' },
       { name: 'ppt/slideMasters/_rels/slideMaster1.xml.rels', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/></Relationships>' },
-      { name: 'ppt/notesMasters/notesMaster1.xml', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:notesMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:clrMap bg1="lt1" tx1="dk1" bg2="lt2" tx2="dk2" accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" hlink="hlink" folHlink="folHlink"/><p:notesStyle><a:lvl1pPr><a:defRPr lang="en-US" sz="1200"/></a:lvl1pPr></p:notesStyle></p:notesMaster>' },
-      { name: 'ppt/notesMasters/_rels/notesMaster1.xml.rels', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/></Relationships>' },
+      { name: 'ppt/notesMasters/notesMaster1.xml', content: notesMasterXml },
+      { name: 'ppt/notesMasters/_rels/notesMaster1.xml.rels', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme2.xml"/></Relationships>' },
       { name: 'ppt/slideLayouts/slideLayout1.xml', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1"><p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>' },
       { name: 'ppt/slideLayouts/_rels/slideLayout1.xml.rels', content: '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>' },
       { name: 'ppt/theme/theme1.xml', content: theme },
+      { name: 'ppt/theme/theme2.xml', content: theme },
       { name: 'ppt/media/southern-leyte-division-seal.jpg', content: logoBytes },
       ...slidesToExport.map((slide, index) => ({ name: `ppt/slides/slide${index + 1}.xml`, content: slideXml(slide, index, slidesToExport.length, planForExport) })),
       ...slidesToExport.map((slide, index) => ({ name: `ppt/slides/_rels/slide${index + 1}.xml.rels`, content: `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/>${slide.layout === 'cover' || index === 0 ? '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="../media/southern-leyte-division-seal.jpg"/>' : ''}<Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/notesSlide" Target="../notesSlides/notesSlide${index + 1}.xml"/></Relationships>` })),
@@ -710,6 +486,25 @@
     } catch (error) { setStatus(error.message || 'The PowerPoint could not be built. Try again.', 'error'); }
     finally { downloadButton.disabled = slides.length < 1; }
   });
+  printButton?.addEventListener('click', () => {
+    if (!slides.length) return;
+    const printWindow = window.open('', '_blank');
+    if (!printWindow) {
+      setStatus('Allow pop-ups for this local iSchool page, then try Print / Save as PDF again.', 'error');
+      return;
+    }
+    printWindow.opener = null;
+    const slidePages = slides.map((slide, index) => {
+      const body = (Array.isArray(slide.body) ? slide.body : [slide.body]).map((line) => String(line || '').trim()).filter(Boolean);
+      return `<article class="slide-page"><header><p class="division">DEPED · SCHOOLS DIVISION OF SOUTHERN LEYTE</p><h1>${xml(slide.title || `Lesson slide ${index + 1}`)}</h1></header><main>${body.length ? `<ul>${body.map((line) => `<li>${xml(line)}</li>`).join('')}</ul>` : ''}${slide.visualBrief ? `<p class="visual"><b>Visual guide</b> · ${xml(slide.visualBrief)}</p>` : ''}</main><footer>${xml(plan.meta?.subject || 'Learning area')} · ${xml(plan.meta?.gradeLevel || '')} · ${index + 1} / ${slides.length}</footer>${slide.speakerNotes ? `<aside><h2>Speaker notes</h2><p>${xml(slide.speakerNotes).replaceAll('\n', '<br>')}</p></aside>` : ''}</article>`;
+    }).join('');
+    printWindow.document.open();
+    printWindow.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${xml(plan.meta?.lessonTitle || 'Lesson slides')}</title><style>@page{size:16in 9in;margin:.45in}*{box-sizing:border-box}body{margin:0;color:#152d4a;font:16px/1.5 Aptos,Arial,sans-serif;background:#f9f6ef}.print-actions{position:sticky;top:0;z-index:2;padding:12px 20px;background:#152d4a;color:#fff;display:flex;justify-content:center;gap:12px}.print-actions button{border:0;border-radius:7px;background:#d3a63b;color:#152d4a;font-weight:700;padding:10px 18px;cursor:pointer}.slide-page{min-height:8in;padding:.15in .1in;break-after:page;page-break-after:always;display:flex;flex-direction:column}.slide-page:last-of-type{break-after:auto;page-break-after:auto}.division{color:#9f1730;font-size:12px;font-weight:700;letter-spacing:.12em}.slide-page h1{font-size:34px;line-height:1.15;margin:12px 0 30px;border-bottom:4px solid #d3a63b;padding-bottom:14px}.slide-page main{flex:1}.slide-page ul{padding-left:28px}.slide-page li{font-size:24px;margin:0 0 16px}.visual{margin-top:30px;padding:18px;border-radius:12px;background:#fff1d5;color:#46566b;font-size:18px}.slide-page footer{border-top:1px solid #ccd3dc;padding-top:12px;color:#65758a;font-size:13px}.slide-page aside{margin-top:18px;padding:14px 18px;border-left:4px solid #c8102e;background:#fff;color:#33445a}.slide-page aside h2{margin:0 0 6px;font-size:17px}.slide-page aside p{margin:0;font-size:14px}.slide-page aside br{display:block}@media screen{body{padding-bottom:24px}.slide-page{max-width:1150px;min-height:650px;margin:24px auto;padding:38px;background:#fff;box-shadow:0 6px 24px #152d4a24;border-radius:12px}}@media print{.print-actions{display:none}.slide-page{min-height:0;height:8in;padding:0}.slide-page aside{break-inside:avoid}}</style></head><body><div class="print-actions"><span>Choose “Save as PDF” in the print dialog to download a PDF copy.</span><button type="button" onclick="window.print()">Print / Save as PDF</button></div>${slidePages}</body></html>`);
+    printWindow.document.close();
+    printWindow.focus();
+    printWindow.print();
+    setStatus('Printable lesson slides opened. Choose “Save as PDF” in the print dialog for a non-PowerPoint copy.', 'ready');
+  });
   reviewButton?.addEventListener('click', async () => {
     if (!serverSavedAt || !slides.length) return;
     reviewButton.disabled = true;
@@ -724,18 +519,16 @@
     }
   });
 
-  const requestAiJson = async (prompt, schema) => window.iSchoolAI.generateJson(root, prompt, schema);
-
-    const renderTopicSuggestions = (suggestions) => {
+  const renderTopicSuggestions = (suggestions) => {
     if (!topicSuggestions) return;
     topicSuggestions.replaceChildren();
     topicSuggestions.hidden = false;
     const heading = make('div', 'presentation-topic-suggestions-heading');
-    heading.append(make('strong', '', 'Review suggested topics'), make('small', '', 'Select, rename, or skip suggestions. Your selection will become tracked topics and a new discussion PowerPoint with teacher speaker notes. Existing topics are flagged to avoid duplicates.'));
+    heading.append(make('strong', '', 'Review topics from this deck'), make('small', '', 'The list uses slide titles and source ranges from your reviewed deck. Rename, select, or skip each topic. Topic slides reuse the selected source content and do not add new teaching claims.'));
     topicSuggestions.append(heading);
     const form = make('form', 'presentation-topic-suggestions-form');
     const seen = new Set(existingTopics.map((topic) => topic.trim().toLocaleLowerCase().replace(/\s+/g, ' ')));
-    (Array.isArray(suggestions) ? suggestions : []).slice(0, 6).forEach((suggestion, index) => {
+    suggestions.slice(0, 6).forEach((suggestion, index) => {
       const name = String(suggestion.name || '').trim().slice(0, 180);
       if (!name) return;
       const key = name.toLocaleLowerCase().replace(/\s+/g, ' ');
@@ -743,15 +536,14 @@
       seen.add(key);
       const row = make('label', `presentation-topic-suggestion${duplicate ? ' is-duplicate' : ''}`);
       const checkbox = document.createElement('input'); checkbox.type = 'checkbox'; checkbox.checked = !duplicate; checkbox.disabled = duplicate; checkbox.dataset.generatedTopic = '';
-      checkbox.dataset.slideStart = String(Math.max(1, Number(suggestion.slideStart) || 1));
-      checkbox.dataset.slideEnd = String(Math.max(Number(suggestion.slideStart) || 1, Number(suggestion.slideEnd) || Number(suggestion.slideStart) || 1));
-      checkbox.dataset.rationale = String(suggestion.rationale || '').slice(0, 240);
-      const input = document.createElement('input'); input.type = 'text'; input.maxLength = 180; input.required = true; input.value = name; input.setAttribute('aria-label', `Suggested topic ${index + 1}`);
-      const detail = make('small', '', `Slides ${Math.max(1, Number(suggestion.slideStart) || 1)}–${Math.max(Number(suggestion.slideStart) || 1, Number(suggestion.slideEnd) || Number(suggestion.slideStart) || 1)}${duplicate ? ' · Already tracked for this plan' : ''}`);
-      const rationale = make('small', 'presentation-topic-rationale', String(suggestion.rationale || '').slice(0, 240));
+      checkbox.dataset.slideStart = String(suggestion.slideStart);
+      checkbox.dataset.slideEnd = String(suggestion.slideEnd);
+      const input = document.createElement('input'); input.type = 'text'; input.maxLength = 180; input.required = true; input.value = name; input.setAttribute('aria-label', `Deck topic ${index + 1}`);
+      const detail = make('small', '', `Source slide${suggestion.slideStart === suggestion.slideEnd ? '' : 's'} ${suggestion.slideStart}${suggestion.slideEnd === suggestion.slideStart ? '' : `–${suggestion.slideEnd}`}${duplicate ? ' · Already tracked for this plan' : ''}`);
+      const rationale = make('small', 'presentation-topic-rationale', suggestion.rationale);
       row.append(checkbox, input, detail, rationale); form.append(row);
     });
-    const submit = make('button', 'button button-primary', 'Generate discussion PowerPoint & add topics'); submit.type = 'submit';
+    const submit = make('button', 'button button-primary', 'Build topic slides & add topics'); submit.type = 'submit';
     const statusLine = make('p', 'approved-tool-muted'); statusLine.setAttribute('role', 'status'); statusLine.setAttribute('aria-live', 'polite');
     form.append(submit, statusLine);
     form.addEventListener('submit', async (event) => {
@@ -760,79 +552,76 @@
         name: checkbox.closest('.presentation-topic-suggestion')?.querySelector('input[type="text"]')?.value.trim() || '',
         slideStart: Number(checkbox.dataset.slideStart) || 1,
         slideEnd: Number(checkbox.dataset.slideEnd) || Number(checkbox.dataset.slideStart) || 1,
-        rationale: checkbox.dataset.rationale || '',
       })).filter((topic) => topic.name);
       if (!selectedTopics.length) { statusLine.textContent = 'Select at least one new topic.'; return; }
-      const aiChoice = window.iSchoolAI?.getChoice(root);
-      if (!aiChoice?.provider || !aiChoice?.model) { statusLine.textContent = 'Choose an available AI provider and model before generating the discussion PowerPoint.'; return; }
-      submit.disabled = true; submit.textContent = 'Generating discussion…';
-      statusLine.textContent = 'Generating teaching explanations, examples, activities, and speaker notes from the reviewed slides…';
+      submit.disabled = true; submit.textContent = 'Building topic slides…';
+      statusLine.textContent = 'Preparing slides from the selected reviewed deck content…';
       try {
-        const discussionSchema = { type: 'object', properties: { slides: { type: 'array', minItems: 5, maxItems: 12, items: { type: 'object', properties: {
-          title: { type: 'string' }, body: { type: 'array', minItems: 1, maxItems: 5, items: { type: 'string' } },
-          layout: { type: 'string', enum: layoutValues }, visualKind: { type: 'string', enum: visualValues }, visualBrief: { type: 'string' }, speakerNotes: { type: 'string', minLength: 80 },
-        }, required: ['title', 'body', 'layout', 'visualKind', 'visualBrief', 'speakerNotes'] } } }, required: ['slides'] };
-        const sourceSlides = slides.map((slide, index) => ({ slide: index + 1, title: slide.title, body: slide.body, speakerNotes: String(slide.speakerNotes || '').slice(0, 1000), layout: slide.layout }));
-        const topicBrief = selectedTopics.map((topic) => ({ topic: topic.name, sourceSlides: `${topic.slideStart}-${topic.slideEnd}`, reason: topic.rationale }));
-        const planSessions = (plan.sessions || []).map((session, index) => ({ session: index + 1, objectives: session.objectives || [] }));
-        const discussionPrompt = `Create a teacher-led discussion PowerPoint for the selected topics from this reviewed lesson deck. Subject: ${plan.meta?.subject || ''}. Grade: ${plan.meta?.gradeLevel || ''}. Lesson: ${plan.meta?.lessonTitle || ''}. Lesson focus: ${plan.meta?.topic || ''}. Competency: ${plan.meta?.competency || ''}. Objectives: ${JSON.stringify(planSessions)}. Selected topics and source slide ranges: ${JSON.stringify(topicBrief)}. Reviewed source slides: ${JSON.stringify(sourceSlides)}. Return 5 to 12 slides: one cover titled "Topic Discussion: ${selectedTopics.map((topic) => topic.name).join('; ')}", one short prior-knowledge hook, at least one clear teaching slide for each selected topic, a guided application activity, a check for understanding, and a concise recap or exit ticket; combine the last sections if needed. Learner-facing slide body must contain 2 to 5 concise points. For every selected topic, put a useful 100 to 180 word teacher-led discussion in the relevant slide speakerNotes: explain the idea in grade-appropriate language, connect it to a concrete example supported by the source deck, include a question to ask and an expected answer, and note one likely misconception with a correction. Keep the speaker notes instructional and detailed enough to teach from. Use only facts supported by the saved lesson, objectives, and reviewed slide content; flag an example as illustrative if it is not stated in the source. Do not invent curriculum codes, sources, statistics, or learner information. Choose a supported layout from ${layoutValues.join(', ')} and visual type from ${visualValues.join(', ')} for each slide. Make the first slide a cover. Return JSON only.`;
-        const discussion = await requestAiJson(discussionPrompt, discussionSchema);
-        const discussionSlides = normalizeSlides(Array.isArray(discussion.slides) ? discussion.slides : []);
-        if (discussionSlides.length < 5 || discussionSlides.length > 12) throw new Error('The topic discussion PowerPoint needs between 5 and 12 slides. Generate it again.');
-        submit.textContent = 'Building PowerPoint…';
-        statusLine.textContent = 'Building the topic discussion PowerPoint; the reviewed source deck will stay unchanged…';
-        const discussionTopicNames = selectedTopics.map((topic) => topic.name);
-        const discussionPlan = { ...plan, meta: { ...plan.meta, topic: discussionTopicNames.join(' · '), competency: plan.meta?.competency || discussionTopicNames.join(', ') } };
+        const discussionSlides = normalizeSlides([
+          { title: 'Topic discussion', layout: 'cover', visualKind: 'diagram', body: selectedTopics.map((topic) => topic.name), visualBrief: 'A title slide listing the selected lesson topics.', speakerNotes: 'Use the selected reviewed lesson topics as the discussion focus.' },
+          ...selectedTopics.map((topic) => {
+            const source = slides.slice(topic.slideStart - 1, topic.slideEnd);
+            const points = [...new Set(source.flatMap((slide) => [slide.title, ...(Array.isArray(slide.body) ? slide.body : [])]).map((value) => String(value || '').trim()).filter(Boolean))].slice(0, 5);
+            const sourceNotes = source.map((slide, index) => [`Source slide ${topic.slideStart + index}: ${slide.title}`, ...(Array.isArray(slide.body) ? slide.body : []), String(slide.speakerNotes || '')].filter(Boolean).join('\n')).join('\n\n');
+            return {
+              title: topic.name,
+              layout: 'concept',
+              visualKind: source[0]?.visualKind || 'diagram',
+              body: points.length ? points : ['[Teacher: add discussion points from the selected reviewed slide range.]'],
+              visualBrief: source.map((slide) => String(slide.visualBrief || '').trim()).filter(Boolean).join(' · ').slice(0, 240),
+              speakerNotes: `Selected source slides ${topic.slideStart}–${topic.slideEnd}. Review these source notes and add any discussion prompts you want to use.\n\n${sourceNotes}`,
+            };
+          }),
+        ]);
+        const discussionPlan = { ...plan, meta: { ...(plan.meta || {}), topic: selectedTopics.map((topic) => topic.name).join(' · ') } };
         const presentationBlob = await buildPresentation(discussionSlides, discussionPlan);
-        const downloadLink = make('a', 'button button-quiet', 'Download topic discussion PowerPoint');
+        const body = new FormData();
+        body.append('_tab', root.dataset.csrfTab || ''); body.append('_csrf', root.dataset.csrfToken || '');
+        body.append('action', 'add_generated_topics'); body.append('lesson_plan_id', planId); body.append('topics_json', JSON.stringify(selectedTopics.map((topic) => topic.name)));
+        statusLine.textContent = 'Adding selected topics to Topic Progress…';
+        const response = await fetch(root.dataset.topicSaveUrl || 'teacher_topic_progress_save.php', { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json' }, body });
+        const result = await response.json();
+        if (!response.ok || !result.ok) throw new Error(result.error || 'The topics could not be added.');
+        existingTopics.push(...(Array.isArray(result.added) ? result.added : []));
+        const downloadLink = make('a', 'button button-quiet', 'Download topic slides PowerPoint');
         downloadLink.href = URL.createObjectURL(presentationBlob);
         downloadLink.download = topicDiscussionFilename(selectedTopics);
         topicSuggestions.querySelector('[data-topic-discussion-download]')?.remove();
         downloadLink.dataset.topicDiscussionDownload = '';
         form.append(downloadLink);
-        statusLine.textContent = 'Discussion PowerPoint ready. Saving the selected topic titles to Topic Progress…';
-        const body = new FormData();
-        body.append('_tab', root.dataset.csrfTab || ''); body.append('_csrf', root.dataset.csrfToken || '');
-        body.append('action', 'add_generated_topics'); body.append('lesson_plan_id', planId); body.append('topics_json', JSON.stringify(selectedTopics.map((topic) => topic.name)));
-        const response = await fetch(root.dataset.topicSaveUrl || 'teacher_topic_progress_save.php', { method: 'POST', credentials: 'same-origin', headers: { Accept: 'application/json' }, body });
-        const result = await response.json();
-        if (!response.ok || !result.ok) throw new Error(result.error || 'The topics could not be added.');
-        statusLine.textContent = `${result.message}${result.skipped ? ` ${result.skipped} duplicate${result.skipped === 1 ? '' : 's'} skipped.` : ''} The discussion PowerPoint is ready to download; teacher explanations are in the speaker notes.`;
-        existingTopics.push(...(Array.isArray(result.added) ? result.added : []));
-        submit.textContent = 'Topics and PowerPoint ready';
+        const openTopics = make('a', 'button button-quiet', 'Open Topic Progress');
+        openTopics.href = root.dataset.topicProgressUrl || 'teacher_topic_progress.php';
+        form.append(openTopics);
+        statusLine.textContent = `${result.message}${result.skipped ? ` ${result.skipped} duplicate${result.skipped === 1 ? '' : 's'} skipped.` : ''} The editable PowerPoint uses the selected source content.`;
         downloadLink.click();
-        const link = make('a', 'button button-quiet', 'Open Topic Progress'); link.href = root.dataset.topicProgressUrl || 'teacher_topic_progress.php'; form.append(link);
+        submit.textContent = 'Topics and PowerPoint ready';
       } catch (error) {
-        statusLine.textContent = error.message || 'The topics could not be added.';
+        statusLine.textContent = error.message || 'The topics or PowerPoint could not be created.';
         submit.disabled = false;
-        submit.textContent = 'Generate discussion PowerPoint & add topics';
+        submit.textContent = 'Build topic slides & add topics';
       }
     });
     topicSuggestions.append(form);
   };
 
-  createTopicsButton?.addEventListener('click', async () => {
+  createTopicsButton?.addEventListener('click', () => {
     if (!serverReviewedAt || !slides.length) return;
-    const aiChoice = window.iSchoolAI?.getChoice(root);
-    if (!aiChoice?.provider || !aiChoice?.model) { if (reviewStatus) reviewStatus.textContent = 'Connect and test an AI provider in AI Connections, then choose an available model.'; return; }
-    createTopicsButton.disabled = true; createTopicsButton.textContent = 'Generating topics…';
-    if (reviewStatus) reviewStatus.textContent = 'Grouping the reviewed slides into teachable topics…';
-    const schema = { type: 'object', properties: { topics: { type: 'array', minItems: 1, maxItems: 6, items: { type: 'object', properties: { name: { type: 'string' }, slideStart: { type: 'integer' }, slideEnd: { type: 'integer' }, rationale: { type: 'string' } }, required: ['name', 'slideStart', 'slideEnd', 'rationale'] } } }, required: ['topics'] };
-    const planSessions = (plan.sessions || []).map((session, index) => ({ session: index + 1, objectives: session.objectives || [] }));
-    const slideBrief = slides.map((slide, index) => ({ slide: index + 1, title: slide.title, body: slide.body, layout: slide.layout }));
-    const prompt = `Suggest 1 to 6 distinct teacher-trackable topics for this lesson plan, grouping slide sections into coherent learning chunks. Subject: ${plan.meta?.subject || ''}. Grade: ${plan.meta?.gradeLevel || ''}. Lesson title: ${plan.meta?.lessonTitle || ''}. Lesson focus: ${plan.meta?.topic || ''}. Competency: ${plan.meta?.competency || ''}. Session objectives: ${JSON.stringify(planSessions)}. Existing tracked topics (avoid duplicates and close paraphrases): ${JSON.stringify(existingTopics)}. Reviewed slide outline: ${JSON.stringify(slideBrief)}. Use only meaningful teachable concepts aligned to objectives. Do not create topics for a cover, hook, instructions, activity, practice, assessment, recap, or summary. Group slides when they teach one coherent concept; do not make one topic per slide. If the deck covers only the existing topic, return a new, specific teachable subtopic only when the slides clearly support it; otherwise return the lesson focus as one suggestion and let the teacher skip it. Return concise topic names, inclusive slide number ranges, and a short rationale. Do not invent curriculum objectives or facts.`;
-    try {
-      const result = await requestAiJson(prompt, schema);
-      renderTopicSuggestions(result.topics || []);
-      if (reviewStatus) reviewStatus.textContent = 'Select the topics you want; the next step creates their discussion PowerPoint and adds them to Topic Progress.';
-    } catch (error) {
-      if (reviewStatus) reviewStatus.textContent = error.message || 'Topic suggestions could not be generated.';
-    } finally {
-      createTopicsButton.disabled = false;
-      createTopicsButton.textContent = 'Create topics from deck';
+    const excludedLayouts = new Set(['cover', 'activity', 'check', 'summary']);
+    let candidates = slides.map((slide, index) => ({ slide, index })).filter(({ slide }) => !excludedLayouts.has(slide.layout));
+    if (!candidates.length) candidates = slides.map((slide, index) => ({ slide, index })).slice(1);
+    const suggestions = candidates.slice(0, 6).map(({ slide, index }) => ({
+      name: String(slide.title || `Lesson slide ${index + 1}`).trim(),
+      slideStart: index + 1,
+      slideEnd: index + 1,
+      rationale: 'Topic name and source range come from this reviewed slide. Rename or skip it as needed.',
+    }));
+    if (!suggestions.length) {
+      if (reviewStatus) reviewStatus.textContent = 'This deck has no slide titles to select as topics yet.';
+      return;
     }
+    renderTopicSuggestions(suggestions);
+    if (reviewStatus) reviewStatus.textContent = 'Select or rename titles from the reviewed deck, then add them to Topic Progress.';
   });
-
   renderSlides();
   updateReviewControls();
 })();

@@ -8,7 +8,7 @@ $researchClassLearners = teacher_research_teacher_class_learners($pdo, (int)$use
 $researchRecipientSharingReady = teacher_research_document_recipients_ready($pdo);
 $researchIdentity = teacher_research_identity($pdo, $user);
 ?>
-<section class="research-workspace" data-research-workspace data-ai-context data-ai-endpoint="<?= e(tab_url('teacher_ai.php')) ?>" data-ai-csrf="<?= e(csrf_token()) ?>" data-ai-csrf-tab="<?= e(current_tab_id()) ?>">
+<section class="research-workspace" data-research-workspace>
     <?php if ($researchNotice): ?><div class="portal-flash" role="status"><?= e($researchNotice) ?></div><?php endif; ?>
     <?php if ($error !== ''): ?><div class="portal-flash portal-flash-error" role="alert"><?= e($error) ?></div><?php endif; ?>
     <?php if (!$researchReady): ?>

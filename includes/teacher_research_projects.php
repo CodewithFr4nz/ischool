@@ -52,7 +52,7 @@ function teacher_research_template_definitions(): array
             'description' => 'Explore a research problem using the official basic research outline.',
             'sections' => [
                 ['id' => 'introduction_rationale', 'title' => 'I. Introduction and Rationale', 'fields' => [$field('introduction_rationale', 'Introduction and rationale', true, 8000, 'Describe the local context, evidence, research gap, and why the study matters.')]],
-                ['id' => 'literature_review', 'title' => 'II. Literature Review', 'fields' => [$field('literature_review', 'Literature review and source notes', true, 12000, 'Use verified sources or notes you provide. The selected AI model is instructed not to invent citations or findings.')]],
+                ['id' => 'literature_review', 'title' => 'II. Literature Review', 'fields' => [$field('literature_review', 'Literature review and source notes', true, 12000, 'Use verified sources or notes you provide. This template does not create citations or findings.')]],
                 ['id' => 'research_questions', 'title' => 'III. Research Questions', 'fields' => [$field('research_questions', 'Research questions', true, 6000, 'List the questions the study will answer.')]],
                 ['id' => 'scope_limitations', 'title' => 'IV. Scope and Limitation', 'fields' => [$field('scope_limitations', 'Scope and limitations', true, 6000, 'State the setting, coverage, period, and known constraints.')]],
                 ['id' => 'research_methodology', 'title' => 'V. Research Methodology', 'fields' => [
@@ -63,7 +63,7 @@ function teacher_research_template_definitions(): array
                 ['id' => 'timetable', 'title' => 'VI. Timetable / Gantt Chart', 'table' => $table([$column('activity', 'Activity', 'textarea'), $column('start', 'Start'), $column('end', 'End'), $column('responsible', 'Responsible person'), $column('output', 'Expected output', 'textarea')])],
                 ['id' => 'cost_estimates', 'title' => 'VII. Cost Estimates', 'table' => $table([$column('item', 'Item / expense'), $column('quantity', 'Quantity'), $column('unit_cost', 'Unit cost', 'currency'), $column('amount', 'Amount', 'currency'), $column('funding_source', 'Funding source')])],
                 ['id' => 'dissemination_advocacy', 'title' => 'VIII. Plans for Dissemination and Advocacy', 'fields' => [$field('dissemination_advocacy', 'Dissemination and advocacy plan', true, 6000)]],
-                ['id' => 'references', 'title' => 'IX. References', 'fields' => [$field('references', 'References', true, 10000, 'Enter references you have verified. AI may organize supplied references but must not create them.')]],
+                ['id' => 'references', 'title' => 'IX. References', 'fields' => [$field('references', 'References', true, 10000, 'Enter references you have verified. This template does not create citations.')]],
             ],
         ],
         'action_research' => [
@@ -81,7 +81,7 @@ function teacher_research_template_definitions(): array
                 ['id' => 'work_plan_timelines', 'title' => 'V. Action Research Work Plan and Timelines', 'table' => $table([$column('activity', 'Activity', 'textarea'), $column('timeframe', 'Timeline'), $column('responsible', 'Responsible person'), $column('output', 'Expected output', 'textarea')])],
                 ['id' => 'action_cost_estimates', 'title' => 'VI. Cost Estimates', 'table' => $table([$column('item', 'Item / expense'), $column('quantity', 'Quantity'), $column('unit_cost', 'Unit cost', 'currency'), $column('amount', 'Amount', 'currency'), $column('funding_source', 'Funding source')])],
                 ['id' => 'dissemination_utilization', 'title' => 'VII. Plans for Dissemination and Utilization', 'fields' => [$field('dissemination_utilization', 'Dissemination and utilization plan', true, 6000)]],
-                ['id' => 'action_references', 'title' => 'VIII. References', 'fields' => [$field('action_references', 'References', true, 10000, 'Enter references you have verified. AI must not create citations.')]],
+                ['id' => 'action_references', 'title' => 'VIII. References', 'fields' => [$field('action_references', 'References', true, 10000, 'Enter references you have verified. This template does not create citations.')]],
             ],
         ],
         'project_innovation' => [

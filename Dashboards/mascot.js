@@ -77,7 +77,7 @@
       { q: 'Where are the school budget tools?', a: 'Use Add a budget to set up a budget and funding source, Budget allocation to assign funds to categories, Record an expense to enter spending, and Budget records to review saved budgets and expenses.' }
     ],
     subject_coordinator: [
-      { q: 'Which lesson plans appear in my review queue?', a: 'The queue shows plans waiting for Subject Coordinator review. The current system does not filter this queue by assigned subject, so check each plan’s subject and grade before reviewing it.' },
+      { q: 'Which lesson plans appear in my review queue?', a: 'Your queue shows plans waiting for review from your school in the subjects assigned to you. A School Head can assign several subjects to one coordinator or share a subject between coordinators.' },
       { q: 'How do I review or return a lesson plan?', a: 'Open a plan and review its subject, grade, topic, sessions, and AI-use declaration. Approve it to send it to the School Head, or return it to the Teacher with a clear note for revision.' },
       { q: 'Where can I see past review decisions?', a: 'Open Review history from the coordinator navigation to see recorded review activity and notes.' },
       { q: 'Can I edit a Teacher’s lesson plan?', a: 'No. Reviewers record a decision; if a plan needs changes, return it to the Teacher with a note. The Teacher revises and resubmits it.' },

@@ -290,12 +290,12 @@ function teacher_lesson_plan_topic_add(PDO $pdo, int $teacherId, int $lessonPlan
 function teacher_lesson_plan_topics_add_generated(PDO $pdo, int $teacherId, int $lessonPlanId, array $rawTopics): array
 {
     teacher_lesson_plan_progress_require_approved_plan($pdo, $teacherId, $lessonPlanId);
-    if (!$rawTopics || count($rawTopics) > 6) throw new DomainException('Generate between 1 and 6 topic suggestions.');
+    if (!$rawTopics || count($rawTopics) > 6) throw new DomainException('Add between 1 and 6 topic names.');
     $topics = [];
     foreach ($rawTopics as $rawTopic) {
         if (!is_scalar($rawTopic)) continue;
         $topic = trim((string)$rawTopic);
-        if ($topic === '' || mb_strlen($topic) > 180) throw new DomainException('Generated topic names must be 180 characters or fewer.');
+        if ($topic === '' || mb_strlen($topic) > 180) throw new DomainException('Topic names must be 180 characters or fewer.');
         $key = mb_strtolower(preg_replace('/\s+/u', ' ', $topic) ?? $topic);
         $topics[$key] = $topic;
     }

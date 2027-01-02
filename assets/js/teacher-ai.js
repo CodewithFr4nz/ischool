@@ -194,5 +194,14 @@
   window.iSchoolAI = { generateJson, cancelGeneration: (host, requestId) => request(host, { action: 'cancel_generate', requestId }), supportsCancellation: () => cancellationAvailable, getChoice: (host) => selected(host?.querySelector?.('[data-ai-model-picker]') || document.querySelector('[data-ai-model-picker]')), reload: async (host) => { catalogPromise = null; catalog = null; cancellationAvailable = false; return loadCatalog(host, true); } };
 
   if (apiRoot?.matches('[data-ai-settings]')) initializeSettings(apiRoot);
-  document.querySelectorAll('[data-ai-model-picker]').forEach(initializePicker);
+  document.querySelectorAll('[data-ai-model-picker]').forEach(picker => {
+    const options = picker.closest('[data-optional-ai]');
+    if (!options || options.open) { initializePicker(picker); return; }
+    function onToggle() {
+      if (!options.open) return;
+      options.removeEventListener('toggle', onToggle);
+      initializePicker(picker);
+    }
+    options.addEventListener('toggle', onToggle);
+  });
 })();

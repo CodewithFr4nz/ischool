@@ -46,6 +46,10 @@ function ilaw_lesson_plan_classroom_context(array $sourceMeta): array
 {
     return [
         'learningEnvironment' => ilaw_lesson_plan_text($sourceMeta['learningEnvironment'] ?? '', 2000, 'learning environment'),
+        'draftMethod' => ilaw_lesson_plan_text($sourceMeta['draftMethod'] ?? '', 40, 'draft method'),
+        'libraryRevision' => ilaw_lesson_plan_text($sourceMeta['libraryRevision'] ?? '', 80, 'activity library revision'),
+        'guidedActivity' => ilaw_lesson_plan_text($sourceMeta['guidedActivity'] ?? '', 2000, 'classroom activity'),
+        'guidedEvidence' => ilaw_lesson_plan_text($sourceMeta['guidedEvidence'] ?? '', 2000, 'assessment evidence'),
         'availableTechnology' => ilaw_lesson_plan_text($sourceMeta['availableTechnology'] ?? '', 2000, 'available technology'),
         'teacherSkills' => ilaw_lesson_plan_text($sourceMeta['teacherSkills'] ?? '', 2000, 'teaching skills and approaches'),
         'culturalContext' => ilaw_lesson_plan_text($sourceMeta['culturalContext'] ?? '', 2000, 'cultural and language context'),

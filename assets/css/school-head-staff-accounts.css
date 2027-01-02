@@ -13,12 +13,23 @@
 .school-head-subject-catalog-list li { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 9px 11px; border: 1px solid #e8edf2; border-radius: 9px; background: #fff; }
 .school-head-subject-catalog-list li b { color: #284768; }
 .school-head-subject-catalog-list li span { color: #657995; text-align: right; }
-.school-head-staff-subject-select { min-height: 132px !important; padding: 7px 10px !important; }
 .school-head-password-table-wrap { overflow-x: auto; }
 .school-head-password-table { min-width: 940px; }
 .school-head-password-table td { vertical-align: top; }
 .school-head-coordinator-subject-form { display: grid; gap: 7px; margin-top: 9px; }
-.school-head-coordinator-subject-form select { min-width: 190px; min-height: 86px; padding: 6px 8px; border: 1px solid #dbe4ef; border-radius: 8px; background: #fff; color: #284768; }
+.school-head-coordinator-subject-picker { display: grid; gap: 8px; min-width: 0; margin: 0 0 8px; padding: 10px; border: 1px solid #dbe4ef; border-radius: 9px; background: #fff; }
+.school-head-coordinator-subject-picker legend { padding: 0 4px; color: #284768; font-size: 12px; font-weight: 800; }
+.school-head-coordinator-subject-picker[disabled] { opacity: .62; }
+.school-head-coordinator-subject-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 6px; max-height: 190px; overflow: auto; }
+.school-head-coordinator-subject-option { display: flex; align-items: center; gap: 7px; min-width: 0; padding: 7px 8px; border: 1px solid #e5ebf2; border-radius: 7px; background: #f9fbfd; color: #284768; font-size: 12px; cursor: pointer; }
+.school-head-coordinator-subject-option input { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: #1767a5; }
+.school-head-coordinator-subject-option span { min-width: 0; overflow-wrap: anywhere; }
+.school-head-coordinator-subject-option small { margin-left: auto; color: #657995; white-space: nowrap; }
+.school-head-coordinator-subject-picker .field-hint { margin: 0; }
+.school-head-coordinator-subject-picker.is-compact { min-width: 205px; padding: 8px; }
+.school-head-coordinator-subject-picker.is-compact .school-head-coordinator-subject-options { grid-template-columns: 1fr; max-height: 128px; }
+.school-head-coordinator-subject-picker.is-compact .school-head-coordinator-subject-option { padding: 5px 6px; }
+.school-head-coordinator-subject-picker.is-compact .field-hint { font-size: 10px; }
 .school-head-coordinator-subject-form .button,
 .school-head-staff-status-form .button { min-height: 32px; padding: 0 10px; font-size: 10px; }
 .school-head-password-form { display: grid; gap: 7px; min-width: 190px; }

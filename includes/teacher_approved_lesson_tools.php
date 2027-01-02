@@ -302,6 +302,7 @@ function teacher_lesson_tos_validate(string $json): array
             'options' => $normalizedOptions,
             'correctOption' => $correctOption,
             'answer' => $text($question['answer'] ?? '', 1000, 'suggested answer'),
+            'outlineItem' => ($question['outlineItem'] ?? false) === true,
         ];
     }
     return $data;

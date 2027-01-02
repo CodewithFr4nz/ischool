@@ -131,7 +131,8 @@
     options: row.querySelector('[data-question-type]').value === 'Multiple Choice' ? Array.from(row.querySelectorAll('[data-question-option]')).map((input) => input.value.trim()) : [],
     correctOption: row.querySelector('[data-question-type]').value === 'Multiple Choice' ? row.querySelector('[data-question-correct-option]').value : '',
     answer: row.querySelector('[data-question-answer]').value.trim(),
-  })).filter((item) => item.question || item.answer);
+    outlineItem: row.dataset.tosOutlineItem === '1',
+  })).filter((item) => item.question || item.answer || item.outlineItem);
   const currentParts = () => Array.from(parts.querySelectorAll('[data-tos-part-row]')).map((row) => ({
     type: row.querySelector('[data-part-type]').value,
     items: Math.max(0, Math.round(Number(row.querySelector('[data-part-items]').value) || 0)),
@@ -148,7 +149,6 @@
     learningArea: fields.learningArea.value.trim(),
     totalItems: totalItems(),
     language: fields.language.value,
-    instructions: fields.instructions.value.trim(),
     learnerDirections: fields.learnerDirections?.value.trim() || '',
     lessonPlanIds: selectedPlans().map((plan) => Number(plan.id)),
     competencies: currentCompetencies(),
@@ -186,7 +186,7 @@
   };
   const updateMaterialActions = () => {
     const tosId = Number(root.dataset.savedTosId || 0);
-    const hasQuestions = Array.from(questions.querySelectorAll('[data-tos-question-row]')).some((row) => Boolean(row.querySelector('[data-question-text]')?.value.trim()));
+    const hasQuestions = Array.from(questions.querySelectorAll('[data-tos-question-row]')).some((row) => row.dataset.tosOutlineItem === '1' || Boolean(row.querySelector('[data-question-text]')?.value.trim()));
     const questionsPageLink = document.querySelector('[data-tos-open-questions]');
     if (questionsPageLink) {
       questionsPageLink.hidden = tosId < 1 || !hasQuestions;
@@ -412,6 +412,7 @@
   };
   const addQuestion = (value = {}) => {
     const row = make('article', 'tos-question-row'); row.dataset.tosQuestionRow = '';
+    if (value.outlineItem === true) row.dataset.tosOutlineItem = '1';
     const heading = make('div', 'tos-question-heading');
     heading.append(make('span', 'tos-question-number', `Item ${questions.children.length + 1}`));
     const itemType = make('select', 'tos-question-type'); itemType.dataset.questionType = ''; itemType.setAttribute('aria-label', 'Question format');
@@ -479,8 +480,6 @@
     const empty = root.querySelector('[data-tos-paper-empty]');
     empty.hidden = visibleQuestions.length > 0;
     root.querySelector('[data-tos-questions-empty]').hidden = questions.children.length > 0;
-    const generateChoicesButton = root.querySelector('[data-tos-generate-choices]');
-    if (generateChoicesButton) generateChoicesButton.hidden = !visibleQuestions.some((item) => item.itemType === 'Multiple Choice' && (!(Array.isArray(item.options) && item.options.length === 4 && item.options.every((option) => String(option || '').trim())) || !['A', 'B', 'C', 'D'].includes(String(item.correctOption || '').toUpperCase())));
   };
   const refreshQuestionNumbers = () => questions.querySelectorAll('.tos-question-number').forEach((node, index) => { node.textContent = `Item ${index + 1}`; });
   const table = (heads, rows) => {
@@ -536,7 +535,7 @@
       preview.append(make('h4', 'tos-preview-title', data.testTitle || 'Table of Specifications'));
       preview.append(make('p', 'tos-preview-meta', [data.school, data.schoolId ? `School ID ${data.schoolId}` : '', data.quarter, data.schoolYear].filter(Boolean).join(' · ')));
       preview.append(make('p', 'tos-preview-meta', [data.gradeLevel, data.learningArea, `Teacher: ${root.dataset.teacher || ''}`].filter(Boolean).join(' · ')));
-      preview.append(make('p', 'tos-blueprint-note', 'TOS blueprint · this competency and item distribution is the reference plan. Open the Generated questions & answers page to review and edit assessment items.'));
+      preview.append(make('p', 'tos-blueprint-note', 'TOS blueprint · this competency and item distribution is the reference plan. Open the Question outline & answer key page to complete and edit assessment items.'));
       const tableWrap = make('div', 'tos-matrix-wrap'); tableWrap.append(table(headers, [...rows, totals])); preview.append(tableWrap);
       if (data.testParts.length) preview.append(make('p', 'tos-preview-meta tos-preview-parts', `Test parts: ${data.testParts.map((part) => `${part.type} (${part.items})`).join(' · ')}`));
       if (data.instructions) { preview.append(make('h4', 'tos-preview-subhead', 'Instructions')); preview.append(make('p', 'tos-preview-meta', data.instructions)); }
@@ -583,14 +582,12 @@
     setCompetencyStatus(`Plan details added from ${count} lesson plan${count === 1 ? '' : 's'}. Review the competencies and days taught.`, 'ready');
     update();
   };
-  const aiText = async (prompt, schema) => window.iSchoolAI.generateJson(root, prompt, schema);
-
     Object.entries(fields).forEach(([name, field]) => {
     const defaults = {
       school: saved.school ?? seed.school ?? '', schoolId: saved.schoolId ?? seed.schoolId ?? '',
       quarter: saved.quarter ?? 'All terms', schoolYear: saved.schoolYear ?? seed.schoolYear ?? `${new Date().getFullYear()}-${new Date().getFullYear() + 1}`,
       testTitle: saved.testTitle ?? 'Summative Test - All terms', gradeLevel: saved.gradeLevel ?? '', learningArea: saved.learningArea ?? '',
-      totalItems: saved.totalItems ?? 40, language: saved.language ?? 'English', instructions: saved.instructions ?? '', learnerDirections: saved.learnerDirections ?? '',
+      totalItems: saved.totalItems ?? 40, language: saved.language ?? 'English', learnerDirections: saved.learnerDirections ?? '',
     };
     if (defaults[name] !== undefined) field.value = String(defaults[name]);
     field.addEventListener('input', () => {
@@ -753,240 +750,31 @@
     }
     update();
   });
-  root.querySelector('[data-tos-read-competencies]')?.addEventListener('click', async (event) => {
-    const aiChoice = window.iSchoolAI?.getChoice(root); const context = planContext(); const chosen = context.chosen;
-    if (!aiChoice?.provider || !aiChoice?.model) { setCompetencyStatus('Connect and test an AI provider in AI Connections, then choose an available model.', 'error'); return; }
-    if (!chosen.length) { setCompetencyStatus('Select at least one approved lesson plan first.', 'error'); return; }
-    if (!context.compatible) { setCompetencyStatus('Choose plans from one learning area and one grade level for each TOS.', 'error'); return; }
-    const button = event.currentTarget; const buttonLabel = button.textContent; button.disabled = true; button.setAttribute('aria-busy', 'true'); button.textContent = 'Reading competencies…'; setCompetencyStatus('Your selected AI model is reading the approved plans and extracting competencies. This can take a few moments.', 'loading');
-    const schema = { type: 'object', properties: { competencies: { type: 'array', minItems: 1, maxItems: 40, items: { type: 'object', properties: { competency: { type: 'string' }, code: { type: 'string' }, days: { type: 'number' } }, required: ['competency', 'code', 'days'] } } }, required: ['competencies'] };
-    const source = chosen.map((plan) => ({ title: plan.title, subject: plan.subject, gradeLevel: plan.gradeLevel, competency: plan.competency, sessions: plan.sessions }));
-    const teachingDays = Math.max(1, chosen.reduce((sum, plan) => sum + (plan.sessions || []).length, 0));
-    const prompt = `Read the selected approved lesson plans for one end-of-term assessment. Extract only learning competencies supported by the plan text. Do not invent official codes; use an empty code when none is given. Distribute exactly ${teachingDays} teaching days across the competency rows using positive numbers. Plans: ${JSON.stringify(source)}. Return structured JSON only.`;
-    try {
-      const result = await aiText(prompt, schema);
-      if (!Array.isArray(result.competencies) || !result.competencies.length) throw new Error('The AI model did not find competencies in these plans.');
-      competencies.replaceChildren(); result.competencies.slice(0, 40).forEach((row) => addCompetency({ competency: String(row.competency || ''), code: String(row.code || ''), days: Number(row.days) > 0 ? Number(row.days) : 1 }));
-      update(); setCompetencyStatus('Competencies read from the selected plans. Verify wording, official codes, and days taught.', 'ready');
-    } catch (error) { setCompetencyStatus(error.message || 'The selected model could not read these plans. Check the connection and try again.', 'error'); }
-    finally { button.disabled = false; button.removeAttribute('aria-busy'); button.textContent = buttonLabel; }
-  });
-  const generationDialog = document.querySelector('[data-tos-generation-dialog]');
-  const generationLoading = generationDialog?.querySelector('[data-tos-generation-loading]');
-  const generationResult = generationDialog?.querySelector('[data-tos-generation-result]');
-  const generationMessage = generationDialog?.querySelector('[data-tos-generation-message]');
-  const generationClose = generationDialog?.querySelector('[data-tos-generation-close]');
-  const generationOpen = generationDialog?.querySelector('[data-tos-generation-open]');
-  const setGenerationLoading = (message) => {
-    if (!generationDialog) return;
-    generationLoading.hidden = false;
-    generationResult.hidden = true;
-    generationClose.hidden = true;
-    generationMessage.textContent = message;
-    if (!generationDialog.open) generationDialog.showModal();
-  };
-  const setGenerationResult = ({ success, title, message, openQuestions = false }) => {
-    if (!generationDialog) return;
-    generationLoading.hidden = true;
-    generationResult.hidden = false;
-    generationDialog.querySelector('[data-tos-generation-result-label]').textContent = success ? 'TEST DRAFT READY' : 'GENERATION NEEDS ATTENTION';
-    generationDialog.querySelector('[data-tos-generation-result-title]').textContent = title;
-    generationDialog.querySelector('[data-tos-generation-result-message]').textContent = message;
-    generationOpen.hidden = !openQuestions;
-    generationClose.hidden = false;
-    if (!generationDialog.open) generationDialog.showModal();
-    [generationOpen, generationClose].find((button) => !button.hidden)?.focus();
-  };
-  generationDialog?.addEventListener('cancel', (event) => {
-    if (!generationLoading.hidden) event.preventDefault();
-  });
-  generationClose?.addEventListener('click', () => generationDialog.close());
-  generationOpen?.addEventListener('click', () => {
-    if (questionsView) {
-      generationDialog.close();
-      setQuestionView('learner');
-      root.querySelector('[data-tos-learner-paper-view]')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      return;
-    }
-    const tosId = Number(root.dataset.savedTosId || 0);
-    if (tosId > 0) window.location.assign(routeWithParams(root.dataset.questionsUrl, { tos_id: tosId, view: 'questions' }));
-  });
-  root.querySelector('[data-tos-generate-choices]')?.addEventListener('click', async (event) => {
-    const button = event.currentTarget;
-    const aiChoice = window.iSchoolAI?.getChoice(root);
-    if (!aiChoice?.provider || !aiChoice?.model) {
-      setAutosaveStatus('Choose an available AI provider and model in the TOS settings before generating choices.', 'error');
-      return;
-    }
-    const rows = Array.from(questions.querySelectorAll('[data-tos-question-row]'));
-    const missingRows = rows.filter((row) => {
-      if (row.querySelector('[data-question-type]').value !== 'Multiple Choice') return false;
-      const choices = Array.from(row.querySelectorAll('[data-question-option]')).map((input) => input.value.trim());
-      const correctOption = row.querySelector('[data-question-correct-option]').value;
-      return choices.length !== 4 || choices.some((choice) => !choice) || !['A', 'B', 'C', 'D'].includes(correctOption);
-    });
-    if (!missingRows.length) { update(); return; }
-    const sourceItems = missingRows.map((row, index) => ({
-      itemNumber: rows.indexOf(row) + 1,
-      question: row.querySelector('[data-question-text]').value.trim(),
-      correctAnswer: row.querySelector('[data-question-answer]').value.trim(),
-    }));
-    if (sourceItems.some((item) => !item.correctAnswer)) {
-      setAutosaveStatus('Add a suggested answer for each item in the teacher answer key before generating its choices.', 'error');
-      return;
-    }
-    const letters = ['A', 'B', 'C', 'D'];
-    const schema = { type: 'object', properties: { questions: { type: 'array', items: { type: 'object', properties: { options: { type: 'object', properties: { A: { type: 'string' }, B: { type: 'string' }, C: { type: 'string' }, D: { type: 'string' } }, required: letters, additionalProperties: false }, correctOption: { type: 'string', enum: letters } }, required: ['options', 'correctOption'] } } }, required: ['questions'] };
-    const lessonPlanContext = selectedPlans().map((plan) => ({
-      title: plan.title, subject: plan.subject, gradeLevel: plan.gradeLevel, topic: plan.topic,
-      competency: plan.competency,
-      sessions: (Array.isArray(plan.sessions) ? plan.sessions : []).map((session) => ({ number: session.number, objectives: session.objectives })),
-    }));
-    const prompt = `Add choices to these existing multiple-choice questions without changing their question text. For each item, place its supplied correct answer text exactly once among four options A-D; do not change the correct answer wording. Write three concise, plausible, clearly incorrect distractors tied to the selected lesson-plan topic and objectives. Use nearby concepts or likely misconceptions from this same lesson, never unrelated facts. Keep choices parallel, mutually exclusive, and grammatically consistent with the stem. Avoid “all of the above” or “none of the above”, and distribute correct letters across A-D without a pattern. Return option text without letter labels; the interface adds A-D. Return one result per input item in the same order, with the correctOption letter. Lesson-plan context: ${JSON.stringify(lessonPlanContext)}. Subject: ${fields.learningArea.value.trim()}. Grade: ${fields.gradeLevel.value.trim()}. Language: ${fields.language.value}. Competencies: ${JSON.stringify(currentCompetencies())}. Items: ${JSON.stringify(sourceItems)}. Return structured JSON only.`;
-    let choicesApplied = false;
-    button.disabled = true; button.setAttribute('aria-busy', 'true');
-    try {
-      window.clearTimeout(autosaveTimer); autosavePending = null;
-      setGenerationLoading('Saving this TOS draft before generating choices…');
-      setAutosaveStatus('Saving this TOS draft before generating choices…', 'loading');
-      await sendAutosave(buildPayload());
-      setGenerationLoading('Generating A–D choices for the existing questions…');
-      const result = await aiText(prompt, schema);
-      if (!Array.isArray(result.questions) || result.questions.length !== sourceItems.length) throw new Error('The AI model did not return choices for every question. Your saved questions were kept.');
-      const preparedChoices = result.questions.map((item, index) => {
-        const rawOptions = item?.options || {};
-        const options = letters.map((letter, optionIndex) => String(Array.isArray(rawOptions) ? rawOptions[optionIndex] || '' : rawOptions[letter] || '').trim());
-        const correctOption = String(item?.correctOption || '').trim().toUpperCase().match(/\b([A-D])\b/)?.[1] || '';
-        const correctIndex = letters.indexOf(correctOption);
-        const correctAnswer = sourceItems[index].correctAnswer;
-        const distractors = options.filter((_, optionIndex) => optionIndex !== correctIndex).map((option) => option.toLocaleLowerCase());
-        if (options.some((option) => !option) || correctIndex < 0 || new Set(distractors).size !== 3 || distractors.includes(correctAnswer.toLocaleLowerCase())) {
-          throw new Error(`Choices for item ${sourceItems[index].itemNumber} were incomplete or duplicated. Existing questions were kept.`);
-        }
-        options[correctIndex] = correctAnswer;
-        return { options, correctOption };
-      });
-      preparedChoices.forEach((choiceSet, index) => {
-        const row = missingRows[index];
-        row.querySelectorAll('[data-question-option]').forEach((input, optionIndex) => { input.value = choiceSet.options[optionIndex]; });
-        row.querySelector('[data-question-correct-option]').value = choiceSet.correctOption;
-      });
-      choicesApplied = true;
-      update();
-      const updatedData = buildPayload();
-      persistLocalDraft(updatedData);
-      window.clearTimeout(autosaveTimer); autosavePending = null;
-      setGenerationLoading('Saving the new choices to this TOS draft…');
-      await sendAutosave(updatedData);
-      setAutosaveStatus('A–D choices saved to this TOS draft.', 'ready');
-      setGenerationResult({ success: true, title: 'Multiple-choice options are ready', message: 'A–D choices and the correct answer are saved with the existing questions. Open the learner paper to review them.', openQuestions: true });
-    } catch (error) {
-      if (choicesApplied) {
-        const updatedData = buildPayload();
-        persistLocalDraft(updatedData);
-        autosavePending = updatedData;
-        window.clearTimeout(autosaveTimer);
-        autosaveTimer = window.setTimeout(() => void flushAutosave(), 800);
-        setAutosaveStatus('The choices are kept in this browser and will sync automatically when possible.', 'error');
-      } else setAutosaveStatus(error.message || 'Could not generate choices for the saved questions.', 'error');
-      setGenerationResult({ success: false, title: choicesApplied ? 'Choices are ready to sync' : 'Choices could not be generated', message: choicesApplied ? 'The choices are available in this browser while account sync continues.' : `${error.message || 'Check the AI connection and try again.'} Your existing question text was kept.`, openQuestions: Number(root.dataset.savedTosId || 0) > 0 });
-    } finally { button.disabled = false; button.removeAttribute('aria-busy'); }
-  });
-  root.querySelector('[data-tos-generate-questions]')?.addEventListener('click', async (event) => {
-    const aiChoice = window.iSchoolAI?.getChoice(root); const data = buildPayload();
-    if (!aiChoice?.provider || !aiChoice?.model) { setStatus('Connect and test an AI provider in AI Connections, then choose an available model.', 'error'); return; }
+  root.querySelector('[data-tos-generate-questions]')?.addEventListener('click', () => {
+    const data = buildPayload();
     const selectedContext = planContext();
-    if (!selectedContext.compatible || !data.lessonPlanIds.length || data.learningArea.trim().toLocaleLowerCase() !== String(selectedContext.subject).trim().toLocaleLowerCase() || data.gradeLevel.trim().toLocaleLowerCase() !== String(selectedContext.grade).trim().toLocaleLowerCase() || !data.competencies.some((row) => row.competency)) { setStatus('Select plans for one learning area and grade, match the test details, then add or read competencies.', 'error'); return; }
+    const planDetailsMatch = data.learningArea.trim().toLocaleLowerCase() === String(selectedContext.subject).trim().toLocaleLowerCase()
+      && data.gradeLevel.trim().toLocaleLowerCase() === String(selectedContext.grade).trim().toLocaleLowerCase();
+    if (!selectedContext.compatible || !data.lessonPlanIds.length || !planDetailsMatch || !data.competencies.some((row) => row.competency)) {
+      setStatus('Select approved plans for one learning area and grade, use plan details, then review the competencies.', 'error');
+      return;
+    }
     const expected = data.totalItems;
     const generationTypes = data.testParts.flatMap((part) => Array.from({ length: Math.max(0, Math.round(Number(part.items) || 0)) }, () => part.type));
     if (data.testParts.reduce((sum, part) => sum + part.items, 0) !== expected || generationTypes.length !== expected) {
-      setStatus('Make the test-part counts add up to the total number of items before generating.', 'error');
+      setStatus('Make the test-part counts add up to the total number of items before building the outline.', 'error');
       return;
     }
-    const button = event.currentTarget; button.disabled = true; button.setAttribute('aria-busy', 'true');
-    setStatus('Your selected AI model is drafting sample questions and suggested answers…');
-    setGenerationLoading('Saving your TOS before question generation…');
-    const schema = { type: 'object', properties: { questions: { type: 'array', items: { type: 'object', properties: { question: { type: 'string' }, answer: { type: 'string' }, cognitiveLevel: { type: 'string' }, options: { type: 'object', properties: { A: { type: 'string' }, B: { type: 'string' }, C: { type: 'string' }, D: { type: 'string' } }, required: ['A', 'B', 'C', 'D'], additionalProperties: false }, correctOption: { type: 'string', enum: ['A', 'B', 'C', 'D', ''] } }, required: ['question', 'answer', 'cognitiveLevel', 'options', 'correctOption'] } } }, required: ['questions'] };
-    const generationBatchSize = 20;
-    const defaultLearnerDirections = generationTypes.every((type) => type === 'Multiple Choice')
-      ? 'Read each question carefully. Select the best answer and mark its letter.'
-      : generationTypes.every((type) => type === 'True or False')
-          ? 'Read each statement carefully. Mark True or False for each item.'
-          : 'Read each question carefully and follow the directions for each section.';
-    const buildGenerationPrompt = (batchTypes, offset) => `Draft exactly ${batchTypes.length} age-appropriate test items for a ${data.testTitle}, ${data.learningArea}, ${data.gradeLevel}. These are items ${offset + 1}–${offset + batchTypes.length} of ${expected}. Use only these competencies: ${JSON.stringify(data.competencies)}. Use this test-item format sequence in order: ${JSON.stringify(batchTypes)}. For every item whose format is Multiple Choice, write one clear question stem, exactly four concise options (A-D), one best answer, and three plausible, mutually exclusive distractors. Return option text without letter labels because the interface adds A-D. Set correctOption to the letter of the one best answer, and make answer a concise teacher-only explanation or suggested answer. Avoid “all of the above” and “none of the above”; keep options parallel and avoid clues. For every item whose format is True or False, write one clear declarative statement and set answer to exactly “True” or “False”. For non-multiple-choice items, return empty strings for options A-D and correctOption. Distribute items across these Revised Bloom cognitive levels and percentages: ${JSON.stringify(data.domains)}. Use ${data.language}. Learner-facing directions for the paper: ${data.learnerDirections || defaultLearnerDirections} Teacher instructions for drafting: ${data.instructions || 'Use clear, age-appropriate language.'} Return structured JSON only. These are drafts for a teacher to review.`;
-    let accountDraftSaved = false;
-    let generatedQuestionsApplied = false;
-    try {
-      window.clearTimeout(autosaveTimer);
-      autosavePending = null;
-      setGenerationLoading('Saving your TOS before question generation…');
-      setAutosaveStatus('Saving the TOS draft before using AI…', 'loading');
-      await sendAutosave(data);
-      accountDraftSaved = true;
-      const generatedQuestions = [];
-      for (let offset = 0; offset < expected; offset += generationBatchSize) {
-        const batchTypes = generationTypes.slice(offset, offset + generationBatchSize);
-        setGenerationLoading(`Generating test items ${offset + 1}–${offset + batchTypes.length} of ${expected}…`);
-        const result = await aiText(buildGenerationPrompt(batchTypes, offset), schema);
-        if (!Array.isArray(result.questions) || result.questions.length !== batchTypes.length) {
-          throw new Error(`The AI returned ${Array.isArray(result.questions) ? result.questions.length : 0} items for the ${batchTypes.length}-item batch. Existing questions were kept.`);
-        }
-        result.questions.forEach((item, index) => {
-          const itemNumber = offset + index + 1;
-          if (!item || typeof item.question !== 'string' || !item.question.trim()) throw new Error(`Item ${itemNumber} has no question text. Existing questions were kept.`);
-          const itemType = batchTypes[index];
-          const rawOptions = item.options || {};
-          const options = ['A', 'B', 'C', 'D'].map((letter, optionIndex) => String(Array.isArray(rawOptions) ? rawOptions[optionIndex] || '' : rawOptions[letter] || '').trim());
-          const correctOption = String(item.correctOption || '').trim().toUpperCase().match(/\b([A-D])\b/)?.[1] || '';
-          let answer = String(item.answer || '').trim();
-          if (itemType === 'Multiple Choice' && (options.some((option) => !option) || !correctOption)) {
-            throw new Error(`Item ${itemNumber} did not include four choices and one correct A-D answer. Existing questions were kept.`);
-          }
-          if (itemType === 'True or False') {
-            const trueFalseAnswer = answer.match(/^(true|false)[\s.!]*$/i)?.[1];
-            if (!trueFalseAnswer) throw new Error(`Item ${itemNumber} did not include a True or False answer. Existing questions were kept.`);
-            answer = trueFalseAnswer[0].toUpperCase() + trueFalseAnswer.slice(1).toLowerCase();
-          }
-          generatedQuestions.push({ ...item, answer, itemType, options: itemType === 'Multiple Choice' ? options : [], correctOption: itemType === 'Multiple Choice' ? correctOption : '' });
-        });
-      }
-      if (generatedQuestions.length !== expected) throw new Error(`The AI returned ${generatedQuestions.length} of ${expected} requested items. Existing questions were kept.`);
-      questions.replaceChildren();
-      generatedQuestions.forEach(addQuestion);
-      generatedQuestionsApplied = true;
-      update();
-      const generatedData = buildPayload();
-      persistLocalDraft(generatedData);
-      window.clearTimeout(autosaveTimer);
-      autosavePending = null;
-      setGenerationLoading('Saving the generated questions and answer key…');
-      await sendAutosave(generatedData);
-      setStatus('Draft questions and answers are saved. Review every item before use.', 'ready');
-      setGenerationResult({
-        success: true,
-        title: 'Your test and answer key are ready',
-        message: `All ${expected} requested items, including ${generationTypes.filter((type) => type === 'True or False').length} True or False items, are saved to this TOS draft. Open them to review the answer key and learner paper.`,
-        openQuestions: true,
-      });
-    } catch (error) {
-      setStatus(error.message || 'Question drafting failed. Check your key and retry.', 'error');
-      if (!accountDraftSaved) setAutosaveStatus(`The AI was not called because the TOS draft could not be saved. ${error.message || ''}`, 'error');
-      else if (generatedQuestionsApplied) {
-        persistLocalDraft(buildPayload());
-        setAutosaveStatus('The questions were generated but could not be synced to your account. They are kept in this browser.', 'error');
-      } else setAutosaveStatus('The TOS is saved to your account, but question generation did not finish. Your existing questions were kept.', 'error');
-      setGenerationResult({
-        success: false,
-        title: generatedQuestionsApplied ? 'Questions generated, save pending' : 'Questions were not generated',
-        message: generatedQuestionsApplied
-          ? `Your generated questions are available in this browser. ${error.message || 'Open questions to review them; account sync will continue automatically when possible.'}`
-          : `${error.message || 'Check the AI connection and try again.'} Your existing saved questions were kept.`,
-        openQuestions: accountDraftSaved,
-      });
-    }
-    finally { button.disabled = false; button.removeAttribute('aria-busy'); }
-  });
-  saveForm?.addEventListener('submit', (event) => {
+    const hasQuestionContent = Array.from(questions.querySelectorAll('[data-question-text], [data-question-answer], [data-question-option]')).some((field) => field.value.trim());
+    if (hasQuestionContent && !window.confirm('Replace the current assessment items with a new editable outline?')) return;
+    const levelCounts = distribute(expected, data.domains.map((domain) => domain.percent));
+    const levels = data.domains.flatMap((domain, index) => Array.from({ length: levelCounts[index] }, () => domain.label));
+    questions.replaceChildren();
+    generationTypes.forEach((itemType, index) => addQuestion({ itemType, cognitiveLevel: levels[index] || '', outlineItem: true }));
+    update();
+    scheduleAutosave(buildPayload(), true);
+    setStatus(`${expected} editable question forms added. Write the item text, choices, and teacher answer key before using the assessment.`, 'ready');
+  });  saveForm?.addEventListener('submit', (event) => {
     update();
     const data = buildPayload();
     const selectedContext = planContext();

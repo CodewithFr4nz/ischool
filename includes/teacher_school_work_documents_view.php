@@ -4,7 +4,7 @@ $schoolWorkDocumentRecipients = $schoolWorkDocumentReady ? school_work_document_
 $schoolWorkDocumentOutbox = $schoolWorkDocumentReady ? school_work_document_teacher_outbox($pdo, (int)$user['id']) : [];
 $schoolWorkDocumentNotice = $notice ?? flash('notice');
 ?>
-<section class="research-workspace school-work-document-page" data-research-workspace data-ai-context data-ai-endpoint="<?= e(tab_url('teacher_ai.php')) ?>" data-ai-csrf="<?= e(csrf_token()) ?>" data-ai-csrf-tab="<?= e(current_tab_id()) ?>">
+<section class="research-workspace school-work-document-page" data-research-workspace>
     <?php if ($schoolWorkDocumentNotice): ?><div class="portal-flash" role="status"><?= e($schoolWorkDocumentNotice) ?></div><?php endif; ?>
     <?php if ($error !== ''): ?><div class="portal-flash portal-flash-error" role="alert"><?= e($error) ?></div><?php endif; ?>
 
@@ -49,12 +49,11 @@ $schoolWorkDocumentNotice = $notice ?? flash('notice');
             <label class="research-wide">Send to<select name="recipient_user_id" data-school-work-document-recipient required <?= !$schoolWorkDocumentRecipients ? 'disabled' : '' ?>><option value="">Choose a subject coordinator or school head</option><?php foreach ($schoolWorkDocumentRecipients as $recipient): $roleLabel = $recipient['role'] === 'subject_coordinator' ? 'Subject Coordinator' : 'School Head'; $subjectLabel = $recipient['subjects'] ? ' · ' . implode(', ', $recipient['subjects']) : ''; ?><option value="<?= (int)$recipient['id'] ?>"><?= e($roleLabel . ' · ' . $recipient['full_name'] . $subjectLabel) ?></option><?php endforeach; ?></select><?php if (!$schoolWorkDocumentRecipients): ?><small>There are no active coordinators or school heads linked to your school yet.</small><?php endif; ?></label>
             <label class="research-wide">Purpose and context<textarea name="purpose_context" data-generated-document-context rows="3" maxlength="3000" placeholder="What is this document for? Add verified facts and the intended audience."></textarea></label>
             <label class="research-wide">Details to include<textarea name="details_text" data-generated-document-notes rows="4" maxlength="6000" placeholder="Add dates, actions, decisions, evidence, or other facts the draft must use. Avoid learner names and sensitive information."></textarea></label>
-            <label class="research-wide">Editable document draft<textarea name="document_body" data-generated-document-output rows="12" maxlength="16000" required placeholder="Write the document here, or use Draft with selected AI. Review every detail before sending."></textarea></label>
+            <label class="research-wide">Editable document draft<textarea name="document_body" data-generated-document-output rows="12" maxlength="16000" required placeholder="Build an outline from the verified details above, then edit it before sending."></textarea></label>
         </div>
-        <fieldset class="teacher-ai-picker" data-ai-model-picker><legend>Choose AI provider and model</legend><label>Provider<select data-ai-picker-provider disabled><option>Loading connections…</option></select></label><label>Model<select data-ai-picker-model disabled><option>Loading models…</option></select></label><p data-ai-picker-status role="status" aria-live="polite">Loading your connected providers.</p><a class="teacher-ai-picker-manage" href="<?= e(tab_url('account_settings.php?section=ai')) ?>">Manage AI connections ↗</a></fieldset>
-        <div class="document-authoring-notice">AI drafts are working drafts, not approved policies, official DepEd forms, or verified records. Check all facts and replace placeholders before sending.</div>
+        <div class="document-authoring-notice">The outline uses only your title and details. It is an editable working draft, not an approved policy, official DepEd form, or verified record. Check every fact before sending.</div>
         <div class="research-ai-draft-tools document-authoring-actions school-work-document-actions">
-            <button class="button button-primary" type="button" data-generate-school-document>Draft with selected AI</button>
+            <button class="button button-primary" type="button" data-generate-school-document>Build editable document</button>
             <button class="button button-quiet" type="button" data-download-school-document disabled>Download editable RTF</button>
             <button class="button button-quiet" type="button" data-print-school-document disabled>Print / Save as PDF</button>
             <button class="button button-primary" type="submit" data-send-school-document disabled>Send to reviewer</button>

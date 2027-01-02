@@ -118,7 +118,10 @@
 .teacher-interface .presentation-review-actions .button[data-pres-mark-reviewed]:hover:not(:disabled) { transform: translateY(-1px); border-color: #9fb9d8; background: #f2f7fd; box-shadow: 0 6px 14px rgba(25, 57, 94, .12); }
 .teacher-interface .presentation-review-actions .button[data-pres-mark-reviewed]:focus-visible { outline: 3px solid rgba(48, 105, 171, .25); outline-offset: 2px; }
 .teacher-interface .presentation-review-actions .button[data-pres-mark-reviewed]:disabled { border-color: #cfe5d6; background: #eef7f0; color: #2c6543; box-shadow: none; cursor: default; opacity: 1; }
+.presentation-download-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+.presentation-download-actions .button { margin: 0; }
 .presentation-tool [data-pres-autosave-status][data-state="error"] { color: #a33f48; }
+.presentation-tool [hidden] { display: none !important; }
 .presentation-tool [data-pres-retry-save] { align-self: flex-start; min-height: 34px; padding: 0 11px; font-size: .7rem; }
 .presentation-topic-suggestions { display: grid; gap: 11px; margin-top: 14px; padding: 14px; border: 1px solid #dce6f0; border-radius: 12px; background: #f8fafc; }
 .presentation-topic-suggestions-heading { display: grid; gap: 3px; }

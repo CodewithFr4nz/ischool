@@ -13,7 +13,7 @@ foreach ($researchProposals as $researchProposal) {
     if (isset($researchProposalCounts[$proposalStatus])) $researchProposalCounts[$proposalStatus]++;
 }
 ?>
-<section class="research-workspace research-proposal-workspace" data-research-workspace data-ai-context data-ai-endpoint="<?= e(tab_url('teacher_ai.php')) ?>" data-ai-csrf="<?= e(csrf_token()) ?>" data-ai-csrf-tab="<?= e(current_tab_id()) ?>" data-template-definitions="<?= e($researchTemplateJson ?: '{}') ?>" data-tab="<?= e(current_tab_id()) ?>">
+<section class="research-workspace research-proposal-workspace" data-research-workspace data-template-definitions="<?= e($researchTemplateJson ?: '{}') ?>" data-tab="<?= e(current_tab_id()) ?>">
     <?php if ($researchNotice): ?><div class="portal-flash" role="status"><?= e($researchNotice) ?></div><?php endif; ?>
     <?php if ($error !== ''): ?><div class="portal-flash portal-flash-error" role="alert"><?= e($error) ?></div><?php endif; ?>
     <?php if ($researchReady && !$researchReviewWorkflowReady): ?><div class="research-form-hint research-identity-hint">Coordinator-first submission is ready after applying <code>database/migrate_teacher_research_review_workflow.sql</code>. Drafts can still be edited and saved.</div><?php endif; ?>
@@ -24,9 +24,8 @@ foreach ($researchProposals as $researchProposal) {
         </section>
     <?php else: ?>
         <div class="research-workspace-top">
-            <div><h2>Turn your idea into a proposal</h2><p>Choose a template, describe your idea, and let your selected AI model prepare a proposal you can preview, edit, and print.</p></div>
+            <div><h2>Turn your idea into a proposal</h2><p>Choose a template, add your notes, and complete each section in the editable workspace before previewing or printing.</p></div>
         </div>
-        <fieldset class="teacher-ai-picker" data-ai-model-picker><legend>Choose AI provider and model</legend><label>Provider<select data-ai-picker-provider disabled><option>Loading connections…</option></select></label><label>Model<select data-ai-picker-model disabled><option>Loading models…</option></select></label><p data-ai-picker-status role="status" aria-live="polite">Loading your connected providers.</p><a class="teacher-ai-picker-manage" href="<?= e(tab_url('account_settings.php?section=ai')) ?>">Manage AI connections ↗</a></fieldset>
         <?php if ($researchIdentity['school_id'] === '' && $researchIdentity['school_name'] === ''): ?><div class="research-form-hint research-identity-hint">Your school identity is not set. Drafts can be saved, but proposals cannot be routed for coordinator review until your account has a school name or ID.</div><?php endif; ?>
 
         <section class="research-template-picker" aria-labelledby="research-template-title">
@@ -111,23 +110,22 @@ foreach ($researchProposals as $researchProposal) {
         <textarea name="template_content_json" data-template-content-json hidden></textarea>
         <div class="research-dialog-head research-editor-head"><div><p class="eyebrow" data-editor-kicker>GUIDED PROPOSAL WORKSPACE</p><h2 id="proposal-form-title">New proposal</h2><p data-editor-description>Complete the sections in order. You can save at any time and continue later.</p></div><button class="research-dialog-close" type="button" data-close-dialog aria-label="Close">&times;</button></div>
         <div class="research-editor-title"><label>Working title<input name="title" required maxlength="180" placeholder="Give your proposal a clear, specific title"></label><span class="research-save-state" data-save-status role="status" aria-live="polite">Draft not saved yet</span></div>
-        <ol class="research-creation-steps" aria-label="Proposal workflow"><li data-proposal-step="prompt">1. Describe your idea</li><li data-proposal-step="preview">2. Preview proposal</li><li data-proposal-step="edit">3. Edit sections</li></ol>
+        <ol class="research-creation-steps" aria-label="Proposal workflow"><li data-proposal-step="prompt">1. Add notes</li><li data-proposal-step="preview">2. Preview proposal</li><li data-proposal-step="edit">3. Edit sections</li></ol>
         <section class="research-brief-panel" data-proposal-brief-panel>
-            <label class="research-editor-field"><span class="research-editor-field-label">What proposal would you like to create?</span><textarea data-proposal-brief rows="7" maxlength="12000" placeholder="Describe the problem, your goal, and what you want to do. Include the grade level or beneficiaries, available time and resources, and any verified evidence or sources you want used."></textarea></label>
-            <p class="research-brief-help">Write your idea once. Your selected model will organize it into the selected official template, including methods, timelines, costs, and references. Missing facts will be marked for you to complete.</p>
-            <p class="research-brief-disclosure">Generating sends your brief to the selected AI provider. Use group descriptions instead of learner names, LRNs, or individual records. Review the generated proposal before submitting.</p>
-            <div class="research-brief-actions"><button class="button button-primary" type="button" data-generate-proposal>Generate proposal with selected AI</button><button class="button button-quiet" type="button" data-proposal-show="edit">Write sections myself</button></div>
-            <div class="research-ai-status research-generation-status" data-generate-status role="status" aria-live="polite"></div>
+            <label class="research-editor-field"><span class="research-editor-field-label">Starting notes <span class="optional">Optional</span></span><textarea data-proposal-brief rows="7" maxlength="12000" placeholder="Add your purpose, verified context, goal, and source notes. Use group descriptions instead of learner names, LRNs, or individual records."></textarea></label>
+            <p class="research-brief-help">Your notes are saved with the draft. If the first section has an empty summary or context field, the editor copies your notes there so you can edit them. Other sections remain ready for your information.</p>
+            <p class="research-brief-disclosure">The template does not create research findings, citations, dates, costs, or approvals. Add verified details and review each section before submitting.</p>
+            <div class="research-brief-actions"><button class="button button-primary" type="button" data-generate-proposal>Open editable proposal template</button><button class="button button-quiet" type="button" data-proposal-show="edit">Edit sections</button></div>
+            <div class="research-generation-status" data-generate-status role="status" aria-live="polite"></div>
         </section>
         <div class="research-preview-actions" data-proposal-preview-actions><button class="button button-primary" type="button" data-proposal-show="edit">Edit sections</button><button class="button button-quiet" type="button" data-proposal-show="prompt">Adjust prompt</button></div>
-        <aside class="research-example-notice" data-example-notice hidden><b>Synthetic example.</b> This brief contains no real school or learner data. Generate a proposal to try the preview, section editor, and print layout. Replace sample details with verified information before using it.</aside>
-        <aside class="research-ai-info-panel"><div><b>Revise with selected AI</b><p>Clicking a section’s <b>Revise with selected AI</b> button sends proposal notes to your selected provider through the iSchool server. Proponent contact details are excluded. Do not include learner names, LRNs, individual scores, or sensitive participant information. Revisions save automatically; review generated text, evidence, and references before submission.</p></div><div class="research-ai-actions"><span class="research-ai-status" data-proposal-ai-status role="status" aria-live="polite"></span></div></aside>
+        <aside class="research-example-notice" data-example-notice hidden><b>Synthetic example.</b> This brief contains no real school or learner data. Open the template to try the preview, section editor, and print layout. Replace sample details with verified information before using it.</aside>
         <div class="research-editor-grid">
             <nav class="research-section-nav" aria-label="Proposal sections" data-section-nav></nav>
             <div class="research-section-panel"><div class="research-section-content" data-section-content></div><div class="research-section-footer"><button type="button" class="button button-quiet" data-section-prev>Previous section</button><span data-section-position aria-live="polite"></span><button type="button" class="button button-quiet" data-section-next>Next section</button></div></div>
             <aside class="research-live-preview" aria-label="Live proposal preview"><div class="research-preview-top"><p class="eyebrow">LIVE PREVIEW</p><span data-preview-completion></span></div><h3 data-preview-title>Untitled proposal</h3><div data-live-preview-content></div></aside>
         </div>
-        <div class="research-editor-footer"><span data-save-footer-status role="status" aria-live="polite">Changes and generated proposals save automatically.</span><div class="research-modal-actions"><button class="button button-quiet" type="button" data-close-dialog>Close</button><button class="button button-quiet" type="button" data-proposal-show="preview" data-preview-button>Preview</button><button class="button button-quiet" type="button" data-print-proposal>Print proposal</button><button class="button button-primary" type="button" data-manual-save>Save draft</button></div></div>
+        <div class="research-editor-footer"><span data-save-footer-status role="status" aria-live="polite">Changes save automatically when a title is available.</span><div class="research-modal-actions"><button class="button button-quiet" type="button" data-close-dialog>Close</button><button class="button button-quiet" type="button" data-proposal-show="preview" data-preview-button>Preview</button><button class="button button-quiet" type="button" data-print-proposal>Print proposal</button><button class="button button-primary" type="button" data-manual-save>Save draft</button></div></div>
     </form>
 </dialog>
 <?php endif; ?>

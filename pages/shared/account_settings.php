@@ -19,14 +19,7 @@ if (!$account || $account['status'] !== 'active' || !in_array((string)$account['
 $role = (string)$account['role'];
 $mustChangePassword = (bool)($account['must_change_password'] ?? false);
 $isSchoolStaff = in_array($role, ['teacher', 'school_head', 'subject_coordinator'], true);
-$hasTeacherAiSettings = $role === 'teacher';
 $hasSchoolHeadGeminiSettings = $role === 'school_head';
-if ($hasTeacherAiSettings) {
-    require_once dirname(__DIR__, 2) . '/includes/teacher_ai.php';
-    $teacherAiSchemaReady = teacher_ai_schema_ready($pdo);
-    $teacherAiCancellationSchemaReady = teacher_ai_cancellation_schema_ready($pdo);
-    $teacherAiEmergencyGeminiAvailable = teacher_ai_emergency_gemini_available();
-}
 $schoolIdentityValues = [
     'school_id' => (string)($account['school_id'] ?? ''),
     'school_name' => (string)($account['school_name'] ?? ''),
@@ -35,7 +28,6 @@ $accountSettingsPages = [];
 if ($isSchoolStaff) $accountSettingsPages['school'] = 'School information';
 $accountSettingsPages['profile'] = 'Profile';
 $accountSettingsPages['security'] = 'Password';
-if ($hasTeacherAiSettings) $accountSettingsPages['ai'] = 'AI connections';
 if ($hasSchoolHeadGeminiSettings) $accountSettingsPages['gemini'] = 'Gemini connection';
 $accountSettingsPageKeys = array_keys($accountSettingsPages);
 $accountSettingsSection = (string)($_POST['settings_section'] ?? $_GET['section'] ?? $accountSettingsPageKeys[0]);
@@ -239,7 +231,7 @@ include dirname(__DIR__, 2) . '/includes/header.php';
             <?php endif; ?>
             <div class="teacher-main account-settings-main<?= $role === 'learner' ? ' learner-main' : '' ?>">
         <div class="account-settings-heading">
-            <div><p class="eyebrow">YOUR ACCOUNT</p><h1>Account settings</h1><p><?= $hasTeacherAiSettings ? 'Update your profile, password, school information, or AI providers.' : ($hasSchoolHeadGeminiSettings ? 'Update your profile, school information, password, or protected Gemini connection.' : ($isSchoolStaff ? 'Update your name, school information, or password.' : 'Update your name or change your password.')) ?></p></div>
+            <div><p class="eyebrow">YOUR ACCOUNT</p><h1>Account settings</h1><p><?= $hasSchoolHeadGeminiSettings ? 'Update your profile, school information, password, or protected Gemini connection.' : ($isSchoolStaff ? 'Update your name, school information, or password.' : 'Update your name or change your password.') ?></p></div>
         </div>
         <?php if ($mustChangePassword): ?><div class="alert alert-success" role="status"><b>Set a new password to continue.</b> Your school provided a temporary password. Change it here before opening your dashboard.</div><?php endif; ?>
         <?php if ($notice): ?><div class="portal-flash" role="status"><?= e($notice) ?></div><?php endif; ?>
@@ -317,9 +309,6 @@ include dirname(__DIR__, 2) . '/includes/header.php';
                     <button class="button button-primary" type="submit"><?= $mustChangePassword ? 'Set new password' : 'Update password' ?></button>
                 </form>
             </section>
-            <?php endif; ?>
-            <?php if ($hasTeacherAiSettings && $accountSettingsSection === 'ai'): ?>
-                <?php include dirname(__DIR__, 2) . '/includes/teacher_ai_settings_panel.php'; ?>
             <?php endif; ?>
             <?php if ($hasSchoolHeadGeminiSettings && $accountSettingsSection === 'gemini'): ?>
                 <?php include dirname(__DIR__, 2) . '/includes/school_head_gemini_settings_view.php'; ?>
